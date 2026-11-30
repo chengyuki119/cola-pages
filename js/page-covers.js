@@ -15,8 +15,9 @@
     { key: 'foodie', test: function (p) { return p.indexOf('/foodie/') === 0 && p.indexOf('/foodie/map/') !== 0 && p.indexOf('/foodie/restaurant/') !== 0; } }
   ];
   function normPath(p) {
-    if (p === '/zh') p = '/';
-    else if (p.indexOf('/zh/') === 0) p = p.slice(3);
+    if (p === '/en' || p === '/zh') p = '/';
+    else if (p.indexOf('/en/') === 0) p = p.slice(3); // 20261129：英文前缀改成 /en
+    else if (p.indexOf('/zh/') === 0) p = p.slice(3); // 旧中文前缀一并归一
     return p;
   }
   function pageKey() {

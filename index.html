@@ -20,27 +20,36 @@
     <link rel="preload" href="/fonts/Millo-RiceSoyMilk80.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/Millo-RiceSoyMilk90.woff2" as="font" type="font/woff2" crossorigin>
 <meta charset="UTF-8">
-  <script src="/js/lang-path.js?v=20261114A"></script>
+  <script src="/js/lang-path.js?v=20261129A"></script>
   <script src="/js/yk-i18n.js?v=20261128A"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>小柚的小世界</title>
+<!-- yk-seo:begin -->
+<link rel="canonical" href="https://yukicheng.com/">
+<link rel="alternate" hreflang="zh-Hans" href="https://yukicheng.com/">
+<link rel="alternate" hreflang="en" href="https://yukicheng.com/en/">
+<link rel="alternate" hreflang="x-default" href="https://yukicheng.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="小柚的小世界">
+<meta property="og:title" content="小柚的小世界">
+<meta property="og:description" content="欢迎来到小柚的小世界 ♡">
+<meta property="og:image" content="https://yukicheng.com/og-image.jpg">
+<meta property="og:url" content="https://yukicheng.com/">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="小柚的小世界">
+<meta name="twitter:description" content="欢迎来到小柚的小世界 ♡">
+<meta name="twitter:image" content="https://yukicheng.com/og-image.jpg">
+<!-- yk-seo:end -->
 <link rel="manifest" href="/manifest.json">
 <link rel="apple-touch-icon" sizes="180x180" href="/icon-yuki2-180.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/icon-yuki2-32.png">
 <link rel="icon" type="image/png" sizes="180x180" href="/icon-yuki2-180.png">
 <meta name="apple-mobile-web-app-title" content="小柚的小世界">
-<meta property="og:title" content="小柚的小世界">
-<meta property="og:description" content="欢迎来到小柚的小世界">
-<meta property="og:image" content="https://yukicheng.com/og-image.jpg">
-<meta property="og:url" content="https://yukicheng.com/">
-<meta property="og:type" content="website">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="小柚的小世界">
-<meta name="twitter:description" content="欢迎来到小柚的小世界">
-<meta name="twitter:image" content="https://yukicheng.com/og-image.jpg">
 <link rel="stylesheet" href="/css/site.css?v=20261117N">
   <link rel="stylesheet" href="/site-menu.css?v=20261117M">
-    <script src="/site-menu.js?v=20261124A" defer></script>
+    <script src="/site-menu.js?v=20261129A" defer></script>
   <link rel="stylesheet" href="/css/button-theme.css?v=20261117H">
   <!-- 她 20261104：英文版手机端「重要日子明细」固定两行（分类 / 重复+周年），中文版不动 -->
   <style id="en-cal-sub-2lines">
@@ -211,7 +220,7 @@
 <div id="share-pop"></div>
 
 
-<script src="/js/site-common.js?v=20261117C"></script>
+<script src="/js/site-common.js?v=20261129A"></script>
 
 <!-- ═══════════ 桓桓 · AI 助手（AI 入口 · 第一阶段测试：模拟回复 + 后台知识库匹配，未接真 AI）═══════════ -->
 <style>
@@ -1880,7 +1889,7 @@
     var v = fmtPriceText(p.price);
     return v ? ((/^\d/.test(v) ? '<small>' + ((p.currency || 'USD') === 'CNY' ? '¥' : '$') + '</small>' : '') + v) : '';
   }
-  var HS_LANG = (function () { try { if (window.LANG) return window.LANG; } catch (e) {} return (location.pathname.indexOf('/zh') === 0 || document.documentElement.lang === 'zh') ? 'zh' : 'en'; })(); // 首页语言：优先 site-common 的全局 LANG
+  var HS_LANG = (function () { try { if (window.YK && window.YK.lang) return window.YK.lang; if (window.LANG) return window.LANG; } catch (e) {} return (location.pathname.indexOf('/en') === 0) ? 'en' : 'zh'; })(); // 首页语言：优先 lang-path 的全局 YK.lang（根路径中文、/en/ 英文）
   function y18(x) { return window.YK18N ? window.YK18N.t(x) : x; } // 她 20261112 01:51：全站自动互译（只改显示层，原文不动）
   function hsName(p) { return window.YK18N ? window.YK18N.pick(p.name, p.name_en) : ((HS_LANG === 'en' && p.name_en) ? p.name_en : (p.name || '')); }
   function hsCover(p) { // 她 20261103：首页商品卡封面随语言（normImg 归一化后比较，见 cardHtml）

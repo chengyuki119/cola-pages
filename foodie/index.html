@@ -1,14 +1,36 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<script src="/js/lang-path.js?v=20261114B"></script>
+<script src="/js/lang-path.js?v=20261129A"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Foodie Map · Snow Yuzu</title>
-<link rel="canonical" href="https://yukicheng.com/foodie/map/">
-<meta http-equiv="refresh" content="0;url=/foodie/map/">
-<script>/* 她 20261123 指令 §一：/foodie/map/ 是 Foodie Map 唯一主页面，旧 /foodie/ 直接重定向，不再保留旧主页面（消除地图画中画） */
-(function(){var m=/^\/zh\b/.test(location.pathname)||location.pathname.indexOf('/zh/')===0;location.replace((m?'/zh/foodie/map/':'/foodie/map/')+location.search);})();
+<!-- yk-seo:begin -->
+<link rel="canonical" href="https://yukicheng.com/foodie/">
+<link rel="alternate" hreflang="zh-Hans" href="https://yukicheng.com/foodie/">
+<link rel="alternate" hreflang="en" href="https://yukicheng.com/en/foodie/">
+<link rel="alternate" hreflang="x-default" href="https://yukicheng.com/foodie/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="小柚的小世界">
+<meta property="og:title" content="Foodie Map · Snow Yuzu">
+<meta property="og:description" content="欢迎来到小柚的小世界 ♡">
+<meta property="og:image" content="https://yukicheng.com/og-image.jpg">
+<meta property="og:url" content="https://yukicheng.com/foodie/">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Foodie Map · Snow Yuzu">
+<meta name="twitter:description" content="欢迎来到小柚的小世界 ♡">
+<meta name="twitter:image" content="https://yukicheng.com/og-image.jpg">
+<!-- yk-seo:end -->
+<script>/* 她 20261123 指令 §一：/foodie/map/ 是 Foodie Map 唯一主页面，旧 /foodie/ 直接重定向，不再保留旧主页面（消除地图画中画）
+   20261129：中文=根路径、英文=/en/ 前缀，跳转时保留当前语言，旧 /zh/ 链接按中文处理 */
+(function(){
+  var p = location.pathname;
+  var en = /^\/en(\/|$)/.test(p);
+  var zh = /^\/zh(\/|$)/.test(p);
+  location.replace((en ? '/en/foodie/map/' : '/foodie/map/') + location.search + location.hash);
+})();
 </script>
 </head>
 <body>
