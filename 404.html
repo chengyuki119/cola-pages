@@ -31,10 +31,10 @@ try { var __t = JSON.parse(localStorage.getItem('yuki-theme-colors') || 'null');
 </head>
 <body>
 <script>
-/* Foodie Map slug 路由：/foodie/restaurant/<slug>（含 /zh/ 前缀）→ 详情页 ?slug=（她 20261114 Foodie 任务书） */
+/* Foodie Map slug 路由：/foodie/restaurant/<slug>（含 /en/ 或旧 /zh/ 前缀）→ 详情页 ?slug=（她 20261114 Foodie 任务书） */
 (function () {
-  var m = /^\/(zh\/)?foodie\/restaurant\/([^\/?#]+)\/?$/.exec(location.pathname);
-  if (m) { location.replace('/' + (m[1] || '') + 'foodie/restaurant/?slug=' + encodeURIComponent(decodeURIComponent(m[2])) + location.search.replace(/^\?/, '&')); return; }
+  var m = /^\/((?:en|zh)\/)?foodie\/restaurant\/([^\/?#]+)\/?$/.exec(location.pathname);
+  if (m) { location.replace('/' + (m[1] === 'en/' ? 'en/' : '') + 'foodie/restaurant/?slug=' + encodeURIComponent(decodeURIComponent(m[2])) + location.search.replace(/^\?/, '&')); return; }
 })();
 </script>
 <header class="topbar">
@@ -105,7 +105,7 @@ try { var __t = JSON.parse(localStorage.getItem('yuki-theme-colors') || 'null');
   else initSiteFooter();
 </script>
 <script>
-  // 404 只有一份文件（GitHub Pages 自定义 404），中文访问时把页内固定链接改写成 /zh/ 路径
+  // 404 只有一份文件（GitHub Pages 自定义 404），英文访问时把页内固定链接改写成 /en/ 路径
   (function () {
     if (typeof window.ykLink !== 'function') return;
     document.querySelectorAll('a[href^="/"]').forEach(function (a) {

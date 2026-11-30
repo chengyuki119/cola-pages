@@ -1,17 +1,12 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-<meta charset="utf-8">
-<script src="/js/lang-path.js?v=20261114B"></script>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Foodie Map · Snow Yuzu</title>
-<link rel="canonical" href="https://yukicheng.com/foodie/map/">
-<meta http-equiv="refresh" content="0;url=/foodie/map/">
-<script>/* 她 20261123 指令 §一：/foodie/map/ 是 Foodie Map 唯一主页面，旧 /foodie/ 直接重定向，不再保留旧主页面（消除地图画中画） */
-(function(){var m=/^\/zh\b/.test(location.pathname)||location.pathname.indexOf('/zh/')===0;location.replace((m?'/zh/foodie/map/':'/foodie/map/')+location.search);})();
+<html lang="zh-CN"><head><meta charset="utf-8">
+<title>页面搬到新地址啦 · 小柚的小世界</title>
+<link rel="canonical" href="https://yukicheng.com/foodie/">
+<meta name="robots" content="noindex, follow">
+<meta http-equiv="refresh" content="0;url=/foodie/">
+<script>/* 20261129：中文回到默认根路径，旧的 /zh/... 链接在这里一律送回对应中文页（保留 query 与 hash） */
+(function(){var q=location.search+location.hash;var p=location.pathname.replace(/^\/zh(?=\/|$)/,"");location.replace((p||"/")+q);})();
 </script>
-</head>
-<body>
-<a href="/foodie/map/" style="display:block;margin:40vh auto 0;text-align:center;color:#897783;font-family:inherit;">美食地图 →</a>
-</body>
-</html>
+</head><body style="font-family:system-ui,-apple-system,sans-serif;color:#65515D;background:#FFF8FA;padding:48px 20px;text-align:center;">
+<p>这一页搬到新地址了：<a href="/foodie/">/foodie/</a></p>
+</body></html>

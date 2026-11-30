@@ -485,7 +485,7 @@ function shareBtnHtml(i, type, inline) {
   return '<button class="share-btn' + (inline ? ' share-inline' : '') + '" data-share="' + i + '" data-share-type="' + (type || 'card') + '" title="' + t('分享', 'Share') + '" aria-label="' + t('分享', 'Share') + '">' + SHARE_ICON + '</button>';
 }
 function shareLink(i, type) {
-  // 分享链接跟随当前页面语言：中文页分享出去就是 /zh/... 的中文页面
+  // 分享链接跟随当前页面语言：中文页分享出去就是中文默认路径，英文页分享出去就是 /en/... 的英文页面
   // 她 20261107 晚：小铺商品卡分享 → 直接用卡片上的详情页链接（data-href），不经序号拼 URL
   if (type === 'product') {
     var pc = shareBtnEl && shareBtnEl.closest ? shareBtnEl.closest('[data-href]') : null;
@@ -593,9 +593,9 @@ if (document.getElementById('share-pop')) {
 /* 她 20261030 §2：用户原始内容彻底不译——留言墙、提问与回复、任何标了 data-raw 的节点。
    命中这个选择器范围内的文字节点与属性一概不碰，即便用户写的字刚好和界面词典里的词一样。 */
 var YK_RAW_SEL = '#qa-list, .qa, .qa-q, .qa-reply, .qa-meta, [data-raw], [data-no-translate]';
-var LANG = (window.YK && window.YK.lang) || 'en'; // 语言由 URL 路径决定（/zh/ = 中文，根路径 = 英文）
+var LANG = (window.YK && window.YK.lang) || 'zh'; // 语言由 URL 路径决定（根路径 = 中文，/en/ = 英文；20261129 起）
 try { history.scrollRestoration = 'manual'; } catch (err) {} // 刷新/切语言/logo 回主页都从页面顶部开始，不恢复上次滚动位置
-try { LANG = (window.YK && window.YK.lang) || localStorage.getItem('yuki-lang') || 'en'; } catch (err) {}
+try { LANG = (window.YK && window.YK.lang) || localStorage.getItem('yuki-lang') || 'zh'; } catch (err) {}
 var I18N_EN = {
   '找到我': 'Find Me',
   '我的小铺': 'My Shop',

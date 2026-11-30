@@ -1,75 +1,12 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-  <meta charset="utf-8">
-  <script src="/js/lang-path.js?v=20261114A"></script>
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>网站政策 · Snow Yuzu</title>
-  <meta name="description" content="Snow Yuzu 网站政策：隐私政策与服务条款">
-  <link rel="icon" type="image/png" sizes="32x32" href="/icon-yuki2-32.png">
-<link rel="icon" type="image/png" sizes="180x180" href="/icon-yuki2-180.png">
-  <link rel="stylesheet" href="/css/site.css?v=20261117N">
-  <link rel="stylesheet" href="/site-menu.css?v=20261117M">
-  <script src="/js/site-common.js?v=20261117C"></script>
-  <script src="/site-menu.js?v=20261124A" defer></script>
-  <style>
-    .sy-linkline { display: block; padding: 15px 4px; border-bottom: 1px solid var(--accent,#F9E5ED); color: var(--text,#65515D); font-size:17px; text-decoration: none; transition: color .2s, padding-left .2s; }
-    .sy-linkline:hover { color: var(--price,#F48FB1); padding-left: 10px; }
-    .sy-linkline:first-child { border-top: 1px solid var(--accent,#F9E5ED); }
-    .sy-linkline small { display: block; font-size: 14px; color: var(--muted,#897783); margin-top: 2px; }
-    .sy-hub { max-width: 640px; }
-  </style>
-  <link rel="stylesheet" href="/css/button-theme.css?v=20261117H">
-</head>
-<body>
-
-<!-- 顶部白色长条：左边切换语言，中间 logo 点击回主页，右边菜单（与全站子页面同一套） -->
-<header class="topbar">
-    <div class="lang-switch">
-    <button class="lang-btn" data-lang="zh">简体中文</button>
-    <button class="lang-btn" data-lang="en">English</button>
-  </div>
-  <a class="site-logo" href="/zh/" aria-label="回主页"><img src="/logo.png" alt="logo"></a>
-  <div class="topbar-right">
-    <a class="topbar-cart" id="topbar-cart" href="/zh/shop/?sec=cart" aria-label="购物车">
-      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2.5 3.5h2.2l2.3 11.2a1.8 1.8 0 0 0 1.8 1.4h8.5a1.8 1.8 0 0 0 1.8-1.4l1.5-8.2H6"/></svg>
-      <span class="topbar-cart-badge" id="topbar-cart-badge" style="display:none;">0</span>
-    </a>
-    <button class="topbar-acct" id="topbar-acct" aria-label="账号">
-      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.2" r="3.4"/><path d="M5 20c.8-3.6 3.6-5.6 7-5.6s6.2 2 7 5.6"/></svg>
-      <span class="topbar-acct-dot"></span>
-    </button>
-
-    <button class="burger" id="burger" aria-label="菜单">
-      <span></span><span></span><span></span>
-    </button>
-  </div>
-</header>
-<div class="menu-mask" id="menu-mask"></div>
-<nav class="menu" id="menu"></nav>
-
-  <a class="back-link page-back" href="/zh/" style="margin:8px 0 24px 2px;"><span data-zh="← 返回主页" data-en="← Back to Home">← 返回主页</span></a>
-  <div class="subpage-header">
-    <h1 class="subpage-title">网站政策</h1>
-    <p class="subpage-sub" data-zh="隐私政策与服务条款" data-en="Privacy policy and terms of service">隐私政策与服务条款</p>
-  </div>
-
-  <div class="page-body" style="padding-top:6px;">
-    <div class="sy-hub">
-      <div style="display:flex;flex-direction:column;">
-        <a class="sy-linkline" href="/zh/privacy-policy/">隐私政策<small>我们如何收集与保护你的信息</small></a>
-        <a class="sy-linkline" href="/zh/terms-of-service/">服务条款<small>使用本站与小铺服务的相关条款</small></a>
-      </div>
-    </div>
-  </div>
-
-<footer></footer>
-  <script src="/js/site-footer.js?v=20261114A"></script>
-  <script>
-
-    if (window.renderSiteFooter) renderSiteFooter();
-      // §1.3 语言状态初始化：刷新/跳转后恢复 yuki-lang 选中态并翻译静态文案（此前四页漏调，语言按钮无选中态）
-    if (typeof applyLang === 'function') applyLang((function(){try{return localStorage.getItem('yuki-lang')||'zh';}catch(e){return 'zh';}})());
+<html lang="zh-CN"><head><meta charset="utf-8">
+<title>页面搬到新地址啦 · 小柚的小世界</title>
+<link rel="canonical" href="https://yukicheng.com/policies/">
+<meta name="robots" content="noindex, follow">
+<meta http-equiv="refresh" content="0;url=/policies/">
+<script>/* 20261129：中文回到默认根路径，旧的 /zh/... 链接在这里一律送回对应中文页（保留 query 与 hash） */
+(function(){var q=location.search+location.hash;var p=location.pathname.replace(/^\/zh(?=\/|$)/,"");location.replace((p||"/")+q);})();
 </script>
-</body>
-</html>
+</head><body style="font-family:system-ui,-apple-system,sans-serif;color:#65515D;background:#FFF8FA;padding:48px 20px;text-align:center;">
+<p>这一页搬到新地址了：<a href="/policies/">/policies/</a></p>
+</body></html>

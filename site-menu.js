@@ -10,8 +10,8 @@
    / = 主页 · /photos/ = Photo Gallery · /bjd/ = BJD · /color-card/ = 色卡
    /shop/ = 小铺 · /askbox/ = 提问箱 · /admin.html = 后台 */
 (function () {
-  var LANG = (window.YK && window.YK.lang) || 'en'; // 语言由 URL 路径决定（/zh/ = 中文，根路径 = 英文）
-  try { LANG = (window.YK && window.YK.lang) || localStorage.getItem('yuki-lang') || 'en'; } catch (e) {}
+  var LANG = (window.YK && window.YK.lang) || 'zh'; // 语言由 URL 路径决定（根路径 = 中文，/en/ = 英文；20261129 起）
+  try { LANG = (window.YK && window.YK.lang) || localStorage.getItem('yuki-lang') || 'zh'; } catch (e) {}
   function t(zh, en) { return LANG === 'en' ? en : zh; }
 
   // ── 唯一导航数据源：六栏分组（她 20261117 PART B §四）──
@@ -50,8 +50,9 @@
 
   // 当前页面 / 当前子区（?sec= / ?id= / ?card=）
   var QS = new URLSearchParams(location.search);
-  function normPath(p) { // /zh/ 前缀先剥掉，页面判定与语言无关
-    if (p === '/zh') p = '/';
+  function normPath(p) { // /en/ 前缀先剥掉（旧 /zh/ 也一并归一），页面判定与语言无关
+    if (p === '/en' || p === '/zh') p = '/';
+    else if (p.indexOf('/en/') === 0) p = p.slice(3);
     else if (p.indexOf('/zh/') === 0) p = p.slice(3);
     return p;
   }
