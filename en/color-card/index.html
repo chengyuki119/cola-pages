@@ -167,6 +167,9 @@
     if (CARD_SORT === 'countAsc') list.sort(function (a, b) { return cardCountV(a.c) - cardCountV(b.c); });
     if (CARD_SORT === 'nameAsc') list.sort(function (a, b) { return (a.c.name || '').localeCompare(b.c.name || '', 'zh-Hans-CN'); });
     if (CARD_SORT === 'nameDesc') list.sort(function (a, b) { return (b.c.name || '').localeCompare(a.c.name || '', 'zh-Hans-CN'); });
+    // 她 20261212 §一：主页精选（后台「主页展示」=homeShow）联动色卡小屋——精选卡恒排最前（含筛选某画师与全部视图），
+    // 其余色卡按上面所选排序继续排；动态读后台设置，不另设名单，不写死卡片
+    list = list.filter(function (x) { return x.c.homeShow !== false; }).concat(list.filter(function (x) { return x.c.homeShow === false; }));
     if (!CARDS_CACHE.length) {
       cGrid.style.display = 'block';
       cGrid.innerHTML = '<p style="color:var(--muted);text-align:center;padding:40px 0;font-size:17px;">' + t('还没有色卡，去后台「色卡管理」新建吧', 'No color cards yet. Create one in the admin panel.') + '</p>';
