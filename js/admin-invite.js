@@ -245,7 +245,7 @@
         '<div class="inv-record-field"><span class="inv-record-label">创建时间</span>' + esc(stamp(v.created_at) || '—') + '</div>' +
         '<div class="inv-record-field"><span class="inv-record-label">最近发送时间</span>' + esc(stamp(lastSent) || '尚无发送记录') + '</div>' +
         '<div class="inv-record-field"><span class="inv-record-label">账号</span>' + esc(accTxt) + '</div>' +
-        '<div class="inv-record-field"><span class="inv-record-label">邀请码</span>' + esc(code || '邀请编号缺失') +
+        '<div class="inv-record-field inv-code-field"><span class="inv-record-label">邀请码</span>' + esc(code || '邀请编号缺失') +
           (v.until ? ' · 有效至 ' + esc(v.until) + (expired ? '（已过期）' : '') : '') + '</div>';
       var links = v.link
         ? '<div class="inv-record-links">设置密码链接：<a href="' + esc(v.link) + '" target="_blank" rel="noopener" style="color:#897783;">' + esc(v.link) + '</a>' +
@@ -255,6 +255,7 @@
       var actions = code
         ? '<div class="inv-record-actions">' +
           (v.revoked ? '' :
+            '<button type="button" class="btn-mini" data-act="recode" data-invite-code="' + esc(code) + '">修改邀请码</button>' +
             '<button type="button" class="btn-mini" data-act="resend" data-invite-code="' + esc(code) + '">重新发送</button>' +
             '<button type="button" class="btn-mini" data-act="revoke" data-invite-code="' + esc(code) + '" data-email="' + esc(email) + '">撤销邀请</button>') +
           '<button type="button" class="btn-mini" data-act="del" data-invite-code="' + esc(code) + '" data-email="' + esc(email) + '" data-acc="' + esc(accTxt) + '" style="color:#C4636E;border-color:#F3D5D8;">删除记录</button>' +
@@ -292,6 +293,57 @@
         if (act === 'resend') resend(code);
         else if (act === 'del') deleteInvite(code, b.getAttribute('data-email'), b.getAttribute('data-acc'));
         else if (act === 'revoke') revoke(code, b.getAttribute('data-email'));
+        else if (act === 'recode') startRecode(b.closest('.inv-record'), code);
+      });
+    });
+  }
+
+  /* ── 修改邀请码（她 20261212 §二）──
+     邀请码只是记录编号：真正的凭据是设置密码链接里的 32 位一次性令牌，改码不动账号、不动密码、不动已发邮件。
+     旧码立即失效（重新发送/撤销/删除都按码查找，旧码查不到即不可用）；新码立即生效。
+     保存前查重（其他账号占用则拒改），写库后回读核对才报成功；原码存进 prev_code 留痕，历史可追溯。 */
+  var CODE_RE = /^[A-Z0-9][A-Z0-9-]{3,19}$/; // 4–20 位大写字母/数字/连字符（兼容系统生成的 YUKI-XXXXXXXX，也允许自编好记的）
+  function startRecode(articleEl, oldCode) {
+    if (!articleEl) return;
+    var field = articleEl.querySelector('.inv-code-field');
+    if (!field || field.querySelector('.inv-code-input')) return;
+    field.dataset.oldHtml = field.innerHTML;
+    field.innerHTML = '<span class="inv-record-label">邀请码</span>' +
+      '<input type="text" class="inv-code-input" value="' + esc(oldCode) + '" maxlength="20" spellcheck="false" ' +
+      'style="width:170px;border:1.5px solid #F3D5D8;border-radius:8px;padding:4px 8px;font-size:14px;color:#65515D;background:#fff;">' +
+      ' <button type="button" class="btn-mini inv-code-save">保存</button>' +
+      ' <button type="button" class="btn-mini inv-code-cancel">取消</button>';
+    var input = field.querySelector('.inv-code-input');
+    input.focus(); input.select();
+    field.querySelector('.inv-code-cancel').addEventListener('click', function () {
+      field.innerHTML = field.dataset.oldHtml; // 直接还原展示态，不发请求
+    });
+    field.querySelector('.inv-code-save').addEventListener('click', function () {
+      var nc = (input.value || '').trim().toUpperCase();
+      if (!nc) { toastMsg('新邀请码不能为空'); return; }
+      if (!CODE_RE.test(nc)) { toastMsg('格式不对：4–20 位大写字母/数字/连字符（如 YUKI-6394979A）'); return; }
+      if (nc === String(oldCode).trim().toUpperCase()) { toastMsg('跟现在的邀请码一样，没有要改的'); return; }
+      readInvites().then(function (list) {
+        var rec = list.filter(function (x) { return x && String(x.code) === String(oldCode); })[0];
+        if (!rec) { toastMsg('列表里已经找不到这条记录了，刷新一下看看'); return; }
+        var dup = list.filter(function (x) { return x && x !== rec && String(x.code || '').trim().toUpperCase() === nc; })[0];
+        if (dup) { toastMsg('这个邀请码已经被 ' + (dup.email || '其他账号') + ' 使用，换一个'); return; }
+        rec.prev_code = String(oldCode);
+        rec.code_changed_at = new Date().toISOString();
+        rec.code = nc;
+        return writeInvites(list).then(function (r) {
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          return readInvites().then(function (check) {
+            var back = check.filter(function (x) { return x && String(x.code) === nc && String(x.prev_code || '') === String(oldCode); })[0];
+            if (!back) throw new Error('写库后回读没找到新码');
+            toastMsg('邀请码已改为 ' + nc + '（旧码 ' + oldCode + ' 立即失效）');
+            loadList();
+          });
+        }).catch(function (e) {
+          toastMsg('保存失败：' + (e && e.message ? e.message : '网络错误') + '（记录没有改动）');
+        });
+      }).catch(function (e) {
+        toastMsg('读取邀请列表失败：' + (e && e.message ? e.message : '网络错误'));
       });
     });
   }
