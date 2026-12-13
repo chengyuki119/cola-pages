@@ -42,6 +42,7 @@
     '/bjdselfie/',
     '/foodie/',
     '/foodie/map/',
+    '/foodie/recommend/', // 她 20261212 §三：小柚推荐独立页（主页重构后从地图页分出）
     '/foodie/restaurant/',
     '/what-to-eat/',
     '/collection/' // 她 20261124：收藏展示主页面（中英双路径）
