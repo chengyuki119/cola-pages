@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  <script src="/js/lang-path.js?v=20261129A"></script>
+  <script src="/js/lang-path.js?v=20261212A"></script>
   <script>if(new URLSearchParams(location.search).get('embed')==='1')document.documentElement.classList.add('fd-map-embed');</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Foodie Map · Snow Yuzu</title>
@@ -44,12 +44,7 @@
   <script src="/js/foodie-map.js?v=20261122D" defer></script>
   <link rel="stylesheet" href="/css/button-theme.css?v=20261117H">
   <style>
-    /* 她 20261123 指令 §二：食物转盘入口——大号方形卡片，放在餐厅推荐内容上方 */
-    .fd-roulette-card { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; width:126px; height:126px; margin-bottom:24px; border:1.5px solid var(--card-border,#F9E5ED); border-radius:20px; background:#fff; color:var(--text,#65515D); text-decoration:none; box-shadow:0 5px 18px rgba(180,120,150,.08); transition:transform .18s,border-color .18s,background .18s; }
-    .fd-roulette-card:hover { transform:translateY(-2px); border-color:#E79EC0; background:var(--accent-soft,#FCECF2); }
-    .fd-roulette-icon { display:flex; color:#F48FB1; }
-    .fd-roulette-label { font-size:15px; font-weight:700; }
-    @media (max-width:640px){ .fd-roulette-card { width:106px; height:106px; margin-bottom:20px; } .fd-roulette-label { font-size:14px; } }
+    /* 她 20261212 §三：主页重构 = 上方地图铺满 + 下方两个 50% 功能入口；旧「转盘小卡+左列表右地图」布局取消 */
     .fd-hero { margin: 4px 0 14px; }
     .fd-hero h1 { font-size: 25px; font-weight: 700; color: var(--text,#65515D); margin: 0; }
     .fd-map-toolbar { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
@@ -58,15 +53,41 @@
     .fd-q-clear { border: none; background: none; color: var(--muted,#897783); cursor: pointer; font-size: 15px; line-height: 1; padding: 2px 4px; flex-shrink: 0; font-family: inherit; }
     .fd-q-clear:hover { color: var(--accent-strong,#B98598); }
     .fd-map-cta[disabled] { opacity: .6; cursor: wait; }
-    .page-body.fd-page-wide { max-width:1400px; }
+    .page-body.fd-page-wide { max-width:1200px; } /* 她 20261212 §四：Foodie 全系统一 1200px，不再各自一套固定宽 */
+    .fd-home-map { border: 1.5px solid var(--card-border,#F9E5ED); border-radius: 18px; overflow: hidden; background: #fcecf2; box-shadow: 0 4px 18px rgba(190,130,155,.06); }
+    .fd-home-map #fd-map { width: 100%; height: 56vh; min-height: 400px; }
+    .fd-home-entries { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 18px; }
+    .fd-home-entry { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px; min-height: 158px; padding: 22px 18px; border: 1.5px solid var(--card-border,#F9E5ED); border-radius: 20px; background: #fff; color: var(--text,#65515D); text-decoration: none; text-align: center; box-shadow: 0 5px 18px rgba(180,120,150,.08); transition: transform .18s, border-color .18s, background .18s; }
+    .fd-home-entry:hover { transform: translateY(-2px); border-color: #E79EC0; background: var(--accent-soft,#FCECF2); }
+    .fd-home-entry-icon { display: flex; color: #F48FB1; }
+    .fd-home-entry b { font-size: 18px; font-weight: 700; }
+    .fd-home-entry p { margin: 0; font-size: 14px; color: var(--muted,#897783); line-height: 1.6; }
+    @media (max-width: 640px) { .fd-home-entries { grid-template-columns: 1fr; gap: 12px; } .fd-home-map #fd-map { height: 46vh; min-height: 320px; } .fd-home-entry { min-height: 128px; padding: 18px 16px; } }
     .fd-map-embed body { margin:0; }
     .fd-map-embed .topbar,.fd-map-embed .menu-mask,.fd-map-embed .menu,.fd-map-embed .subpage-header,.fd-map-embed .page-back,
-    .fd-map-embed .fd-map-toolbar,.fd-map-embed .fd-regions,.fd-map-embed .fd-map-side,.fd-map-embed footer { display:none !important; }
+    .fd-map-embed .fd-map-toolbar,.fd-map-embed .fd-regions,.fd-map-embed .fd-map-side,.fd-map-embed footer,.fd-map-embed .fd-home-entries { display:none !important; }
     .fd-map-embed .page-body.fd-page-wide { max-width:none !important; width:100% !important; padding:0 !important; margin:0 !important; }
     .fd-map-embed .fd-wrap,.fd-map-embed .fd-wrap-wide { max-width:none !important; width:100% !important; margin:0 !important; padding:0 !important; }
-    .fd-map-embed .fd-map-page { display:block !important; }
-    .fd-map-embed #fd-map { width:100% !important; height:68vh !important; min-height:390px; border:0; border-radius:0; }
+    .fd-map-embed .fd-home-map { border:0; border-radius:0; }
+    .fd-map-embed #fd-map { width:100% !important; height:68vh !important; min-height:390px; }
     @media (max-width: 560px) { .fd-map-toolbar { gap: 8px; } .fd-map-cta { padding: 9px 14px; font-size: 15px; } }
+    .fd-icon-btn { width: 42px; height: 42px; border-radius: 50%; border: 1.5px solid var(--card-border,#F9E5ED); background: var(--card,#FFFFFF); color: var(--muted,#897783); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; }
+    .fd-icon-btn:hover { background: var(--opt-bg-h,#F6C5D7); }
+    .leaflet-container { font-family: inherit; }
+    .fd-pin { background: none; border: none; }
+    .fd-pop .leaflet-popup-content-wrapper { border-radius: 14px; box-shadow: 0 8px 24px rgba(180,120,150,.2); }
+    .fd-map-detail { position:fixed; inset:0; z-index:1200; display:flex; justify-content:flex-end; background:rgba(40,28,36,.28); padding:16px; }
+    .fd-map-detail[hidden] { display:none; }
+    .fd-map-detail-card { position:relative; width:min(440px,100%); max-height:100%; overflow:auto; padding:20px; border-radius:22px; background:var(--card,#fff); box-shadow:0 16px 50px rgba(70,35,55,.22); color:var(--text,#65515D); }
+    .fd-map-detail-card h2 { margin:12px 36px 8px 0; font-size:23px; }
+    .fd-map-detail-card p { line-height:1.65; white-space:pre-line; }
+    .fd-map-detail-cover { width:100%; max-height:260px; object-fit:contain; border-radius:16px; background:#fff8fb; }
+    .fd-map-detail-close { position:absolute; right:24px; top:24px; z-index:2; width:38px; height:38px; border:0; border-radius:50%; background:#fff; color:#65515D; font-size:26px; cursor:pointer; box-shadow:0 2px 10px #0002; }
+    .fd-map-detail-gallery { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
+    .fd-map-detail-gallery img { width:100%; aspect-ratio:1; object-fit:cover; border-radius:12px; }
+    .fd-map-detail-actions { display:flex; gap:10px; flex-wrap:wrap; margin-top:18px; }
+    @media(max-width:560px) { .fd-map-detail { align-items:flex-end; padding:8px; } .fd-map-detail-card { max-height:82vh; border-radius:22px 22px 16px 16px; } }
+  </style>
     .fd-icon-btn { width: 42px; height: 42px; border-radius: 50%; border: 1.5px solid var(--card-border,#F9E5ED); background: var(--card,#FFFFFF); color: var(--muted,#897783); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; }
     .fd-icon-btn:hover { background: var(--opt-bg-h,#F6C5D7); }
     .leaflet-container { font-family: inherit; }
@@ -119,10 +140,6 @@
 
 <div class="page-body fd-page-wide" style="padding-top:4px;">
   <div class="fd-wrap fd-wrap-wide">
-    <a class="fd-roulette-card" href="/what-to-eat/">
-      <span class="fd-roulette-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"/><path d="M12 3v6.8M12 14.2V21M3 12h6.8M14.2 12H21M5.6 5.6l4.8 4.8M13.6 13.6l4.8 4.8M18.4 5.6l-4.8 4.8M10.4 13.6l-4.8 4.8"/></svg></span>
-      <span class="fd-roulette-label" data-zh="食物转盘" data-en="Food Roulette">Food Roulette</span>
-    </a>
     <div class="fd-map-toolbar">
       <form class="fd-search" id="fd-search-form" style="flex:1;min-width:170px;margin:0;" action="#">
         <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -136,7 +153,21 @@
     </div>
     <div class="fd-regions" id="fd-regions"></div>
 
-    <div class="fd-map-page">
+    <!-- 她 20261212 §三：地图置顶铺满；列表/筛选迁到小柚推荐页（/foodie/recommend/），主页用隐藏容器保住 JS 所需节点 -->
+    <div class="fd-home-map"><div id="fd-map" role="application" aria-label="Foodie Map"></div></div>
+    <div class="fd-home-entries">
+      <a class="fd-home-entry" href="/what-to-eat/">
+        <span class="fd-home-entry-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"/><path d="M12 3v6.8M12 14.2V21M3 12h6.8M14.2 12H21M5.6 5.6l4.8 4.8M13.6 13.6l4.8 4.8M18.4 5.6l-4.8 4.8M10.4 13.6l-4.8 4.8"/></svg></span>
+        <b data-zh="食物转盘" data-en="Food Roulette">食物转盘</b>
+        <p data-zh="不知道吃什么？让转盘帮你决定。" data-en="Not sure what to eat? Let the wheel decide.">不知道吃什么？让转盘帮你决定。</p>
+      </a>
+      <a class="fd-home-entry" href="/foodie/recommend/">
+        <span class="fd-home-entry-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.4l5.9-.9z"/></svg></span>
+        <b data-zh="小柚推荐" data-en="Yuzu Picks">小柚推荐</b>
+        <p data-zh="看看附近值得尝试的美食。" data-en="See nearby spots worth a try.">看看附近值得尝试的美食。</p>
+      </a>
+    </div>
+    <div style="display:none;" aria-hidden="true">
       <div class="fd-map-side">
         <div class="fd-map-filters" id="fd-filters">
           <div class="fd-filter-row" id="fd-f-price"></div>
@@ -149,7 +180,6 @@
         </div>
         <div class="fd-map-list" id="fd-list"></div>
       </div>
-      <div id="fd-map"></div>
     </div>
     <div id="fd-map-detail" class="fd-map-detail" hidden></div>
   </div>
