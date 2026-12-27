@@ -180,6 +180,54 @@
       #page-home .home-dash > .home-entries, #page-home .home-dash > .home-cal-col, #page-home .home-dash > .home-gallery { grid-column: auto; grid-row: auto; }
       #page-home .hg-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     }
+
+    /* ═══════════ 她 20261226 21:23 / 21:28：古早 blog 元素 ═══════════ */
+    /* ① 壁纸：粉白小点阵（极淡，几乎看不出） */
+    body.home { background-color: #FFF8FA; background-image: radial-gradient(#FBE9F0 1.2px, transparent 1.2px); background-size: 13px 13px; }
+
+    /* ② 中列：图库那块让给「小柚的公告板 + 留言簿」（她 20261226 21:28）—— 图库代码和样式都留着，删掉下面那行 display:none 就回来 */
+    #page-home .home-gallery { display: none !important; }
+    #page-home .home-rt-mid {
+      grid-column: 2; grid-row: 1; min-width: 0;
+      display: flex; flex-direction: column; gap: clamp(10px, .9vw, 14px);
+    }
+    #page-home .rt-card {
+      border: 1.5px solid #F9E5ED; border-radius: 18px; background: #FFFFFF;
+      box-shadow: 0 4px 16px rgba(180,120,150,.10); padding: 14px 16px;
+      display: flex; flex-direction: column; gap: 9px; min-width: 0; margin: 0;   /* section 全局 margin-bottom:56px，会把两张卡片拉开 */
+    }
+    #page-home .rt-card-head { display: flex; align-items: center; gap: 8px; }
+    #page-home .rt-card-head b { font-family: var(--font-heading); font-size: 17px; color: #65515D; letter-spacing: .3px; }
+    #page-home .rt-card-head .rt-head-r { margin-left: auto; font-size: 13px; color: #897783; }
+    #page-home .rt-new { font-size: 11px; font-weight: 700; letter-spacing: .6px; color: #FFFFFF; background: #F48FB1; border-radius: 4px; padding: 1px 5px; animation: rtBlink 1.1s steps(1, end) infinite; }
+    @keyframes rtBlink { 0%, 55% { opacity: 1; } 56%, 100% { opacity: .12; } }
+    #page-home .rt-marquee { overflow: hidden; white-space: nowrap; border-top: 1px dashed #F9E5ED; border-bottom: 1px dashed #F9E5ED; padding: 7px 0; }
+    #page-home .rt-marquee-in { display: inline-block; padding-left: 100%; font-size: 15px; color: #65515D; animation: rtMarquee 26s linear infinite; }
+    #page-home .rt-marquee:hover .rt-marquee-in { animation-play-state: paused; }
+    @keyframes rtMarquee { from { transform: translateX(0); } to { transform: translateX(-100%); } }
+    #page-home .rt-notice-list { list-style: none; display: flex; flex-direction: column; gap: 7px; font-size: 15px; color: #65515D; }
+    #page-home .rt-notice-list li { display: flex; gap: 7px; align-items: baseline; }
+    #page-home .rt-notice-list li::before { content: '♥'; color: #F48FB1; font-size: 12px; flex: none; }
+    /* 留言簿 */
+    #page-home .rt-gb-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; min-height: 0; }
+    #page-home .rt-gb-item { border: 1px solid #F9E5ED; background: #FFF9FB; border-radius: 12px; padding: 7px 10px; }
+    #page-home .rt-gb-q { font-size: 15px; color: #65515D; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    #page-home .rt-gb-r { font-size: 14px; color: #897783; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    #page-home .rt-gb-r b { color: #B98598; font-weight: 600; }
+    #page-home .rt-gb-d { font-size: 12px; color: #B7A6B0; margin-top: 2px; }
+    #page-home .rt-gb-empty { font-size: 14px; color: #897783; }
+    #page-home .rt-gb-go {
+      display: inline-flex; align-items: center; gap: 6px; margin-left: auto;
+      border: 1.5px solid #F8DDE8; background: #FCECF2; color: #65515D; border-radius: 999px;
+      padding: 5px 14px; font-size: 14px; font-weight: 600; transition: background .18s;
+    }
+    #page-home .rt-gb-go:hover { background: #F6C5D7; }
+
+    /* ④ 鼠标拖尾小星星 + 点击飘心 */
+    #rt-trail { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 9999; }
+    @media (max-width: 900px) {
+      #page-home .rt-gb-list { grid-template-columns: minmax(0, 1fr); }
+    }
   </style>
   <!-- 她 20261104：手机端英文版头像旁的两句介绍被挤成四行（每句各折一次），改成两句各一行；桌面端与中文版不动 -->
   <style id="en-hero-bio-2lines">
@@ -274,6 +322,22 @@
     <section class="home-gallery" id="home-gallery" aria-label="Gallery">
       <div class="hg-grid" id="hg-grid"></div>
     </section>
+    <!-- 中列：小柚的公告板 + 留言簿（她 20261226 21:28：把中间图库那块改成这个；图库代码留着） -->
+    <div class="home-rt-mid" id="home-rt-mid">
+      <section class="rt-card rt-notice">
+        <div class="rt-card-head"><span class="rt-new">NEW!</span><b data-zh="小柚的公告板" data-en="Yuki's Notice Board">小柚的公告板</b><span class="rt-head-r" data-zh="最后更新 2026.12.26" data-en="Last updated 2026.12.26">最后更新 2026.12.26</span></div>
+        <div class="rt-marquee"><div class="rt-marquee-in"><span data-zh="＊　欢迎光临小柚的小世界　＊　路过请留个脚印，喜欢的话去留言簿给我留一句话　＊　本站的图、手作和娃娃都是我自己拍的，请勿商用　＊　谢谢你今天也来看看我　＊" data-en="*  Welcome to Yuki's Little World  *  Leave a footprint on your way by, and say hello in the guestbook  *  All photos, handmade things and dolls here are my own — please don't use them commercially  *  Thank you for stopping by today  *">＊　欢迎光临小柚的小世界　＊　路过请留个脚印，喜欢的话去留言簿给我留一句话　＊　本站的图、手作和娃娃都是我自己拍的，请勿商用　＊　谢谢你今天也来看看我　＊</span></div></div>
+        <ul class="rt-notice-list">
+          <li><span data-zh="欢迎光临小柚的小世界，慢慢逛～" data-en="Welcome to Yuki's Little World — take your time.">欢迎光临小柚的小世界，慢慢逛～</span></li>
+          <li><span data-zh="原创圈、小铺、BJD 都是我自己在弄的，随便看看" data-en="Original Circle, the shop and BJD are all run by me — have a look around.">原创圈、小铺、BJD 都是我自己在弄的，随便看看</span></li>
+          <li><span data-zh="留言簿就在右边，写一句话给我吧" data-en="The guestbook is right here — say hi.">留言簿就在右边，写一句话给我吧</span></li>
+        </ul>
+      </section>
+      <section class="rt-card rt-gb">
+        <div class="rt-card-head"><b data-zh="✎ 留言簿" data-en="✎ Guestbook">✎ 留言簿</b><a class="rt-gb-go" href="/askbox/"><span data-zh="✎ 写留言" data-en="✎ Write a message">✎ 写留言</span></a></div>
+        <div class="rt-gb-list" id="rt-gb-list"></div>
+      </section>
+    </div>
     <aside class="home-cal-col">
       <div id="home-cal">
         <div class="cal-main">
@@ -301,7 +365,6 @@
     <!-- 右边：月历 + 重要日子（Apple Calendar 式；数据存 important_days 表，与后台同一套） -->
 
   </div>
-
     <!-- 添加重要日子：小弹窗（不撑开主页） -->
     <div class="cal-modal-mask" id="cal-modal-mask"></div>
     <div class="cal-modal" id="cal-modal">
@@ -2023,6 +2086,83 @@
   function initSiteFooter() { renderSiteFooter(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initSiteFooter);
   else initSiteFooter();
+</script>
+
+<script id="home-retro-js">
+/* 她 20261226 21:23 / 21:28 / 21:47：古早 blog —— 留言簿（真实留言）+ 鼠标拖尾小星星 / 点击飘心（站名 / 更新履历 / 音乐条 / 徽章都已按她说的删掉） */
+(function () {
+  var isEn = (document.documentElement.lang || '').indexOf('en') === 0;
+  function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+
+  /* ① 留言簿：跟 /askbox/ 留言墙同一份数据（questions 表），取最近 3 条 */
+  function fmtD(iso) { if (!iso) return ''; var d = new Date(iso); return (d.getMonth() + 1) + '.' + d.getDate(); }
+  function loadGb() {
+    var list = document.getElementById('rt-gb-list');
+    if (!list) return;
+    if (!window.ykAuthFetch) { list.innerHTML = ''; return; }
+    ykAuthFetch('questions?select=id,content,reply,created_at&order=created_at.desc&limit=3').then(function (rows) {
+      if (!Array.isArray(rows) || !rows.length) {
+        list.innerHTML = '<div class="rt-gb-empty">' + (isEn ? 'No messages yet — say hi!' : '还没人留言，来做第一个吧～') + '</div>';
+        return;
+      }
+      list.innerHTML = rows.map(function (q) {
+        var reply = q.reply ? '<div class="rt-gb-r"><b>' + (isEn ? 'Yuki: ' : '柚子：') + '</b>' + esc(q.reply) + '</div>' : '';
+        return '<div class="rt-gb-item"><div class="rt-gb-q">' + esc(q.content) + '</div>' + reply +
+               '<div class="rt-gb-d">' + fmtD(q.created_at) + '</div></div>';
+      }).join('');
+    }).catch(function () {
+      list.innerHTML = '<div class="rt-gb-empty">' + (isEn ? 'Could not load messages' : '留言加载失败了，等下再刷新试试') + '</div>';
+    });
+  }
+  loadGb();
+
+  /* ③ 鼠标拖尾小星星 + 点击飘心 */
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (window.innerWidth < 901) return;               /* 手机不撒，省电 */
+  var cv = document.createElement('canvas'); cv.id = 'rt-trail'; cv.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(cv);
+  var ctx = cv.getContext('2d'), dpr = Math.min(window.devicePixelRatio || 1, 2), P = [], raf2 = 0;
+  function size() { cv.width = innerWidth * dpr; cv.height = innerHeight * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+  size(); addEventListener('resize', size);
+  var GLYPH = ['♥', '☆', '✿', '·', '♡'], COL = ['#F48FB1', '#F6C5D7', '#F9B7CF', '#E9A7C4'];
+  function spawn(x, y, burst) {
+    var k = burst ? 5 : 1;
+    for (var i = 0; i < k; i++) {
+      if (P.length > 70) break;
+      P.push({
+        x: x + (Math.random() - .5) * 12, y: y + (Math.random() - .5) * 12,
+        vx: (Math.random() - .5) * (burst ? 1.5 : .5), vy: burst ? -(0.6 + Math.random() * 1.1) : 0.12 + Math.random() * .35,
+        r: 6 + Math.random() * 7, life: 0, ttl: burst ? 40 + Math.random() * 22 : 26 + Math.random() * 16,
+        ch: GLYPH[Math.floor(Math.random() * GLYPH.length)], c: COL[Math.floor(Math.random() * COL.length)],
+        spin: (Math.random() - .5) * .05, rot: (Math.random() - .5) * .6
+      });
+    }
+    if (!raf2) raf2 = requestAnimationFrame(tick);
+  }
+  var lx = -999, ly = -999;
+  addEventListener('mousemove', function (e) {
+    var dx = e.clientX - lx, dy = e.clientY - ly;
+    if (dx * dx + dy * dy < 196) return;             /* 每挪 14px 撒一颗 */
+    lx = e.clientX; ly = e.clientY; spawn(e.clientX, e.clientY, false);
+  }, { passive: true });
+  addEventListener('click', function (e) { spawn(e.clientX, e.clientY, true); }, { passive: true });
+  function tick() {
+    ctx.clearRect(0, 0, innerWidth, innerHeight);
+    for (var i = P.length - 1; i >= 0; i--) {
+      var p = P[i];
+      p.life++; p.x += p.vx; p.y += p.vy; p.vy += p.life > p.ttl * .5 ? 0.04 : 0; p.rot += p.spin;
+      if (p.life >= p.ttl) { P.splice(i, 1); continue; }
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, 1 - p.life / p.ttl);
+      ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+      ctx.fillStyle = p.c; ctx.font = (p.r * 1.6).toFixed(0) + 'px "Millo Body", "PingFang SC", serif';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(p.ch, 0, 0);
+      ctx.restore();
+    }
+    if (P.length) { raf2 = requestAnimationFrame(tick); } else { raf2 = 0; ctx.clearRect(0, 0, innerWidth, innerHeight); }
+  }
+})();
 </script>
 </body>
 </html>
