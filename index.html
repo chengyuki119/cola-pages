@@ -49,9 +49,9 @@
 <meta name="apple-mobile-web-app-title" content="小柚的小世界">
 <link rel="stylesheet" href="/css/site.css?v=20261226B">
   <link rel="stylesheet" href="/site-menu.css?v=20261226C">
-  <link rel="stylesheet" href="/css/site-side.css?v=20261226P">
+  <link rel="stylesheet" href="/css/site-side.css?v=20261227C">
     <script src="/site-menu.js?v=20261226G" defer></script>
-  <script src="/js/site-side.js?v=20261227A" defer></script>
+  <script src="/js/site-side.js?v=20261227C" defer></script>
   <link rel="stylesheet" href="/css/button-theme.css?v=20261117H">
   <!-- 她 20261104：英文版手机端「重要日子明细」固定两行（分类 / 重复+周年），中文版不动 -->
   <style id="en-cal-sub-2lines">
@@ -183,7 +183,7 @@
 
     /* ═══════════ 她 20261226 21:23 / 21:28：古早 blog 元素 ═══════════ */
     /* ① 壁纸：粉白小点阵（极淡，几乎看不出） */
-    body.home { background-color: #FFF8FA; background-image: radial-gradient(#FBE9F0 1.2px, transparent 1.2px); background-size: 13px 13px; }
+    /* 粉白波点壁纸已挪到 css/site-side.css，全站每一页都有（她 20261226 22:42） */
 
     /* ② 中列：图库那块让给「小柚的公告板 + 留言簿」（她 20261226 21:28）—— 图库代码和样式都留着，删掉下面那行 display:none 就回来 */
     #page-home .home-gallery { display: none !important; }
@@ -216,6 +216,20 @@
     #page-home .rt-gb-r b { color: #B98598; font-weight: 600; }
     #page-home .rt-gb-d { font-size: 12px; color: #B7A6B0; margin-top: 2px; }
     #page-home .rt-gb-empty { font-size: 14px; color: #897783; }
+    /* 她 20261226 22:44：留言簿管理员能在主页直接回复（登录后台后每条右上角才出「⋮」→ 回复 / 去后台） */
+    #page-home .rt-gb-item { position: relative; }
+    #page-home .rt-gb-k { display: none; position: absolute; top: 3px; right: 5px; width: 22px; height: 22px; border: 0; background: transparent; color: #B98598; font-size: 16px; line-height: 1; cursor: pointer; border-radius: 6px; }
+    #page-home .rt-gb-k:hover { background: #FCECF2; }
+    #page-home .rt-gb-list.admin .rt-gb-k { display: block; }
+    #page-home .rt-gb-menu { display: none; position: absolute; top: 26px; right: 5px; z-index: 5; background: #FFFFFF; border: 1.5px solid #F9E5ED; border-radius: 10px; box-shadow: 0 6px 18px rgba(180,120,150,.18); padding: 4px; min-width: 108px; }
+    #page-home .rt-gb-item.menu-on .rt-gb-menu { display: block; }
+    #page-home .rt-gb-menu button, #page-home .rt-gb-menu a { display: block; width: 100%; text-align: left; background: transparent; border: 0; padding: 6px 9px; border-radius: 7px; font-size: 13.5px; color: #65515D; cursor: pointer; text-decoration: none; white-space: nowrap; }
+    #page-home .rt-gb-menu button:hover, #page-home .rt-gb-menu a:hover { background: #FCECF2; }
+    #page-home .rt-gb-ta { width: 100%; min-height: 54px; font-size: 14px; line-height: 1.45; border: 1.5px solid #F8DDE8 !important; border-radius: 10px !important; padding: 6px 9px !important; background: #FFFFFF !important; color: #65515D; font-family: inherit; resize: vertical; }
+    #page-home .rt-gb-acts { display: flex; gap: 6px; margin-top: 6px; }
+    #page-home .rt-gb-acts button { border: 1.5px solid #F8DDE8; background: #FCECF2; color: #65515D; border-radius: 999px; padding: 3px 12px; font-size: 13px; font-weight: 600; cursor: pointer; }
+    #page-home .rt-gb-acts button:hover { background: #F6C5D7; }
+    #page-home .rt-gb-acts .rt-gb-cancel { background: #FFFFFF; }
     #page-home .rt-gb-go {
       display: inline-flex; align-items: center; gap: 6px; margin-left: auto;
       border: 1.5px solid #F8DDE8; background: #FCECF2; color: #65515D; border-radius: 999px;
@@ -223,8 +237,6 @@
     }
     #page-home .rt-gb-go:hover { background: #F6C5D7; }
 
-    /* ④ 鼠标拖尾小星星 + 点击飘心 */
-    #rt-trail { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 9999; }
     @media (max-width: 900px) {
       #page-home .rt-gb-list { grid-template-columns: minmax(0, 1fr); }
     }
@@ -301,16 +313,21 @@
       <a class="home-entry" href="/circle/">
         <b data-zh="原创圈" data-en="Original Circle">原创圈</b>
       </a>
-      <a class="home-entry" href="/bjd/">
-        <b data-zh="BJD" data-en="Doll Family">BJD</b>
+      <a class="home-entry" href="/color-card/">
+        <b data-zh="色卡" data-en="Color Cards">色卡</b>
+      </a>
+      <a class="home-entry" href="/circle/oc/">
+        <b data-zh="OC" data-en="OC">OC</b>
       </a>
       <a class="home-entry" href="/works/">
-        <b data-zh="稿件展示" data-en="Commissions">稿件展示</b>
+        <b data-zh="稿件" data-en="Commissions">稿件</b>
+      </a>
+      <a class="home-entry" href="/bjd/">
+        <b data-zh="BJD" data-en="Doll Family">BJD</b>
       </a>
       <a class="home-entry" href="/foodie/map/">
         <b data-zh="美食地图" data-en="Foodie Map">美食地图</b>
       </a>
-    
       <a class="home-entry" href="/receipt/">
         <b data-zh="小票收据" data-en="Receipt">小票收据</b>
       </a>
@@ -2089,79 +2106,109 @@
 </script>
 
 <script id="home-retro-js">
-/* 她 20261226 21:23 / 21:28 / 21:47：古早 blog —— 留言簿（真实留言）+ 鼠标拖尾小星星 / 点击飘心（站名 / 更新履历 / 音乐条 / 徽章都已按她说的删掉） */
+/* 她 20261226 21:23 → 22:44：古早 blog —— 留言簿（真实留言，本页内联；登录后台后能直接回复）；波点壁纸和鼠标拖尾在 css/site-side.css + js/site-side.js 全站共用 */
 (function () {
   var isEn = (document.documentElement.lang || '').indexOf('en') === 0;
   function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  var GB_ROWS = [], GB_ADMIN = false;
 
   /* ① 留言簿：跟 /askbox/ 留言墙同一份数据（questions 表），取最近 3 条 */
   function fmtD(iso) { if (!iso) return ''; var d = new Date(iso); return (d.getMonth() + 1) + '.' + d.getDate(); }
-  function loadGb() {
+  function gbRender() {
     var list = document.getElementById('rt-gb-list');
     if (!list) return;
-    if (!window.ykAuthFetch) { list.innerHTML = ''; return; }
+    list.className = 'rt-gb-list' + (GB_ADMIN ? ' admin' : '');
+    if (!GB_ROWS.length) {
+      list.innerHTML = '<div class="rt-gb-empty">' + (isEn ? 'No messages yet — say hi!' : '还没人留言，来做第一个吧～') + '</div>';
+      return;
+    }
+    list.innerHTML = GB_ROWS.map(function (q) {
+      var reply = q.reply ? '<div class="rt-gb-r"><b>' + (isEn ? 'Yuki: ' : '柚子：') + '</b>' + esc(q.reply) + '</div>' : '';
+      var ops = GB_ADMIN
+        ? '<button class="rt-gb-k" type="button" aria-label="' + (isEn ? 'Options' : '选项') + '">⋮</button>' +
+          '<div class="rt-gb-menu"><button type="button" class="rt-gb-m-reply">' + (isEn ? '✎ Reply' : '✎ 回复') + '</button>' +
+          '<a href="/admin.html#messages">' + (isEn ? '↗ Open in admin' : '↗ 去后台回复') + '</a></div>'
+        : '';
+      return '<div class="rt-gb-item" data-id="' + esc(q.id) + '">' + ops +
+             '<div class="rt-gb-q">' + esc(q.content) + '</div>' + reply +
+             '<div class="rt-gb-d">' + fmtD(q.created_at) + '</div></div>';
+    }).join('');
+  }
+  function loadGb() {
+    var list = document.getElementById('rt-gb-list');
+    if (!list || !window.ykAuthFetch) return;
     ykAuthFetch('questions?select=id,content,reply,created_at&order=created_at.desc&limit=3').then(function (rows) {
-      if (!Array.isArray(rows) || !rows.length) {
-        list.innerHTML = '<div class="rt-gb-empty">' + (isEn ? 'No messages yet — say hi!' : '还没人留言，来做第一个吧～') + '</div>';
-        return;
-      }
-      list.innerHTML = rows.map(function (q) {
-        var reply = q.reply ? '<div class="rt-gb-r"><b>' + (isEn ? 'Yuki: ' : '柚子：') + '</b>' + esc(q.reply) + '</div>' : '';
-        return '<div class="rt-gb-item"><div class="rt-gb-q">' + esc(q.content) + '</div>' + reply +
-               '<div class="rt-gb-d">' + fmtD(q.created_at) + '</div></div>';
-      }).join('');
+      GB_ROWS = Array.isArray(rows) ? rows : [];
+      gbRender();
     }).catch(function () {
       list.innerHTML = '<div class="rt-gb-empty">' + (isEn ? 'Could not load messages' : '留言加载失败了，等下再刷新试试') + '</div>';
     });
   }
   loadGb();
 
-  /* ③ 鼠标拖尾小星星 + 点击飘心 */
-  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  if (window.innerWidth < 901) return;               /* 手机不撒，省电 */
-  var cv = document.createElement('canvas'); cv.id = 'rt-trail'; cv.setAttribute('aria-hidden', 'true');
-  document.body.appendChild(cv);
-  var ctx = cv.getContext('2d'), dpr = Math.min(window.devicePixelRatio || 1, 2), P = [], raf2 = 0;
-  function size() { cv.width = innerWidth * dpr; cv.height = innerHeight * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
-  size(); addEventListener('resize', size);
-  var GLYPH = ['♥', '☆', '✿', '·', '♡'], COL = ['#F48FB1', '#F6C5D7', '#F9B7CF', '#E9A7C4'];
-  function spawn(x, y, burst) {
-    var k = burst ? 5 : 1;
-    for (var i = 0; i < k; i++) {
-      if (P.length > 70) break;
-      P.push({
-        x: x + (Math.random() - .5) * 12, y: y + (Math.random() - .5) * 12,
-        vx: (Math.random() - .5) * (burst ? 1.5 : .5), vy: burst ? -(0.6 + Math.random() * 1.1) : 0.12 + Math.random() * .35,
-        r: 6 + Math.random() * 7, life: 0, ttl: burst ? 40 + Math.random() * 22 : 26 + Math.random() * 16,
-        ch: GLYPH[Math.floor(Math.random() * GLYPH.length)], c: COL[Math.floor(Math.random() * COL.length)],
-        spin: (Math.random() - .5) * .05, rot: (Math.random() - .5) * .6
+  /* 管理员登录后（site-menu.js 用 shop_is_admin 确认过，__YK_ADMIN_OK）才出「⋮」；不是管理员就一直只读 */
+  (function waitAdmin() {
+    if (window.__YK_ADMIN_OK === true) { GB_ADMIN = true; gbRender(); return; }
+    var n = 0;
+    (function chk() {
+      if (window.__YK_ADMIN_OK === true) { GB_ADMIN = true; gbRender(); return; }
+      if (n++ > 40) return;
+      setTimeout(chk, 200);
+    })();
+  })();
+
+  function gbStartEdit(item) {
+    var id = item.getAttribute('data-id');
+    var q = GB_ROWS.filter(function (x) { return String(x.id) === String(id); })[0] || {};
+    item.className = 'rt-gb-item editing';
+    item.innerHTML = '<div class="rt-gb-q">' + esc(q.content) + '</div>' +
+      '<textarea class="rt-gb-ta" rows="2" placeholder="' + (isEn ? 'Write a reply…' : '写回复…') + '">' + esc(q.reply || '') + '</textarea>' +
+      '<div class="rt-gb-acts"><button type="button" class="rt-gb-save">' + (isEn ? 'Save' : '保存') + '</button>' +
+      '<button type="button" class="rt-gb-cancel">' + (isEn ? 'Cancel' : '取消') + '</button></div>';
+    var ta = item.querySelector('.rt-gb-ta'); if (ta) ta.focus();
+  }
+  function gbSave(item) {
+    var id = item.getAttribute('data-id');
+    var ta = item.querySelector('.rt-gb-ta'), btn = item.querySelector('.rt-gb-save');
+    var reply = ((ta && ta.value) || '').trim();
+    if (!reply) { alert(isEn ? 'Reply cannot be empty.' : '回复不能为空哦'); return; }
+    if (btn) btn.disabled = true;
+    window.ykToken().then(function (at) {
+      if (!at) throw new Error('no session');
+      return fetch(window.DB_BASE + 'questions?id=eq.' + encodeURIComponent(id), {
+        method: 'PATCH',
+        headers: { 'apikey': window.DB_HEADERS.apikey, 'Authorization': 'Bearer ' + at, 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
+        body: JSON.stringify({ reply: reply, replied_at: new Date().toISOString(), status: 'replied' })
       });
-    }
-    if (!raf2) raf2 = requestAnimationFrame(tick);
+    }).then(function (r) {
+      if (!r.ok) throw new Error('patch ' + r.status);
+      loadGb();                     /* 保存后回读库，显示以库为准 */
+    }).catch(function (err) {
+      if (btn) btn.disabled = false;
+      alert((isEn ? 'Save failed, try again' : '保存失败，再试一次') + (err && err.message ? '（' + err.message + '）' : ''));
+    });
   }
-  var lx = -999, ly = -999;
-  addEventListener('mousemove', function (e) {
-    var dx = e.clientX - lx, dy = e.clientY - ly;
-    if (dx * dx + dy * dy < 196) return;             /* 每挪 14px 撒一颗 */
-    lx = e.clientX; ly = e.clientY; spawn(e.clientX, e.clientY, false);
-  }, { passive: true });
-  addEventListener('click', function (e) { spawn(e.clientX, e.clientY, true); }, { passive: true });
-  function tick() {
-    ctx.clearRect(0, 0, innerWidth, innerHeight);
-    for (var i = P.length - 1; i >= 0; i--) {
-      var p = P[i];
-      p.life++; p.x += p.vx; p.y += p.vy; p.vy += p.life > p.ttl * .5 ? 0.04 : 0; p.rot += p.spin;
-      if (p.life >= p.ttl) { P.splice(i, 1); continue; }
-      ctx.save();
-      ctx.globalAlpha = Math.max(0, 1 - p.life / p.ttl);
-      ctx.translate(p.x, p.y); ctx.rotate(p.rot);
-      ctx.fillStyle = p.c; ctx.font = (p.r * 1.6).toFixed(0) + 'px "Millo Body", "PingFang SC", serif';
-      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.fillText(p.ch, 0, 0);
-      ctx.restore();
-    }
-    if (P.length) { raf2 = requestAnimationFrame(tick); } else { raf2 = 0; ctx.clearRect(0, 0, innerWidth, innerHeight); }
+
+  var listEl = document.getElementById('rt-gb-list');
+  if (listEl) {
+    listEl.addEventListener('click', function (e) {
+      var item = e.target.closest('.rt-gb-item'); if (!item) return;
+      if (e.target.closest('.rt-gb-k')) {
+        var open = item.className.indexOf('menu-on') >= 0;
+        Array.prototype.forEach.call(listEl.querySelectorAll('.rt-gb-item'), function (x) { x.classList.remove('menu-on'); });
+        if (!open) item.classList.add('menu-on');
+        return;
+      }
+      if (e.target.closest('.rt-gb-m-reply')) { gbStartEdit(item); return; }
+      if (e.target.closest('.rt-gb-save')) { gbSave(item); return; }
+      if (e.target.closest('.rt-gb-cancel')) { gbRender(); return; }
+    });
   }
+  document.addEventListener('click', function (e) {      /* 点别处收起「⋮」菜单 */
+    if (!e.target.closest('.rt-gb-item') && listEl) {
+      Array.prototype.forEach.call(listEl.querySelectorAll('.rt-gb-item'), function (x) { x.classList.remove('menu-on'); });
+    }
+  });
 })();
 </script>
 </body>

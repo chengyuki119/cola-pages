@@ -18,12 +18,14 @@
   if (document.querySelector('.site-side')) return;
 
   var ITEMS = [
-    // 她 20261226 19:09：小铺这一项用日文名「柚の小铺」（去掉「小」），中英一致
-    { zh: '柚の小铺',   en: '柚の小铺',   url: '/shop/',       cur: /^\/shop(\/|\.html)?$/ },
+    // 她 20261226 22:46：原创圈拆成四个并列入口（原创圈=门槛 / 色卡 / OC / 稿件），一共 10 项
+    { zh: '柚の小铺',   en: '柚の小铺',        url: '/shop/',       cur: /^\/shop(\/|\.html)?$/ },
     { zh: '照片展示', en: 'Photo Gallery',   url: '/photos/',     cur: /^\/photos\// },
-    { zh: '原创圈',   en: 'Original Circle',              url: '/circle/',     cur: /^\/(circle|color-card)\// },
+    { zh: '原创圈',   en: 'Original Circle', url: '/circle/',     cur: /^\/circle(\/|\.html)?$/ },
+    { zh: '色卡',     en: 'Color Cards',     url: '/color-card/', cur: /^\/color-card\// },
+    { zh: 'OC',       en: 'OC',              url: '/circle/oc/',  cur: /^\/circle\/oc\// },
+    { zh: '稿件',     en: 'Commissions',     url: '/works/',      cur: /^\/works\// },
     { zh: 'BJD',      en: 'BJD',             url: '/bjd/',        cur: /^\/bjd\// },
-    { zh: '稿件展示', en: 'Commissions',     url: '/works/',      cur: /^\/works\// },
     { zh: '美食地图', en: 'Foodie Map',      url: '/foodie/map/', cur: /^\/foodie\// },
     { zh: '小票收据', en: 'Receipt',         url: '/receipt/',    cur: /^\/receipt\// },
     { zh: '我的账号', en: 'My Account',      url: '/account/',    cur: /^\/account\// }
@@ -69,4 +71,54 @@
 
   document.body.appendChild(aside);
   document.body.classList.add('has-site-side');
+
+  /* 她 20261226 22:42：主页那个鼠标拖尾小星星 / 点击飘心同步到全站（桌面端才撒，尊重「减少动态效果」） */
+  (function () {
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (window.innerWidth < 901) return;
+    if (document.getElementById('rt-trail')) return;
+    var cv = document.createElement('canvas'); cv.id = 'rt-trail'; cv.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(cv);
+    var ctx = cv.getContext('2d'), dpr = Math.min(window.devicePixelRatio || 1, 2), P = [], raf = 0;
+    function size() { cv.width = innerWidth * dpr; cv.height = innerHeight * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+    size(); addEventListener('resize', size);
+    var GLYPH = ['♥', '☆', '✿', '·', '♡'], COL = ['#F48FB1', '#F6C5D7', '#F9B7CF', '#E9A7C4'];
+    function spawn(x, y, burst) {
+      var k = burst ? 5 : 1;
+      for (var i = 0; i < k; i++) {
+        if (P.length > 70) break;
+        P.push({
+          x: x + (Math.random() - .5) * 12, y: y + (Math.random() - .5) * 12,
+          vx: (Math.random() - .5) * (burst ? 1.5 : .5), vy: burst ? -(0.6 + Math.random() * 1.1) : 0.12 + Math.random() * .35,
+          r: 6 + Math.random() * 7, life: 0, ttl: burst ? 40 + Math.random() * 22 : 26 + Math.random() * 16,
+          ch: GLYPH[Math.floor(Math.random() * GLYPH.length)], c: COL[Math.floor(Math.random() * COL.length)],
+          spin: (Math.random() - .5) * .05, rot: (Math.random() - .5) * .6
+        });
+      }
+      if (!raf) raf = requestAnimationFrame(tick);
+    }
+    var lx = -999, ly = -999;
+    addEventListener('mousemove', function (e) {
+      var dx = e.clientX - lx, dy = e.clientY - ly;
+      if (dx * dx + dy * dy < 196) return;
+      lx = e.clientX; ly = e.clientY; spawn(e.clientX, e.clientY, false);
+    }, { passive: true });
+    addEventListener('click', function (e) { spawn(e.clientX, e.clientY, true); }, { passive: true });
+    function tick() {
+      ctx.clearRect(0, 0, innerWidth, innerHeight);
+      for (var i = P.length - 1; i >= 0; i--) {
+        var pp = P[i];
+        pp.life++; pp.x += pp.vx; pp.y += pp.vy; pp.vy += pp.life > pp.ttl * .5 ? 0.04 : 0; pp.rot += pp.spin;
+        if (pp.life >= pp.ttl) { P.splice(i, 1); continue; }
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, 1 - pp.life / pp.ttl);
+        ctx.translate(pp.x, pp.y); ctx.rotate(pp.rot);
+        ctx.fillStyle = pp.c; ctx.font = (pp.r * 1.6).toFixed(0) + 'px "Millo Body", "PingFang SC", serif';
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText(pp.ch, 0, 0);
+        ctx.restore();
+      }
+      if (P.length) { raf = requestAnimationFrame(tick); } else { raf = 0; ctx.clearRect(0, 0, innerWidth, innerHeight); }
+    }
+  })();
 })();
