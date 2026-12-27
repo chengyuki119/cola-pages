@@ -251,16 +251,16 @@
 
     /* ═══════════ 20261227：手机端布局修复 ═══════════
        根因：中列 .home-rt-mid 写死了 grid-column:2 / grid-row:1，手机单列时没被重置，
-       硬撑出第 2 列，把目录和日历压成 0 宽（字竖着叠成一列）。这里统一重置 + 重排顺序：目录 → 日历 → 公告板/留言簿。 */
+       硬撑出第 2 列，把目录和日历压成 0 宽（字竖着叠成一列）。这里统一重置 + 重排顺序：公告板/留言簿 → 日历 → 目录（她 20261227）。 */
     @media (max-width: 900px) {
       #page-home .home-dash { grid-template-columns: minmax(0, 1fr); gap: 12px; }
       #page-home .home-dash > .home-entries,
       #page-home .home-dash > .home-rt-mid,
       #page-home .home-dash > .home-cal-col,
       #page-home .home-dash > .home-gallery { grid-column: auto; grid-row: auto; min-width: 0; }
-      #page-home .home-dash > .home-entries { order: 1; }
+      #page-home .home-dash > .home-rt-mid { order: 1; }
       #page-home .home-dash > .home-cal-col { order: 2; }
-      #page-home .home-dash > .home-rt-mid { order: 3; }
+      #page-home .home-dash > .home-entries { order: 3; }
       #page-home .home-entries { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; padding: 8px; }
       #page-home .home-entry { padding: 9px 8px; text-align: center; }
       #page-home .home-entry b { font-size: 14.5px; }
