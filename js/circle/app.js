@@ -204,6 +204,8 @@
         <span class="privacy-label">${icon('lock')}仅保存在本机</span>
         <div class="mk-top-actions">
           <button type="button" class="button quiet small" data-action="backup">${icon('database')}<span>备份与恢复</span></button>
+          <button type="button" class="button secondary small" data-action="custom-cats">${icon('layers')}<span>自定义分类</span></button>
+          <button type="button" class="button primary small" data-action="add-records">${icon('upload')}<span>录入证明</span></button>
         </div>
       </div>
       <nav class="mk-view-tabs" aria-label="门槛手账">
@@ -340,14 +342,9 @@
     const refundedCount = all.filter((r) => M.isRefunded(r)).length;
     const tiles = M.tilesFor(lib, state.catMap);
 
+    /* 她 20261226 20:36：「这个感觉可以删掉 然后把 p3 往上挪」——删掉这行说明文案，
+       自定义分类 / 录入证明 两个按钮并进顶部动作行（就在「备份与恢复」旁边），overview 直接顶上来 */
     view.innerHTML = `
-      <div class="mk-heading">
-        <p class="mk-lead">记录收到的证明截图，按分类算清楚一共花了多少。</p>
-        <div class="button-row">
-          <button type="button" class="button secondary" data-action="custom-cats">${icon('layers')}<span>自定义分类</span></button>
-          <button type="button" class="button primary" data-action="add-records">${icon('upload')}<span>录入证明</span></button>
-        </div>
-      </div>
       <section class="overview" aria-label="金额概览">
         <div class="metric">
           <span>已记录金额</span>
