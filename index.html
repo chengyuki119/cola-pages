@@ -51,7 +51,7 @@
   <link rel="stylesheet" href="/site-menu.css?v=20261226C">
   <link rel="stylesheet" href="/css/site-side.css?v=20261226P">
     <script src="/site-menu.js?v=20261226G" defer></script>
-  <script src="/js/site-side.js?v=20261226J" defer></script>
+  <script src="/js/site-side.js?v=20261227A" defer></script>
   <link rel="stylesheet" href="/css/button-theme.css?v=20261117H">
   <!-- 她 20261104：英文版手机端「重要日子明细」固定两行（分类 / 重复+周年），中文版不动 -->
   <style id="en-cal-sub-2lines">
@@ -95,6 +95,9 @@
       padding: clamp(11px, .95vw, 18px) clamp(12px, 1.05vw, 20px); border: 1.5px solid #F9E5ED; border-radius: 18px; background: #FFFFFF;
       box-shadow: 0 4px 16px rgba(180,120,150,.10);
     }
+    /* 她 20261226 21:20：头像卡可点，去后台 Profile 编辑 */
+    #page-home a.avatar-row { text-decoration: none; color: inherit; cursor: pointer; transition: box-shadow .2s, border-color .2s; }
+    #page-home a.avatar-row:hover { box-shadow: 0 6px 20px rgba(180,120,150,.22); border-color: #F6C5D7; }
     #page-home .avatar { width: clamp(64px, 5.2vw, 96px); height: clamp(64px, 5.2vw, 96px); border-width: 3px; }  /* 她 20261226 17:29：「这个弄小点」 */
     #page-home .hero-name { padding-bottom: 0; text-align: center; }
     #page-home .hero-name h1 { text-align: center; font-size: clamp(20px, 1.45vw, 30px); text-shadow: none; }
@@ -225,13 +228,14 @@
 
   <header class="hero">
     <div class="hero-inner">
-      <div class="avatar-row">
+      <!-- 她 20261226 21:20：点头像卡去后台 Profile 编辑 -->
+      <a class="avatar-row" href="/admin.html#profile" aria-label="编辑资料">
         <div class="avatar"><img src="/avatar.jpg" alt="头像" style="width:100%;height:100%;object-fit:cover;border-radius:50%;"></div>
         <div class="hero-name">
           <h1 data-zh="Yuki/柚子" data-en="Yuki/柚子">Yuki/柚子</h1>
           <p><span data-zh="ᜊ ·̩͙ Hello~ 欢迎来到小柚世界の指南 ·̩͙ ᜊ" data-en="ᜊ ·̩͙ Hello~ Welcome to Yuki’s Little World ·̩͙ ᜊ">ᜊ ·̩͙ Hello~ 欢迎来到小柚世界の指南 ·̩͙ ᜊ</span><br><span data-zh="°⑅+「全世界最好の小桓宝宝」+⑅°" data-en="°⑅+「The Best Baby HuanHuan in the Whole World」+⑅°">°⑅+「全世界最好の小桓宝宝」+⑅°</span></p>
         </div>
-      </div>
+      </a>
       <!-- 右上：朋友圈封面（整张显示，不裁切） -->
       <figure class="home-cover"><img class="hero-img" src="/home-cover-20261122.jpg?v=20261122a" alt=""></figure>
     </div>

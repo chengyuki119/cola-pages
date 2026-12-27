@@ -39,8 +39,9 @@
   if (!isHome) {
     var av = document.createElement('a');
     av.className = 'side-avatar';
-    av.href = lang('/');
-    av.setAttribute('aria-label', t('返回主页', 'Back to Home'));
+    av.href = '/admin.html#profile';   /* 她 20261226 21:20：点头像卡去后台 Profile 编辑 */
+    av.setAttribute('aria-label', t('编辑资料', 'Edit profile'));
+    av.title = t('编辑资料', 'Edit profile');
     var sig1zh = 'ᜊ ·̩͙ Hello~ 欢迎来到小柚世界の指南 ·̩͙ ᜊ';
     var sig1en = 'ᜊ ·̩͙ Hello~ Welcome to Yuki’s Little World ·̩͙ ᜊ';
     var sig2zh = '°⑅+「全世界最好の小桓宝宝」+⑅°';
