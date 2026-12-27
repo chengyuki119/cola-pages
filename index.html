@@ -237,8 +237,41 @@
     }
     #page-home .rt-gb-go:hover { background: #F6C5D7; }
 
+    #page-home .rt-gb-more {
+      display: inline-flex; align-items: center; justify-content: center; align-self: center;
+      margin: 2px auto 0; border: 1.5px solid #F8DDE8; background: #FCECF2; color: #65515D;
+      border-radius: 999px; padding: 5px 16px; font-size: 14px; font-weight: 600; font-family: inherit; cursor: pointer;
+      transition: background .18s;
+    }
+    #page-home .rt-gb-more:hover { background: #F6C5D7; }
+
     @media (max-width: 900px) {
       #page-home .rt-gb-list { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    /* ═══════════ 20261227：手机端布局修复 ═══════════
+       根因：中列 .home-rt-mid 写死了 grid-column:2 / grid-row:1，手机单列时没被重置，
+       硬撑出第 2 列，把目录和日历压成 0 宽（字竖着叠成一列）。这里统一重置 + 重排顺序：目录 → 日历 → 公告板/留言簿。 */
+    @media (max-width: 900px) {
+      #page-home .home-dash { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+      #page-home .home-dash > .home-entries,
+      #page-home .home-dash > .home-rt-mid,
+      #page-home .home-dash > .home-cal-col,
+      #page-home .home-dash > .home-gallery { grid-column: auto; grid-row: auto; min-width: 0; }
+      #page-home .home-dash > .home-entries { order: 1; }
+      #page-home .home-dash > .home-cal-col { order: 2; }
+      #page-home .home-dash > .home-rt-mid { order: 3; }
+      #page-home .home-entries { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; padding: 8px; }
+      #page-home .home-entry { padding: 9px 8px; text-align: center; }
+      #page-home .home-entry b { font-size: 14.5px; }
+      #page-home .rt-card { padding: 12px; }
+      #page-home .rt-card-head { flex-wrap: wrap; row-gap: 4px; }
+      #page-home .rt-gb-go { padding: 4px 12px; font-size: 13.5px; }
+      #page-home .rt-gb-q, #page-home .rt-gb-r { white-space: normal; overflow: visible; text-overflow: clip; word-break: break-word; }
+      #page-home #home-cal .cal-grid { gap: 2px; }
+      #page-home #home-cal .cal-day { padding: 6px 0; }
+      #page-home #home-cal .cal-wd { padding: 4px 0; }
+      #page-home #cal-upcoming { max-height: none; }
     }
   </style>
   <!-- 她 20261104：手机端英文版头像旁的两句介绍被挤成四行（每句各折一次），改成两句各一行；桌面端与中文版不动 -->
@@ -353,6 +386,7 @@
       <section class="rt-card rt-gb">
         <div class="rt-card-head"><b data-zh="✎ 留言簿" data-en="✎ Guestbook">✎ 留言簿</b><a class="rt-gb-go" href="/askbox/"><span data-zh="✎ 写留言" data-en="✎ Write a message">✎ 写留言</span></a></div>
         <div class="rt-gb-list" id="rt-gb-list"></div>
+        <button class="rt-gb-more" id="rt-gb-more" type="button" style="display:none;"></button>
       </section>
     </div>
     <aside class="home-cal-col">
@@ -2110,19 +2144,22 @@
 (function () {
   var isEn = (document.documentElement.lang || '').indexOf('en') === 0;
   function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
-  var GB_ROWS = [], GB_ADMIN = false;
+  var GB_ROWS = [], GB_ADMIN = false, GB_OPEN = false, GB_SHOW = 3;
 
-  /* ① 留言簿：跟 /askbox/ 留言墙同一份数据（questions 表），取最近 3 条 */
+  /* ① 留言簿：跟 /askbox/ 留言墙同一份数据（questions 表）—— 全量拉取，主页默认露 3 条，点「展开」看全部（她 20261227） */
   function fmtD(iso) { if (!iso) return ''; var d = new Date(iso); return (d.getMonth() + 1) + '.' + d.getDate(); }
   function gbRender() {
     var list = document.getElementById('rt-gb-list');
+    var moreBtn = document.getElementById('rt-gb-more');
     if (!list) return;
     list.className = 'rt-gb-list' + (GB_ADMIN ? ' admin' : '');
     if (!GB_ROWS.length) {
       list.innerHTML = '<div class="rt-gb-empty">' + (isEn ? 'No messages yet — say hi!' : '还没人留言，来做第一个吧～') + '</div>';
+      if (moreBtn) moreBtn.style.display = 'none';
       return;
     }
-    list.innerHTML = GB_ROWS.map(function (q) {
+    var shown = GB_OPEN ? GB_ROWS : GB_ROWS.slice(0, GB_SHOW);
+    list.innerHTML = shown.map(function (q) {
       var reply = q.reply ? '<div class="rt-gb-r"><b>' + (isEn ? 'Yuki: ' : '柚子：') + '</b>' + esc(q.reply) + '</div>' : '';
       var ops = GB_ADMIN
         ? '<button class="rt-gb-k" type="button" aria-label="' + (isEn ? 'Options' : '选项') + '">⋮</button>' +
@@ -2133,11 +2170,21 @@
              '<div class="rt-gb-q">' + esc(q.content) + '</div>' + reply +
              '<div class="rt-gb-d">' + fmtD(q.created_at) + '</div></div>';
     }).join('');
+    if (moreBtn) {
+      if (GB_ROWS.length > GB_SHOW) {
+        moreBtn.style.display = '';
+        moreBtn.textContent = GB_OPEN
+          ? (isEn ? 'Show less' : '收起')
+          : (isEn ? ('Show all ' + GB_ROWS.length + ' messages ▾') : ('展开全部 ' + GB_ROWS.length + ' 条留言 ▾'));
+      } else {
+        moreBtn.style.display = 'none';
+      }
+    }
   }
   function loadGb() {
     var list = document.getElementById('rt-gb-list');
     if (!list || !window.ykAuthFetch) return;
-    ykAuthFetch('questions?select=id,content,reply,created_at&order=created_at.desc&limit=3').then(function (rows) {
+    ykAuthFetch('questions?select=id,content,reply,created_at&order=created_at.desc&limit=500').then(function (rows) {
       GB_ROWS = Array.isArray(rows) ? rows : [];
       gbRender();
     }).catch(function () {
@@ -2188,6 +2235,9 @@
       alert((isEn ? 'Save failed, try again' : '保存失败，再试一次') + (err && err.message ? '（' + err.message + '）' : ''));
     });
   }
+
+  var gbMore = document.getElementById('rt-gb-more');
+  if (gbMore) gbMore.addEventListener('click', function () { GB_OPEN = !GB_OPEN; gbRender(); });
 
   var listEl = document.getElementById('rt-gb-list');
   if (listEl) {
