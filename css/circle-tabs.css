@@ -3,7 +3,7 @@
    选中态 #F6C5D7，未选中白底 #F8DDE8 描边 */
 /* 原创圈四页共用的顶部切换条（挂在 .subpage-header 里） */
 .circle-tabs {
-  max-width: var(--page-w, 1500px); margin: 14px auto 34px; padding: 0 24px; /* 她 20261226 19:09：标签条跟下面的内容离得太近 */
+  max-width: var(--page-w, 1500px); margin: 14px auto 14px; padding: 0 24px; /* 她 20261226 19:09 曾要求留 34px；20:44「图二（返回+标签条）不用移动，下面的可以往上」→ 收回 14px */
   display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
 }
 .circle-tab {

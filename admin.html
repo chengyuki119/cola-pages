@@ -949,6 +949,10 @@ h1, h2, .subpage-title { font-family: "Millo Body Heavy", -apple-system, "PingFa
     /* 编辑中的卡片占满整行：表单不再被左侧缩略图挤窄 */
     #product-list .shop-item.editing { grid-column: 1 / -1; }
   </style>
+  <style id="adm-no-menu">
+    /* 她 20261226 20:46：后台不要全站那个从上往下展开的 index 菜单（汉堡按钮 / 遮罩 / 菜单面板一起藏掉） */
+    .burger, #menu-mask, #menu { display: none !important; }
+  </style>
 </head>
 <body>
 <header class="topbar">
