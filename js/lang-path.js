@@ -45,7 +45,10 @@
     '/foodie/recommend/', // 她 20261212 §三：小柚推荐独立页（主页重构后从地图页分出）
     '/foodie/restaurant/',
     '/what-to-eat/',
-    '/collection/' // 她 20261124：收藏展示主页面（中英双路径）
+    '/collection/', // 她 20261124：收藏展示主页面（中英双路径）
+    '/circle/', // 她 20261226：原创圈（我的门槛 / 我的色卡 / 我的OC / 我的稿件）
+    '/circle/oc/', // 她 20261226：原创圈 · 我的OC
+    '/receipt/' // 她 20261226 17:06：小票收据
   ];
 
   var path = location.pathname || '/';

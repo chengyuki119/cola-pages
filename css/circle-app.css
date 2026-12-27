@@ -1,0 +1,460 @@
+
+/* ═══════════════════════════════════════════════════════════
+   原创圈 · 我的门槛（门槛手账）样式
+   · 站点外壳（顶栏 / 汉堡菜单 / 粉色横幅 / 返回链接）走 /css/site.css + /site-menu.css
+   · 门槛手账本体全部收在 .mk-app 里，避免和全站样式互相污染
+   · 配色按全站色板：主字 #65515D / 次 #897783 / 金额 #F48FB1 /
+     主按钮底 #FCECF2 描边 #F8DDE8 选中 #F6C5D7 / 边框 #F9E5ED / 卡底 #FFFFFF
+   ═══════════════════════════════════════════════════════════ */
+
+/* 页面主体容器：与全站 1200px 内容同宽 */
+.mk-app {
+  --bg: #FFF8FA;
+  --surface: #FFFFFF;
+  --surface-soft: #FDF5F9;
+  --surface-warm: #FCECF2;
+  --ink: #65515D;
+  --muted: #897783;
+  --line: #F9E5ED;
+  --line-strong: #F2D7E3;
+  --accent: #B98598;
+  --accent-dark: #9C6479;
+  --accent-soft: #FCECF2;
+  --accent-line: #F8DDE8;
+  --cta: #FCECF2;
+  --cta-hover: #F6C5D7;
+  --ring: #B98598;
+  --price: #F48FB1;
+  --danger: #D96570;
+  --danger-soft: #FDEEF0;
+  --green: #5FA777;
+  --green-soft: #EDF6F0;
+  --radius: 16px;
+  --soft-shadow: 0 4px 16px #c98aa51a;
+  --touch: 44px;
+  max-width: var(--page-w, 1500px); margin: 0 auto; padding: 26px 24px 64px;
+  font: 17px/1.6 "Millo Body", -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  color: var(--ink);
+  background: transparent;
+}
+.mk-app h1, .mk-app h2, .mk-app h3 { font-family: "Millo Body Heavy", "Millo Body", -apple-system, "PingFang SC", sans-serif; }
+.mk-app small { font-size: 14px; }
+@media (max-width: 700px) {
+  .mk-app { padding: 20px 16px 56px; }
+}
+.mk-app .mk-top {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 10px 12px; margin-bottom: 14px;
+}
+.mk-app .mk-top .privacy-label { margin-right: auto; }
+.mk-app .mk-top-actions { display: flex; gap: 8px; }
+.mk-app .mk-view-tabs {
+  display: inline-flex; gap: 4px; padding: 4px; margin-bottom: 18px;
+  background: var(--accent-soft); border-radius: 14px;
+}
+.mk-app .mk-view-tab {
+  display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px;
+  border-radius: 11px; color: var(--muted); font-size: 16px; font-weight: 600; text-decoration: none;
+}
+.mk-app .mk-view-tab:hover { color: var(--ink); background: #FFFFFF; }
+.mk-app .mk-view-tab[aria-current="page"] { background: #FFFFFF; color: var(--ink); box-shadow: 0 1px 4px #c98aa52e; }
+.mk-app .mk-heading {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 16px;
+}
+.mk-app .mk-lead { color: var(--muted); font-size: 16px; margin: 0; }
+.mk-app a { color: var(--accent-dark); }
+
+/* 门槛手账 · 样式 */
+.mk-app button, .mk-app input, .mk-app select, .mk-app textarea {font: inherit;}
+.mk-app button, .mk-app select, .mk-app input[type="checkbox"], .mk-app input[type="color"], .mk-app input[type="range"], .mk-app summary, .mk-app label.proof-select {cursor: pointer;}
+.mk-app button:disabled, .mk-app input:disabled, .mk-app select:disabled {cursor: default; opacity: .58;}
+.mk-app a:focus-visible, .mk-app button:focus-visible, .mk-app input:focus-visible, .mk-app textarea:focus-visible, .mk-app select:focus-visible, .mk-app summary:focus-visible, .mk-app .upload-button:focus-within {outline: 2px solid var(--ring); outline-offset: 2px;}
+.mk-app [hidden] {display: none !important;}
+.mk-app h1, .mk-app h2, .mk-app h3, .mk-app p, .mk-app figure, .mk-app ol, .mk-app ul {margin: 0;}
+.mk-app h1 {font-size: clamp(28px, 4vw, 36px); line-height: 1.24; letter-spacing: -.025em;}
+.mk-app h2 {font-size: 19.5px; line-height: 1.35;}
+.mk-app h3 {font-size: 17px; line-height: 1.35;}
+.mk-app p {overflow-wrap: anywhere;}
+.mk-app img {display: block; max-width: 100%;}
+.mk-app svg {width: 20px; height: 20px; flex: none;}
+.mk-app hr {border: 0; border-top: 1px solid var(--line); margin: 16px 0;}
+.mk-app label {min-width: 0;}
+.mk-app input:not([type="checkbox"]):not([type="range"]):not([type="file"]):not([type="color"]):not([type="search"]), .mk-app select, .mk-app textarea {width: 100%; min-width: 0; min-height: var(--touch); padding: 8px 11px;
+  border: 1px solid var(--line); border-radius: 11px; color: var(--ink); background: var(--surface-soft);}
+.mk-app input[type="checkbox"] {width: 17px; height: 17px; accent-color: var(--accent); margin: 0; flex: none;}
+.mk-app input[type="range"] {width: 100%; min-height: var(--touch); margin: 0; accent-color: var(--accent);}
+.mk-app input[type="color"] {width: 48px; height: 34px; padding: 2px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface-soft);}
+.mk-app input::placeholder {color: var(--muted);}
+.mk-app textarea {resize: vertical;}
+.mk-app label:not(.button):not(.search):not(.proof-select):not(.check-inline):not(.check-chip):not(.sort-label):not(.slider-field) {display: flex; flex-direction: column; gap: 5px; font-size: 15px; font-weight: 550;}
+.mk-app label input, .mk-app label select, .mk-app label textarea {font-size: 17px; font-weight: 400;}
+.mk-app button {touch-action: manipulation;}
+.mk-app .sr-only {position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; white-space: nowrap;}
+/* 版面骨架 */
+.mk-app .button svg {width: 18px; height: 18px;}
+/* 按钮与通用标签 */
+.mk-app .button {min-height: var(--touch); max-width: 100%; display: inline-flex; align-items: center; justify-content: center;
+  gap: 6px; padding: 7px 13px; border: 1px solid transparent; border-radius: 11px;
+  background: var(--surface-soft); color: var(--ink); font-weight: 600; font-size: 15px;
+  text-decoration: none; text-align: center; white-space: nowrap;
+  transition: background-color 150ms, border-color 150ms, color 150ms;}
+.mk-app .button:not(:disabled):hover {background: var(--accent-soft);}
+.mk-app .button:not(:disabled):active {background: var(--cta);}
+.mk-app .button.primary {background: var(--cta); color: var(--accent-dark);}
+.mk-app .button.primary:not(:disabled):hover, .mk-app .button.primary:not(:disabled):active {background: var(--cta-hover);}
+.mk-app .button.secondary {background: var(--surface); border-color: var(--accent-line); color: var(--accent-dark);}
+.mk-app .button.quiet {background: transparent; border-color: transparent; color: var(--accent-dark);}
+.mk-app .button.quiet:not(:disabled):hover {background: var(--accent-soft);}
+.mk-app .button.danger-text {color: var(--danger);}
+.mk-app .button.danger {background: var(--danger-soft); color: var(--danger);}
+.mk-app .button.small {padding-inline: 9px;}
+.mk-app .button.icon-button {width: var(--touch); padding: 0; flex: none;}
+.mk-app .button.wide {width: 100%;}
+.mk-app .button[aria-pressed="true"]:not(.library-button) {background: var(--accent-soft); color: var(--accent-dark);}
+.mk-app .button-row {display: flex; align-items: center; flex-wrap: wrap; gap: 8px;}
+.mk-app .fine, .mk-app .muted {color: var(--muted); font-size: 15px;}
+.mk-app .fine {margin: 12px 0;}
+.mk-app .tag {display: inline-flex; width: fit-content; border-radius: 9px; padding: 3px 7px; font-weight: 600; font-size: 13px;}
+.mk-app .tag.ochre {color: #735213; background: #faf0db;}
+.mk-app .tag.sage {color: #2c694e; background: #e8f2ec;}
+.mk-app .tag.purple {color: #61458d; background: #f1eafb;}
+.mk-app .tag.pink {color: #884467; background: #f9e7f0;}
+.mk-app .tag.blue {color: #375783; background: #eaf0f9;}
+.mk-app .tag.peach {color: #884d43; background: #faeee9;}
+.mk-app .update-tag {display: inline-flex; width: fit-content; border-radius: 9px; padding: 3px 7px; font-weight: 600; font-size: 13px; color: var(--green); background: var(--green-soft);}
+.mk-app .update-tag.status-refunded {background: var(--danger-soft); color: var(--danger);}
+.mk-app .update-tag.status-completed {background: var(--surface-soft); color: var(--muted);}
+.mk-app .status-pill {flex: none; border-radius: 6px; padding: 3px 7px; font-size: 13.4px; font-weight: 650;}
+.mk-app .status-pill.good {background: var(--green-soft); color: var(--green);}
+.mk-app .status-pill.bad {background: var(--danger-soft); color: var(--danger);}
+.mk-app .amount {color: var(--accent-dark); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; min-width: 0;}
+/* 门槛库切换 */
+.mk-app .library-bar {display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 18px;}
+.mk-app .library-switch {display: inline-flex; gap: 4px; padding: 4px; background: var(--surface-soft); border-radius: 14px;}
+.mk-app .library-button {background: transparent; color: var(--muted);}
+.mk-app .library-button[aria-pressed="true"] {background: var(--surface); color: var(--accent-dark); box-shadow: 0 1px 4px #7d466314;}
+.mk-app .privacy-label {display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: 14px; white-space: nowrap;}
+.mk-app .privacy-label svg {width: 16px; height: 16px;}
+/* 概览 */
+.mk-app .overview {display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); margin-bottom: 14px;
+  background:
+    radial-gradient(ellipse at 78% 16%, #fffafa 0%, transparent 66%),
+    linear-gradient(110deg, #f7dfe9 0%, #fbeaf1 48%, #f4eaf6 100%);
+  border: 1px solid #ffffffb8; border-radius: var(--radius); box-shadow: var(--soft-shadow);}
+.mk-app .metric {min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 6px; padding: 20px 24px;}
+.mk-app .metric + .metric {border-inline-start: 1px solid #ffffffa8;}
+.mk-app .metric span {color: var(--muted); font-size: 15px; font-weight: 600;}
+.mk-app .metric strong {color: var(--ink); font-size: clamp(23px, 4vw, 34px); line-height: 1.2; letter-spacing: -.025em; font-variant-numeric: tabular-nums; overflow-wrap: anywhere;}
+.mk-app .metric .balance {color: var(--accent-dark); font-size: clamp(24.6px, 4vw, 42.5px);}
+.mk-app .metric small {font-size: 15px; color: var(--muted);}
+.mk-app .category-grid {display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; padding: 5px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--soft-shadow);}
+.mk-app .category-card {display: flex; text-align: left; align-items: flex-start; gap: 9px; min-width: 0; padding: 12px 10px;
+  color: var(--ink); border: 1px solid transparent; background: transparent; border-radius: 12px;}
+.mk-app .category-card:hover, .mk-app .category-card.active {background: var(--accent-soft);}
+.mk-app .category-card > span:last-child {display: grid; min-width: 0;}
+.mk-app .category-card strong {font-size: 16px; font-variant-numeric: tabular-nums; overflow-wrap: anywhere;}
+.mk-app .category-card small {color: var(--muted); font-size: 14px;}
+.mk-app .category-icon {display: grid; place-items: center; flex: none; width: 30px; height: 30px; border-radius: 8px;}
+.mk-app .category-icon svg {width: 16px; height: 16px;}
+.mk-app .ochre-bg {color: #735213; background: #faf0db;}
+.mk-app .sage-bg {color: #2c694e; background: #e8f2ec;}
+.mk-app .purple-bg {color: #61458d; background: #f1eafb;}
+.mk-app .pink-bg {color: #884467; background: #f9e7f0;}
+.mk-app .blue-bg {color: #375783; background: #eaf0f9;}
+.mk-app .peach-bg {color: #884d43; background: #faeee9;}
+/* 档案列表 */
+.mk-app .records-section {margin-top: 26px;}
+/* 她 20261226 19:11：搜索/筛选那一排跟下面的档案列表离得太近 */
+.mk-app #archive-list {margin-top: 22px;}
+.mk-app .section-heading {display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; flex-wrap: wrap;}
+.mk-app .toolbar {display: flex; align-items: center; justify-content: space-between; gap: 10px;}
+.mk-app .search {display: grid; grid-template-columns: 19px minmax(0, 1fr); align-items: center; gap: 8px;
+  flex: 1; min-width: 0; max-width: 420px; min-height: var(--touch); padding: 0 12px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 12px;}
+.mk-app .search > svg {width: 100%; height: auto; color: var(--muted);}
+/* 她 20261226 18:42：搜索框出现「框中框」重叠——css/input-unify.css 给所有 input 上了 !important 描边，
+   这里把搜索框内部的输入框还原成无描边，只留外层 .search 那一个框 */
+.mk-app .search input[type="search"], .mk-app .search input[type="search"]:focus {
+  min-width: 0; border: 0 !important; border-radius: 0 !important; padding: 0 !important;
+  background: transparent !important; box-shadow: none !important;}
+.mk-app .search:focus-within {outline: 2px solid var(--ring); outline-offset: 2px;}
+.mk-app .search input[type="search"]:focus-visible {outline: none;}
+.mk-app .toolbar-actions {display: flex; flex-wrap: wrap; gap: 8px; align-items: center;}
+.mk-app .sort-label {display: inline-flex; align-items: center;}
+.mk-app .sort-label select {min-height: var(--touch); width: auto; max-width: 190px;}
+.mk-app .segmented {display: inline-flex; border-radius: 9px; background: var(--surface-soft);}
+.mk-app .segmented .button {border: 0; min-height: var(--touch); border-radius: 7px;}
+.mk-app .filters {margin-top: 12px; padding: 14px; background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--radius);}
+.mk-app .filters .form-grid {grid-template-columns: repeat(4, minmax(0, 1fr));}
+.mk-app .list-caption {display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: var(--touch); font-size: 15px; color: var(--muted);}
+.mk-app .selection-bar {display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 12px; margin-top: 8px;
+  background: var(--accent-soft); border: 1px solid var(--accent-line); border-radius: 12px; font-size: 15px;}
+.mk-app .selection-bar strong {color: var(--accent-dark);}
+.mk-app .proof-grid {display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; align-items: start; margin-top: 8px;}
+.mk-app .proof {display: grid; grid-template-columns: var(--touch) minmax(0, 1fr) auto;
+  grid-template-areas: "check name name" "meta meta meta" "amount amount edit" "image image image";
+  align-items: center; column-gap: 4px; min-width: 0; padding: 4px 11px 9px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--soft-shadow);}
+.mk-app .proof.selected {border-color: var(--accent-line); box-shadow: 0 0 0 1px var(--accent-line);}
+.mk-app .proof-image {grid-area: image; display: block; width: 100%; height: 128px; padding: 6px; border: 0;
+  border-radius: 12px; background: linear-gradient(145deg, #faedf3, #f8f4f8);}
+.mk-app .proof-image:hover {background: var(--surface-warm);}
+.mk-app .proof-image img {width: 100%; height: 100%; object-fit: contain;}
+.mk-app .proof-select {grid-area: check; display: grid; place-items: center; width: var(--touch); height: var(--touch);}
+.mk-app .proof-title {grid-area: name; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;}
+.mk-app .proof-meta {grid-area: meta; display: flex; gap: 4px; align-items: center; min-width: 0; min-height: 25px;}
+.mk-app .proof-meta > * {display: block; min-width: 0; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;}
+.mk-app .proof-amount {grid-area: amount; white-space: nowrap;}
+.mk-app .button.proof-edit {grid-area: edit; justify-self: end; min-width: var(--touch); padding-inline: 5px; font-size: 14px; font-weight: 500;}
+.mk-app .proof-grid.list-view {grid-template-columns: 1fr;}
+.mk-app .list-view .proof {grid-template-columns: var(--touch) minmax(0, 1fr) auto var(--touch);
+  grid-template-areas: "check name image edit" "check meta amount edit";
+  grid-template-rows: 32px minmax(25px, auto); padding-block: 4px;}
+.mk-app .list-view .proof-image {width: 46px; height: 30px; padding: 2px; border-radius: 6px; justify-self: end;}
+.mk-app .list-view .proof-amount {justify-self: end;}
+.mk-app .pager {display: flex; justify-content: center; align-items: center; gap: 10px; padding-top: 16px; font-size: 15px; color: var(--muted);}
+/* 空状态 */
+.mk-app .empty {display: grid; place-items: center; gap: 8px; text-align: center; padding: 26px 14px; color: var(--muted);
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);}
+.mk-app .empty.compact {background: transparent; border: 0; padding: 12px 6px;}
+.mk-app .empty h3 {color: var(--ink);}
+.mk-app .empty p {max-width: 578px; font-size: 15px;}
+.mk-app .empty-icon {width: 44px; height: 44px; border-radius: 10px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent);}
+.mk-app .empty .button-row:not(:empty) {margin-top: 5px; justify-content: center;}
+/* 面板 / 网格 */
+.mk-app .work-grid {display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; align-items: start;}
+.mk-app .match-grid {grid-template-columns: minmax(0, 1.14fr) minmax(0, 1fr); gap: 18px;}
+.mk-app .collage-grid {grid-template-columns: minmax(0, 1.35fr) minmax(290px, 1fr);}
+.mk-app .panel {min-width: 0; padding: 18px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--soft-shadow);}
+.mk-app .form-grid {display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;}
+.mk-app .form-grid .span-all {grid-column: 1 / -1;}
+.mk-app .form-error {color: var(--danger); font-size: 15px; margin: 8px 0 0;}
+.mk-app .inline-notice {background: var(--green-soft); color: var(--green); border-radius: 10px; padding: 8px 10px;}
+/* 折叠面板 */
+.mk-app details.disclosure > summary, .mk-app summary.disclosure {list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  min-height: 46px; padding: 6px 2px; font-weight: 650; cursor: pointer;}
+.mk-app summary.disclosure::-webkit-details-marker {display: none;}
+.mk-app summary.disclosure::after {content: ""; width: 8px; height: 8px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); transition: transform 150ms; flex: none;}
+.mk-app details[open] > summary.disclosure::after {transform: rotate(-135deg);}
+.mk-app summary.disclosure strong {margin-left: auto; font-weight: 600; color: var(--muted); font-size: 14.4px;}
+.mk-app .scope-picker, .mk-app .candidates-picker, .mk-app .template-picker {border-top: 1px solid var(--line); padding-top: 4px;}
+.mk-app .scope-options {padding: 0 0 10px;}
+.mk-app .scope-checks {display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px;}
+.mk-app .check-chip, .mk-app .check-inline {display: inline-flex; align-items: center; gap: 8px; min-height: var(--touch);}
+.mk-app .check-chip {border: 1px solid var(--line); border-radius: 9px; padding: 6px 8px; background: var(--surface-soft); font-size: 14px;}
+.mk-app .check-chip:has(:checked) {background: var(--cta); border-color: var(--accent-line);}
+.mk-app .watermark-scope {border-top: 1px dashed var(--line); padding: 4px 0;}
+.mk-app .watermark-scope-row {display: flex; align-items: center; gap: 8px; flex-wrap: wrap;}
+.mk-app .watermark-scope-row #watermark-caption {color: var(--muted); font-size: 14px; margin-right: auto;}
+.mk-app #candidates {padding-bottom: 8px;}
+.mk-app .candidate-list {list-style: none; padding: 0; display: grid; gap: 4px; max-height: 240px; overflow: auto;}
+.mk-app .candidate-list li {display: flex; justify-content: space-between; gap: 8px; align-items: center; padding: 7px 10px; border: 1px solid var(--line); border-radius: 10px; font-size: 14.6px; background: var(--surface-soft);}
+.mk-app .candidate-list li span {overflow: hidden; text-overflow: ellipsis; white-space: nowrap;}
+.mk-app .candidate-list li strong {font-variant-numeric: tabular-nums; white-space: nowrap;}
+/* 规则 */
+.mk-app .rule-list:not(:empty) {margin: 12px 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden;}
+.mk-app .rule + .rule {border-top: 1px solid var(--line);}
+.mk-app .rule[open] {background: var(--bg);}
+.mk-app .rule-summary {min-height: 50px; padding-inline: 12px;}
+.mk-app .rule-editor {padding: 0 12px 12px;}
+.mk-app .rule-editor .form-grid {margin-top: 10px;}
+.mk-app .rule-header {display: flex; align-items: end; gap: 8px;}
+.mk-app .rule-header label {flex: 1;}
+.mk-app .rule-error {color: var(--danger); font-size: 14px; margin-top: 6px;}
+.mk-app .builder-actions {margin-top: 4px;}
+.mk-app .add-rule-menu {position: relative;}
+.mk-app .add-rule-menu > summary {list-style: none;}
+.mk-app .add-rule-menu > summary::-webkit-details-marker {display: none;}
+.mk-app .add-rule-options {display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 0 4px;}
+.mk-app .match-run {display: flex; gap: 8px; align-items: center; margin: 14px 0 6px;}
+.mk-app .match-run .wide {flex: 1;}
+.mk-app .template-controls {display: flex; gap: 8px; align-items: end; padding: 4px 0 8px; flex-wrap: wrap;}
+.mk-app .template-controls label {flex: 1; min-width: 140px;}
+.mk-app .template-item {display: flex; gap: 6px; align-items: center; padding: 6px 0; border-top: 1px solid var(--line); font-size: 14.6px;}
+.mk-app .template-item span {flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;}
+.mk-app .categories-choose {display: flex; flex-wrap: wrap; gap: 6px;}
+/* 匹配结果 */
+.mk-app .result-intro {display: flex; align-items: center; flex-wrap: wrap; gap: 7px;}
+.mk-app .result-totals {margin: 12px 0; border-radius: 14px; background: linear-gradient(115deg, var(--surface-warm), #fdf3f8); padding: 14px; font-variant-numeric: tabular-nums;}
+.mk-app .result-lead {display: flex; align-items: end; justify-content: space-between; gap: 8px; flex-wrap: wrap;}
+.mk-app .result-lead div {display: grid; gap: 2px; min-width: 0; overflow-wrap: anywhere;}
+.mk-app .result-lead span {color: var(--muted); font-size: 14px;}
+.mk-app .result-lead strong {font-size: clamp(25.5px, 5vw, 37.4px); line-height: 1.18; color: var(--accent-dark);}
+.mk-app .result-extras {display: flex; flex-wrap: wrap; gap: 4px 16px; border-top: 1px solid var(--line-strong); margin-top: 10px; padding-top: 8px; font-size: 14.6px; color: var(--muted);}
+.mk-app .result-extras strong {color: var(--ink);}
+.mk-app .rule-status-list {list-style: none; margin: 6px 0 0; padding: 0;}
+.mk-app .rule-status-list li {display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 15px;}
+.mk-app .rule-status-list li div {display: grid; gap: 2px; min-width: 0; overflow-wrap: anywhere;}
+.mk-app .rule-status-list li div span {color: var(--muted); font-size: 14px;}
+.mk-app .result-detail {border-bottom: 1px solid var(--line);}
+.mk-app .result-detail[open] {padding-bottom: 8px;}
+.mk-app .combo-list {display: grid; gap: 8px; margin: 10px 0;}
+.mk-app .combo {border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; background: var(--surface-soft); display: grid; gap: 6px;}
+.mk-app .combo.active {border-color: var(--accent-line); background: var(--accent-soft);}
+.mk-app .combo-head {display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 15px;}
+.mk-app .combo-head strong {color: var(--accent-dark); font-variant-numeric: tabular-nums;}
+.mk-app .combo-names {font-size: 14px; color: var(--muted);}
+.mk-app .table-wrap {overflow-x: auto;}
+.mk-app table {border-collapse: collapse; width: 100%; font-size: 14.6px;}
+.mk-app th, .mk-app td {text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--line); white-space: nowrap;}
+.mk-app th {color: var(--muted); font-weight: 600;}
+.mk-app td:not(:first-child), .mk-app th:not(:first-child) {text-align: right; font-variant-numeric: tabular-nums;}
+/* 拼图 */
+.mk-app .stage-scroll {display: grid; justify-items: center;}
+.mk-app .stage {position: relative; max-width: 100%; touch-action: none;}
+.mk-app .collage-preview-canvas {display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line);}
+.mk-app .canvas-label {position: absolute; display: grid; place-items: center; padding: 0; border: 1px dashed transparent;
+  background: transparent; color: transparent; font-size: 0; cursor: grab; border-radius: 8px;}
+.mk-app .canvas-label:hover, .mk-app .canvas-label:focus-visible {border-color: var(--accent); background: #ffffff55;}
+.mk-app .canvas-label:active {cursor: grabbing;}
+.mk-app #preview-caption .preview-caption {display: flex; justify-content: space-between; gap: 8px; font-size: 14.4px; color: var(--muted); margin-top: 10px;}
+.mk-app .slider-field {display: grid; gap: 4px;}
+.mk-app .slider-field > span {display: grid; grid-template-columns: minmax(0, 1fr) 64px; align-items: center; gap: 8px; font-size: 15px; font-weight: 550;}
+.mk-app .slider-field output {text-align: right; font-variant-numeric: tabular-nums; font-weight: 500; color: var(--muted);}
+.mk-app .collage-settings {display: grid; gap: 14px; min-width: 0;}
+.mk-app .order-list {list-style: none; padding: 0; display: grid; gap: 6px;}
+.mk-app .order-list li {display: grid; grid-template-columns: var(--touch) 46px minmax(0, 1fr) var(--touch) var(--touch); gap: 4px; align-items: center;
+  padding: 4px 6px 4px 0; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-soft); font-size: 14.6px;}
+.mk-app .order-list li.dragging {opacity: .5;}
+.mk-app .order-list li.drag-over {border-color: var(--accent);}
+.mk-app .order-list img {width: 46px; height: 34px; object-fit: cover; border-radius: 6px; background: var(--surface-warm);}
+.mk-app .order-list span {overflow: hidden; text-overflow: ellipsis; white-space: nowrap;}
+.mk-app .drag-handle {cursor: grab; color: var(--muted);}
+/* 对话框 */
+/* 她 20261226 17:56：弹窗要在屏幕正中间 —— site.css 有一句 `* { margin: 0 }`，把原生 dialog 的 margin:auto 居中给抹了，
+   弹窗就贴在左上角，这里补回 margin:auto（inset:0 仍是 dialog 的默认值） */
+.mk-app dialog#dialog {margin: auto; inset: 0;}
+.mk-app dialog#dialog {width: min(940px, calc(100% - 24px)); max-width: none; max-height: min(92vh, 900px); padding: 0;
+  border: 1px solid var(--line); border-radius: 20px; background: var(--surface); color: var(--ink);
+  box-shadow: 0 24px 60px #5f334c33;}
+.mk-app dialog#dialog::backdrop {background: #3d253355;}
+.mk-app dialog#dialog[open] {display: flex; flex-direction: column; overflow: hidden;}
+.mk-app .dialog-heading {display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 16px 10px 20px; border-bottom: 1px solid var(--line);}
+.mk-app .dialog-heading h2 {font-size: 19px;}
+.mk-app .editor-content {display: flex; flex-direction: column; min-height: 0; overflow: hidden; flex: 1;}
+.mk-app .editor-scroll {overflow: auto; min-height: 0; flex: 1;}
+.mk-app .dialog-body {padding: 14px 20px 4px;}
+.mk-app .dialog-footer {display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; padding: 12px 20px 16px; border-top: 1px solid var(--line);}
+.mk-app .dialog-footer .button-row:last-child {margin-left: auto;}
+.mk-app .dialog-intro {margin: 0 0 10px;}
+.mk-app .drop-zone {border: 1.5px dashed var(--accent-line); border-radius: 14px; background: var(--surface-soft);}
+.mk-app .drop-zone.over {background: var(--accent-soft);}
+.mk-app .drop-zone .empty {background: transparent; border: 0;}
+.mk-app .upload-button {position: relative; overflow: hidden;}
+.mk-app .upload-button input[type="file"] {position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%;}
+.mk-app .edit-list {display: grid; gap: 10px; padding: 10px 0 4px;}
+.mk-app .edit-card {display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 12px; padding: 10px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface);}
+.mk-app .edit-preview {margin: 0; display: grid; gap: 6px; align-content: start;}
+.mk-app .edit-preview img {width: 100%; max-height: 210px; object-fit: contain; border-radius: 10px; background: linear-gradient(145deg, #faedf3, #f8f4f8);}
+.mk-app .edit-preview figcaption {font-size: 13px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;}
+.mk-app .edit-fields {min-width: 0;}
+.mk-app .edit-card-head {display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; font-size: 14px; color: var(--muted);}
+.mk-app .batch-bar {display: flex; flex-wrap: wrap; gap: 8px; align-items: end; padding: 10px 12px; margin-top: 10px; border-radius: 12px; background: var(--accent-soft);}
+.mk-app .batch-bar label {min-width: 150px;}
+.mk-app .proof-preview-dialog {padding: 14px 20px 18px; display: grid; gap: 12px; justify-items: center;}
+.mk-app .proof-preview-dialog img {max-height: 64vh; max-width: 100%; object-fit: contain; border-radius: 12px;}
+.mk-app .proof-preview-meta {display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; font-size: 14.6px; color: var(--muted);}
+.mk-app .backup-section {padding: 4px 0 10px;}
+.mk-app .backup-section + .backup-section {border-top: 1px solid var(--line); padding-top: 12px;}
+.mk-app .backup-section h3 {margin-bottom: 4px;}
+.mk-app .import-summary {margin-top: 10px; font-size: 14.6px;}
+/* 提示条 */
+.mk-app #toast {position: fixed; left: 50%; bottom: max(20px, env(safe-area-inset-bottom)); transform: translate(-50%, 12px);
+  max-width: calc(100% - 32px); padding: 10px 16px; border-radius: 12px; background: #4a3140f0; color: #fff;
+  font-size: 15px; box-shadow: 0 8px 26px #3d253355; opacity: 0; pointer-events: none;
+  transition: opacity 180ms, transform 180ms; z-index: 40;}
+.mk-app #toast.show {opacity: 1; transform: translate(-50%, 0);}
+.mk-app .startup {display: grid; place-items: center; gap: 10px; padding: 64px 16px; text-align: center; color: var(--muted);}
+.mk-app .startup strong {color: var(--ink); font-size: 19.5px;}
+/* 响应式 */
+@media (max-width: 960px) {
+.mk-app .category-grid {grid-template-columns: repeat(4, minmax(0, 1fr));}
+.mk-app .proof-grid {grid-template-columns: repeat(2, minmax(0, 1fr));}
+}
+@media (max-width: 760px) {
+.mk-app .work-grid, .mk-app .match-grid, .mk-app .collage-grid {grid-template-columns: minmax(0, 1fr);}
+.mk-app .panel {padding: 12px;}
+.mk-app .toolbar {flex-wrap: wrap;}
+.mk-app .search {max-width: none; width: 100%;}
+.mk-app .toolbar-actions {width: 100%;}
+.mk-app .filters .form-grid {grid-template-columns: repeat(2, minmax(0, 1fr));}
+.mk-app .proof-image {height: 96px;}
+.mk-app .proof-grid {gap: 7px;}
+.mk-app .proof {padding-inline: 7px;}
+.mk-app .proof-amount {font-size: 15px;}
+.mk-app .edit-card {grid-template-columns: 96px minmax(0, 1fr);}
+.mk-app .metric {padding: 14px 16px;}
+.mk-app .overview {grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);}
+.mk-app .privacy-label svg {display: none;}
+.mk-app .privacy-label {font-size: 12px;}
+.mk-app .category-grid {grid-template-columns: repeat(4, minmax(0, 1fr));}
+.mk-app .edit-list {padding-top: 6px;}
+.mk-app dialog#dialog {width: calc(100% - 12px); max-height: 94vh; border-radius: 16px;}
+.mk-app .dialog-body, .mk-app .dialog-footer {padding-inline: 12px;}
+}
+@media (max-width: 420px) {
+.mk-app .category-card {padding: 10px 6px; gap: 6px;}
+.mk-app .category-icon {width: 26px; height: 26px;}
+.mk-app .metric strong {font-size: 24px;}
+.mk-app .edit-card {grid-template-columns: 72px minmax(0, 1fr);}
+.mk-app .form-grid {grid-template-columns: minmax(0, 1fr);}
+.mk-app .proof-grid {grid-template-columns: minmax(0, 1fr);}
+}
+@media (prefers-reduced-motion: reduce) {
+
+}
+
+/* ===== 全站色板覆盖（压住上面从门槛手账带过来的旧色值） ===== */
+.mk-app .amount { color: var(--price); }
+.mk-app .metric .balance { color: var(--ink); }
+.mk-app .overview {
+  background: var(--accent-soft); border: 1px solid var(--line); box-shadow: none;
+}
+.mk-app .metric + .metric { border-inline-start: 1px solid #FFFFFF; }
+.mk-app .metric { padding: 18px 22px; }
+.mk-app .proof-image { background: var(--bg); }
+.mk-app .proof-image:hover { background: var(--surface-warm); }
+.mk-app .edit-preview img { background: var(--bg); }
+.mk-app .result-totals { background: var(--accent-soft); }
+.mk-app .result-lead strong { color: var(--ink); }
+.mk-app .button.primary { border-color: #F8DDE8; color: var(--ink); }
+.mk-app .button.primary:not(:disabled):hover, .mk-app .button.primary:not(:disabled):active { background: var(--cta-hover); border-color: var(--cta-hover); }
+.mk-app .button { background: #FFFFFF; border: 1.5px solid var(--line); color: var(--ink); }
+.mk-app .button:not(:disabled):hover { background: var(--accent-soft); border-color: #F8DDE8; }
+.mk-app .button.quiet { background: transparent; border-color: transparent; color: var(--accent-dark); }
+.mk-app .button.quiet:not(:disabled):hover { background: var(--accent-soft); border-color: #F8DDE8; }
+.mk-app .button.quiet.danger-text { color: var(--danger); }
+.mk-app .button.danger { background: var(--danger-soft); border-color: #F5CBD1; color: var(--danger); }
+.mk-app .button.secondary { background: #FFFFFF; border-color: #F8DDE8; color: var(--ink); }
+.mk-app .button.icon-button { border-color: transparent; }
+.mk-app .button.icon-button:not(.quiet) { border-color: var(--line); }
+.mk-app input:not([type="checkbox"]):not([type="range"]):not([type="file"]):not([type="color"]),
+.mk-app select, .mk-app textarea {
+  border: 1.5px solid var(--line); background: #FFFFFF; color: var(--ink);
+}
+.mk-app input:focus, .mk-app select:focus, .mk-app textarea:focus { border-color: #F6C5D7; }
+.mk-app .search { background: #FFFFFF; border: 1.5px solid var(--line); }
+.mk-app .category-card { border-radius: 14px; }
+.mk-app .category-card:hover, .mk-app .category-card.active { background: var(--accent-soft); }
+.mk-app .proof-grid { gap: 16px; }
+.mk-app .proof { box-shadow: none; }
+.mk-app .panel { box-shadow: none; }
+.mk-app .library-switch { background: var(--accent-soft); }
+.mk-app .library-button[aria-pressed="true"] { background: #FFFFFF; box-shadow: 0 1px 4px #c98aa52e; }
+.mk-app .status-pill.good { background: var(--green-soft); color: var(--green); }
+.mk-app #toast { background: #65515DEC; }
+.mk-app .tag.ochre, .mk-app .category-icon.ochre-bg { color: #735213; background: #faf0db; }
+.mk-app .tag.sage, .mk-app .category-icon.sage-bg { color: #2c694e; background: #e8f2ec; }
+.mk-app .tag.purple, .mk-app .category-icon.purple-bg { color: #61458d; background: #f1eafb; }
+.mk-app .tag.pink, .mk-app .category-icon.pink-bg { color: #884467; background: #f9e7f0; }
+.mk-app .tag.blue, .mk-app .category-icon.blue-bg { color: #375783; background: #eaf0f9; }
+.mk-app .tag.peach, .mk-app .category-icon.peach-bg { color: #884d43; background: #faeee9; }
+.mk-app .update-tag { color: var(--green); background: var(--green-soft); }
+.mk-app .update-tag.status-refunded { background: var(--danger-soft); color: var(--danger); }
+.mk-app .update-tag.status-completed { background: var(--surface-soft); color: var(--muted); }
+
+/* 页面里 main 收到焦点时不画浏览器默认蓝框（跳到 # 路由后脚本 focus 会触发） */
+.mk-app .mk-main { outline: none; }
+.mk-app .mk-main:focus { outline: none; }
+.mk-app .mk-main:focus-visible { outline: none; }

@@ -20,7 +20,7 @@
     <link rel="preload" href="/fonts/Millo-RiceSoyMilk80.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/Millo-RiceSoyMilk90.woff2" as="font" type="font/woff2" crossorigin>
 <meta charset="UTF-8">
-  <script src="/js/lang-path.js?v=20261212A"></script>
+  <script src="/js/lang-path.js?v=20261226C"></script>
 <script src="/js/yk-i18n.js?v=20261128A"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Color Cards · Yuki / 柚子</title>
@@ -47,9 +47,12 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/icon-yuki2-32.png">
 <link rel="icon" type="image/png" sizes="180x180" href="/icon-yuki2-180.png">
 <meta name="apple-mobile-web-app-title" content="小柚的小世界">
-<link rel="stylesheet" href="/css/site.css?v=20261117N">
-  <link rel="stylesheet" href="/site-menu.css?v=20261117M">
-    <script src="/site-menu.js?v=20261129A" defer></script>
+<link rel="stylesheet" href="/css/site.css?v=20261226B">
+<link rel="stylesheet" href="/css/circle-tabs.css?v=20261226F">
+  <link rel="stylesheet" href="/site-menu.css?v=20261226C">
+  <link rel="stylesheet" href="/css/site-side.css?v=20261226P">
+    <script src="/site-menu.js?v=20261226G" defer></script>
+  <script src="/js/site-side.js?v=20261226J" defer></script>
 <script src="/js/page-covers.js?v=20261129A" defer></script>
   <link rel="stylesheet" href="/css/button-theme.css?v=20261117H">
 </head>
@@ -84,7 +87,13 @@
 <div class="subpage-header">
     <h1 class="subpage-title" data-zh="色卡" data-en="Color Cards">色卡</h1>
   </div>
-  <a class="back-link page-back" href="/" style="margin:8px 0 24px 2px;"><span data-zh="← 返回主页" data-en="← Back to Home">← 返回主页</span></a>
+  <a class="back-link page-back" href="/circle/" style="margin:8px 0 24px 2px;"><span data-zh="← 返回原创圈" data-en="← Back to Original Circle">← 返回原创圈</span></a>
+    <nav class="circle-tabs" aria-label="原创圈">
+          <a class="circle-tab" href="/circle/" data-zh="我的门槛" data-en="My Thresholds">我的门槛</a>
+          <a class="circle-tab active" href="/color-card/" aria-current="page" data-zh="我的色卡" data-en="My Color Cards">我的色卡</a>
+          <a class="circle-tab" href="/circle/oc/" data-zh="我的OC" data-en="My OCs">我的OC</a>
+          <a class="circle-tab" href="/works/" data-zh="我的稿件" data-en="My Commissions">我的稿件</a>
+    </nav>
   <div class="page-body album-body" style="padding-top:0;">
     <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px;">
       <span style="font-size:16px;color:var(--muted);" data-zh="筛选与排序" data-en="Filter & Sort">筛选与排序</span>
@@ -122,7 +131,7 @@
 </div>
 <div id="share-pop"></div>
 <div class="toast" id="toast"></div>
-<script src="/js/site-common.js?v=20261129A"></script>
+<script src="/js/site-common.js?v=20261226A"></script>
 <script>
   // ===== 色卡：独立子页（列表 + 详情 /color-card/?card=N）=====
   var CURRENT_CARD = -1;

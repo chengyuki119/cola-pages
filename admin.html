@@ -116,12 +116,12 @@ h1, h2, .subpage-title { font-family: "Millo Body Heavy", -apple-system, "PingFa
     background: #FCECF2; /* 前台 subpage-header 同款浅粉（admin 的 --accent-soft 是深一号的 #F6C5D7，不能引用） */
     padding: 52px 0 36px; margin: 0;
   }
-  body:not(.adm-in) .adm-head-title { display: block; max-width: 1200px; margin: 0 auto; padding: 0 24px; box-sizing: border-box; }
+  body:not(.adm-in) .adm-head-title { display: block; max-width: var(--page-w, 1500px); margin: 0 auto; padding: 0 24px; box-sizing: border-box; }
   body:not(.adm-in) .adm-head h1 { font-size: 31px; margin: 0; white-space: normal; overflow: visible; text-overflow: clip; }
   body:not(.adm-in) .adm-head .adm-home-btn { display: none; } /* 登录态返回按钮走横幅下方 .gate-back（与前台 page-back 同轴） */
   /* 返回行：wrap 是 flex column，子项不能用 margin:auto（会被收缩成 fit-content 居中），
      用 width:100% + padding 公式，与前台 page-back 同轴（标题左缘 +10px，她 20261028 01:06 同款公式；窄屏 14px 不贴边） */
-  .gate-back { width: 100%; box-sizing: border-box; padding: 8px 14px 0 max(14px, calc((100% - 1200px) / 2 + 10px)); }
+  .gate-back { width: 100%; box-sizing: border-box; padding: 8px 14px 0 max(14px, calc((100% - var(--page-w, 1500px)) / 2 + 10px)); }
   body.adm-in .gate-back { display: none; }
   @media (max-width: 899px) {
     body:not(.adm-in) .adm-head { padding: 32px 0 26px; } /* 与前台 subpage-header 手机端同款（她 20261028 01:06） */
@@ -772,12 +772,12 @@ h1, h2, .subpage-title { font-family: "Millo Body Heavy", -apple-system, "PingFa
     .form-grid, .edit-grid { grid-template-columns: 1fr; }
   }
 </style>
-  <link rel="stylesheet" href="site-menu.css?v=20261117M">
+  <link rel="stylesheet" href="site-menu.css?v=20261226C">
   <style>
     /* 后台菜单已随全站改为顶部下拉（她 20261117 PART B），旧手机抽屉宽度覆盖已删 */
     /* 登录视图旧规则（460 窄列居中）已删——她 20261108 16:58 改按前台子页面 1200 版式，见上方 body:not(.adm-in) 区块 */
   </style>
-  <script src="site-menu.js?v=20261124A" defer></script>
+  <script src="site-menu.js?v=20261226G" defer></script>
   <link rel="stylesheet" href="/css/button-theme.css?v=20261117H">
   <style>
     /* ═══ 她 20261030 §5：后台字体统一加深（三档，仅后台生效）═══
@@ -1009,6 +1009,7 @@ h1, h2, .subpage-title { font-family: "Millo Body Heavy", -apple-system, "PingFa
         <button class="tab-btn" data-tab="bjd">BJD管理</button>
         <button class="tab-btn" data-tab="cards">色卡管理</button>
         <button class="tab-btn" data-tab="works">稿件管理</button>
+        <button class="tab-btn" data-tab="ocs">OC管理</button>
         <button class="tab-btn" data-tab="covers">封面图管理</button>
         <div class="pp-group">商城管理</div>
         <button class="tab-btn" data-tab="shop">小铺管理</button>
@@ -1525,6 +1526,19 @@ h1, h2, .subpage-title { font-family: "Millo Body Heavy", -apple-system, "PingFa
           <span id="works-total" style="font-size:17px;font-weight:600;color:var(--text,#65515D);align-self:center;"></span>
         </div>
         <div id="works-list"></div>
+      </div>
+    </div>
+
+    <div id="tab-ocs" style="display:none;">
+      <div class="card">
+        <h3>OC管理</h3>
+        <p class="sub" style="margin:-6px 0 12px;">我的OC（/circle/oc/），跟稿件同一套：名称、画师、图片、日期、价格、描述；后台改完前台同步；点「显示中」切换显隐</p>
+        <div class="actions" style="flex-wrap:wrap;justify-content:flex-start;margin:0 0 14px;">
+          <button class="btn-mini" id="btn-oc-add">+ 新增 OC</button>
+          <button class="btn-mini btn-save-tb" id="btn-oc-save">保存 OC 改动</button>
+          <span id="ocs-total" style="font-size:17px;font-weight:600;color:var(--text,#65515D);align-self:center;"></span>
+        </div>
+        <div id="ocs-list"></div>
       </div>
     </div>
 
@@ -2168,7 +2182,7 @@ h1, h2, .subpage-title { font-family: "Millo Body Heavy", -apple-system, "PingFa
     document.querySelectorAll('.tab-btn').forEach(function (x) { x.classList.remove('active'); });
     var btn = document.querySelector('.tab-btn[data-tab="' + main + '"]');
     if (btn) btn.classList.add('active');
-    ['messages', 'shop', 'shopmgr', 'crm', 'vip', 'pos', 'mailsync', 'mailtpl', 'theme', 'workbench', 'export', 'print', 'cost', 'units', 'qcscan', 'reviews', 'photos', 'home', 'profile', 'works', 'covers', 'cards', 'bjd', 'days', 'ai', 'system', 'foodie', 'lexicon'].forEach(function (n) {
+    ['messages', 'shop', 'shopmgr', 'crm', 'vip', 'pos', 'mailsync', 'mailtpl', 'theme', 'workbench', 'export', 'print', 'cost', 'units', 'qcscan', 'reviews', 'photos', 'home', 'profile', 'works', 'ocs', 'covers', 'cards', 'bjd', 'days', 'ai', 'system', 'foodie', 'lexicon'].forEach(function (n) {
       var panel = document.getElementById('tab-' + n);
       if (panel) panel.style.display = (n === name) ? '' : 'none';
     });
@@ -2188,6 +2202,7 @@ h1, h2, .subpage-title { font-family: "Millo Body Heavy", -apple-system, "PingFa
     setTimeout(function () { try { window.scrollTo(0, 0); } catch (e) {} }, 80); // 异步渲染后再次确认（不刷新页面、不清表单）
     if (name === 'lexicon' && window.AdminLexicon) window.AdminLexicon.renderLexicon();
     if (name === 'works') renderWorks();
+    if (name === 'ocs') renderOcs();
     if (name === 'covers' && window.AdminCovers) window.AdminCovers.boot(); // 封面图管理（她 20261117 PART C）
     if (name === 'reviews') loadReviewsAdmin();
     if (name === 'system') { loadEmailLog(); if (window.AdminInvite) window.AdminInvite.boot(); }
@@ -4247,6 +4262,8 @@ h1, h2, .subpage-title { font-family: "Millo Body Heavy", -apple-system, "PingFa
         if (Array.isArray(bbt) && bbt.length) BJD_BODY_TYPES = bbt.map(function (s) { return String(s).trim(); }).filter(Boolean);
         var wk = parseSetting('works', null); // 稿件展示（和桓桓宝宝的稿件展示 /works/）
         if (wk) { WORKS = wk.map(normWork); WORKS_SAVED = JSON.parse(JSON.stringify(WORKS)); }
+        var okc = parseSetting('ocs', null); // 我的OC（/circle/oc/，跟稿件同一套）
+        if (okc) { OCS = okc.map(normOc); OCS_SAVED = JSON.parse(JSON.stringify(OCS)); }
         var wm = parseSetting('work_meta', null); // 稿件种类 / 画师独立管理
         if (wm) {
           WORK_META.cats = Array.isArray(wm.cats) ? wm.cats.slice() : [];
@@ -4278,6 +4295,7 @@ h1, h2, .subpage-title { font-family: "Millo Body Heavy", -apple-system, "PingFa
         renderCards();
         renderBjds();
         renderWorks();
+        renderOcs();
         // 前台「编辑稿」直达：按位置编号打开对应稿件的编辑状态
         try {
           var ewk = sessionStorage.getItem('admin-edit-work');
@@ -4289,7 +4307,18 @@ h1, h2, .subpage-title { font-family: "Millo Body Heavy", -apple-system, "PingFa
             if (wi2 >= 0 && WORKS[wi2]) { WORKS_EDIT = wi2; EDIT_TYPE = 'work'; PENDING_TAB = 'works'; }
           }
         } catch (e) {}
-        if (BJDS_EDIT >= 0 || CARDS_EDIT >= 0 || WORKS_EDIT >= 0) goEditTop(); // 从前台「编辑」跳进来也回到最上面
+        // 前台「编辑OC」直达
+        try {
+          var eoc = sessionStorage.getItem('admin-edit-oc');
+          if (eoc) {
+            sessionStorage.removeItem('admin-edit-oc');
+            var oi = -1;
+            for (var ko = 0; ko < OCS.length; ko++) { if (OCS[ko] && OCS[ko].id != null && String(OCS[ko].id) === eoc) { oi = ko; break; } }
+            if (oi < 0 && /^\d+$/.test(eoc)) oi = parseInt(eoc, 10);
+            if (oi >= 0 && OCS[oi]) { OCS_EDIT = oi; EDIT_TYPE = 'oc'; PENDING_TAB = 'ocs'; }
+          }
+        } catch (e) {}
+        if (BJDS_EDIT >= 0 || CARDS_EDIT >= 0 || WORKS_EDIT >= 0 || OCS_EDIT >= 0) goEditTop(); // 从前台「编辑」跳进来也回到最上面
       })
       .catch(function () { toast('主页数据加载失败，刷新试试'); });
   }
@@ -4703,12 +4732,14 @@ h1, h2, .subpage-title { font-family: "Millo Body Heavy", -apple-system, "PingFa
   function phItemArr(kind, gi) { // 取某个条目的合并图数组（封面在前），并返回写回函数
     if (kind === 'card') { var c = normCard(CARDS[parseInt(gi, 10)]); if (!Array.isArray(c.photos)) c.photos = []; return { all: (c.image ? [c.image] : []).concat(c.photos.filter(Boolean)), write: function (a) { c.image = a[0] || ''; c.photos = a.slice(1); } }; }
     if (kind === 'bjd') { var b = BJDS[parseInt(gi, 10)]; if (!b) return null; if (!Array.isArray(b.photos)) b.photos = []; return { all: (b.image ? [b.image] : []).concat(b.photos.filter(Boolean)), write: function (a) { b.image = a[0] || ''; b.photos = a.slice(1); } }; }
+    if (kind === 'oc') { var oc = normOc(OCS[parseInt(gi, 10)]); if (!Array.isArray(oc.photos)) oc.photos = []; return { all: (oc.image ? [oc.image] : []).concat(oc.photos.filter(Boolean)), write: function (a) { oc.image = a[0] || ''; oc.photos = a.slice(1); } }; }
     if (kind === 'work') { var w = normWork(WORKS[parseInt(gi, 10)]); if (!Array.isArray(w.photos)) w.photos = []; return { all: (w.image ? [w.image] : []).concat(w.photos.filter(Boolean)), write: function (a) { w.image = a[0] || ''; w.photos = a.slice(1); } }; }
     return null;
   }
   function phAfterSave(kind, gi) { // 拖动后按区块各自的方式落库/重渲染
     if (kind === 'card') renderCards();
     else if (kind === 'bjd') { saveBjdsQuiet(); renderBjds(); }
+    else if (kind === 'oc') { saveOcsQuiet(); renderOcs(); }
     else if (kind === 'work') { saveWorksQuiet(); renderWorks(); }
   }
   (function () { // 拖动排序：一次绑定，色卡/BJD/稿件/商品缩略条通用
@@ -5124,7 +5155,7 @@ h1, h2, .subpage-title { font-family: "Millo Body Heavy", -apple-system, "PingFa
   // ===== 悬浮菜单（Popover）：固定定位，不推挤内容，⋮ 坐标永远不变 =====
   function popItems() {
     if (!SC_POP) return '';
-    if (SC_POP.type === 'bjd-ph' || SC_POP.type === 'card-ph' || SC_POP.type === 'work-ph') {
+    if (SC_POP.type === 'bjd-ph' || SC_POP.type === 'card-ph' || SC_POP.type === 'work-ph' || SC_POP.type === 'oc-ph') {
       return '<button class="sc-opt sc-opt-del" data-opt="del">删除照片</button>' +
         '<button class="sc-opt" data-opt="cancel">✕ 取消</button>';
     }
@@ -5162,6 +5193,13 @@ h1, h2, .subpage-title { font-family: "Millo Body Heavy", -apple-system, "PingFa
         '<button class="sc-opt" data-opt="up"' + (SC_POP.ai === 0 ? ' disabled' : '') + '>↑ 往上移动</button>' +
         '<button class="sc-opt" data-opt="down"' + (SC_POP.ai === c1.artists.length - 1 ? ' disabled' : '') + '>↓ 往下移动</button>' +
         '<button class="sc-opt" data-opt="cancel">✕ 取消</button>';
+    }
+    if (SC_POP.type === 'oc' || SC_POP.type === 'oc-e') {
+      return (SC_POP.type === 'oc' ? '<button class="sc-opt" data-opt="edit">编辑</button>' : '<button class="sc-opt" data-opt="collapse">收起编辑</button>') +
+        '<button class="sc-opt sc-opt-del" data-opt="del">删除</button>' +
+        '<button class="sc-opt" data-opt="up"' + (SC_POP.i === 0 ? ' disabled' : '') + '>↑ 往上移动</button>' +
+        '<button class="sc-opt" data-opt="down"' + (SC_POP.i === OCS.length - 1 ? ' disabled' : '') + '>↓ 往下移动</button>' +
+        (SC_POP.type === 'oc' ? '<button class="sc-opt" data-opt="cancel">✕ 取消</button>' : '');
     }
     if (SC_POP.type === 'work' || SC_POP.type === 'work-e') {
       return (SC_POP.type === 'work' ? '<button class="sc-opt" data-opt="edit">编辑</button>' : '<button class="sc-opt" data-opt="collapse">收起编辑</button>') +
@@ -5555,13 +5593,13 @@ h1, h2, .subpage-title { font-family: "Millo Body Heavy", -apple-system, "PingFa
       }
       return;
     }
-    if (ctx.type === 'bjd-ph' || ctx.type === 'card-ph' || ctx.type === 'work-ph') {
+    if (ctx.type === 'bjd-ph' || ctx.type === 'card-ph' || ctx.type === 'work-ph' || ctx.type === 'oc-ph') {
       if (opt === 'del') {
         uiConfirm('确定删除这张照片吗？', function () {
-          var arr = ctx.type === 'bjd-ph' ? BJDS[ctx.i].photos : ctx.type === 'card-ph' ? CARDS[ctx.i].photos : WORKS[ctx.i].photos;
+          var arr = ctx.type === 'bjd-ph' ? BJDS[ctx.i].photos : ctx.type === 'card-ph' ? CARDS[ctx.i].photos : ctx.type === 'oc-ph' ? OCS[ctx.i].photos : WORKS[ctx.i].photos;
           if (arr) {
             arr.splice(ctx.ph.pi, 1);
-            if (ctx.type === 'bjd-ph') { saveBjdsQuiet(); renderBjds(); } else if (ctx.type === 'card-ph') { renderCards(); } else { saveWorksQuiet(); renderWorks(); }
+            if (ctx.type === 'bjd-ph') { saveBjdsQuiet(); renderBjds(); } else if (ctx.type === 'card-ph') { renderCards(); } else if (ctx.type === 'oc-ph') { saveOcsQuiet(); renderOcs(); } else { saveWorksQuiet(); renderWorks(); }
           }
         });
       }
@@ -5716,6 +5754,23 @@ h1, h2, .subpage-title { font-family: "Millo Body Heavy", -apple-system, "PingFa
       if (opt === 'collapse') BJDS_EDIT = -1;
       saveBjdsQuiet();
       renderBjds();
+      return;
+    }
+    if (ctx.type === 'oc' || ctx.type === 'oc-e') {
+      if (opt === 'edit') { CARDS_EDIT = -1; OCS_EDIT = ctx.i; EDIT_TYPE = 'oc'; renderOcs(); goEditTop(); return; }
+      if (opt === 'up' && ctx.i > 0) { var ou = OCS[ctx.i - 1]; OCS[ctx.i - 1] = OCS[ctx.i]; OCS[ctx.i] = ou; if (OCS_EDIT === ctx.i) OCS_EDIT = ctx.i - 1; else if (OCS_EDIT === ctx.i - 1) OCS_EDIT = ctx.i; }
+      if (opt === 'down' && ctx.i < OCS.length - 1) { var od = OCS[ctx.i + 1]; OCS[ctx.i + 1] = OCS[ctx.i]; OCS[ctx.i] = od; if (OCS_EDIT === ctx.i) OCS_EDIT = ctx.i + 1; else if (OCS_EDIT === ctx.i + 1) OCS_EDIT = ctx.i; }
+      if (opt === 'del') {
+        uiConfirm('确定删除这个 OC 吗？', function () {
+          OCS.splice(ctx.i, 1);
+          if (OCS_EDIT === ctx.i) OCS_EDIT = -1; else if (OCS_EDIT > ctx.i) OCS_EDIT -= 1;
+          saveOcsQuiet();
+          renderOcs();
+        });
+      }
+      if (opt === 'collapse') OCS_EDIT = -1;
+      saveOcsQuiet();
+      renderOcs();
       return;
     }
     if (ctx.type === 'work' || ctx.type === 'work-e') {
@@ -6582,6 +6637,173 @@ h1, h2, .subpage-title { font-family: "Millo Body Heavy", -apple-system, "PingFa
           else w.photos.push(url);
           saveWorksQuiet();
           renderWorks();
+          toast('已添加');
+          seqW(k + 1);
+        });
+      })(0);
+      return;
+    }
+  });
+  // ===== OC管理（我的OC /circle/oc/）：site_settings.ocs，单一数据源（她 20261226 19:09：跟稿件同一套，可填画师/图片/价格） =====
+  var OCS = [];
+  var OCS_EDIT = -1;
+  var OCS_SAVED = [];
+  function normOc(x) {
+    x = x || {};
+    x.id = x.id || 'w-' + Date.now() + '-' + Math.floor(Math.random() * 1000);
+    x.name = x.name || ''; x.desc_zh = x.desc_zh || ''; x.desc_en = x.desc_en || '';
+    x.date = x.date || ''; x.image = x.image || '';
+    x.artist = x.artist || ''; x.cat = x.cat || ''; // 画师 / 种类（选填，可从下方管理列表联想选择）
+    x.price = x.price == null ? '' : String(x.price); // OC价格（选填）
+    x.photos = Array.isArray(x.photos) ? x.photos : [];
+    x.visible = x.visible !== false;
+    return x;
+  }
+  function saveOcsQuiet(done) {
+    return saveSetting('ocs', JSON.parse(JSON.stringify(OCS))).then(function (r) {
+      if (!r.ok) throw new Error();
+      OCS_SAVED = JSON.parse(JSON.stringify(OCS));
+      if (done) done();
+    }).catch(function () { toast('保存失败'); });
+  }
+  function renderOcs() {
+    initToolbars();
+    var list = document.getElementById('ocs-list');
+    if (!list) return;
+    list.innerHTML = OCS.map(function (w, i) {
+      if (i !== OCS_EDIT) {
+        // 20261107 晚后台卡统一标准（她指定）：封面→标题→作者/分类→价格→主页展示→编辑按钮
+        return '<div class="card oc-item" data-i="' + i + '" style="position:relative;padding:0;overflow:hidden;">' +
+          '<button class="kebab oc-kebab" title="菜单">⋮</button>' +
+          '<div class="sc-card-img">' +
+          (w.image ? '<img src="' + escAttr(w.image) + '" alt="OC">' : '<div class="sc-img-empty">暂无图片</div>') +
+          '</div>' +
+          '<div class="sc-info">' +
+          '<b class="sc-name">' + esc(w.name || '未命名OC') + '</b>' +
+          '<div class="sc-shop">' + ([w.cat, w.artist, w.date].filter(Boolean).map(esc).join(' · ') || '&nbsp;') + '</div>' +
+          '<div class="sc-shop adm-price-line">' + (parseFloat(w.price) ? '<span style="color:var(--price,#F48FB1);font-weight:600;">¥' + fmtMoney(w.price) + '</span>' : '<span style="color:var(--muted);">—</span>') + '</div>' +
+          '<span class="tgl-label" style="margin-top:7px;"><button type="button" class="tgl o-vis-toggle' + (w.visible !== false ? ' on' : '') + '" aria-pressed="' + (w.visible !== false) + '" aria-label="主页展示"><span class="tgl-knob"></span></button>主页展示</span>' +
+          '<button type="button" class="o-list-edit adm-edit-btn" data-i="' + i + '">编辑</button>' +
+          '</div>' +
+          '</div>';
+      }
+      return '<div class="card oc-item editing" data-i="' + i + '" style="position:relative;">' +
+        '<button class="kebab oc-kebab" title="菜单">⋮</button>' +
+        '<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-right:40px;">' +
+        bjdField('标题', '<input class="ok-name" style="width:100%;" value="' + escAttr(w.name) + '" placeholder="OC标题">') +
+        '</div>' +
+        '<div style="display:flex;align-items:center;gap:10px;margin-top:8px;flex-wrap:wrap;">' +
+        bjdField('画师', '<input class="ok-artist" style="width:100%;" value="' + escAttr(w.artist) + '" placeholder="画师（选填，可联想已有）">') +
+        bjdField('种类', '<input class="ok-cat" style="width:100%;" value="' + escAttr(w.cat) + '" placeholder="种类（选填，可联想已有）">') +
+        '</div>' +
+        '<div style="display:flex;align-items:center;gap:10px;margin-top:8px;flex-wrap:wrap;">' +
+        (w.image ? '<img src="' + escAttr(w.image) + '" style="width:44px;height:44px;object-fit:cover;border-radius:8px;flex-shrink:0;">' : '') +
+        '<label class="btn-mini hm-file-btn">上传图片<input type="file" class="o-photos" accept="image/*" multiple hidden></label>' +
+        '</div>' +
+        photoStrip(w.image, w.photos, 'o-photo-kebab', 'oc', i) +
+        '<div style="display:flex;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap;">' +
+        bjdField('日期', '<input type="text" class="ok-date date-pick" readonly data-dp="1" placeholder="选择日期" style="width:100%;cursor:pointer;" value="' + escAttr(w.date) + '">') +
+        bjdField('价格（选填）', '<input type="text" class="ok-price" inputmode="decimal" placeholder="如 66" style="width:100%;" value="' + escAttr(w.price || '') + '">') +
+        '</div>' +
+        '<div style="margin-top:10px;">' + bjdField('描述（中文）', '<textarea class="ok-czh" style="width:100%;box-sizing:border-box;min-height:56px;" placeholder="OC描述（中文）">' + esc(w.desc_zh) + '</textarea>') + '</div>' +
+        '<div style="margin-top:10px;">' + bjdField('描述（英文，可留空同中文）', '<textarea class="ok-cen" style="width:100%;box-sizing:border-box;min-height:56px;" placeholder="Description (English)">' + esc(w.desc_en) + '</textarea>') + '</div>' +
+        '<div class="actions" style="margin-top:12px;">' +
+        '<button type="button" class="btn-save btn-oc-save">保存OC</button>' +
+        '<button type="button" class="btn-cancel btn-oc-cancel">取消</button>' +
+        '</div>' +
+        '</div>';
+    }).join('') || '<p class="empty">还没有OC，点下面「+ 新增OC」</p>';
+    document.getElementById('ocs-total').textContent = OCS.length ? '共 ' + OCS.length + ' 个 OC' : '';
+    if (OCS_EDIT >= 0) EDIT_TYPE = 'oc'; else if (EDIT_TYPE === 'oc') EDIT_TYPE = null;
+    enhanceSelects();
+  }
+  document.getElementById('btn-oc-add').addEventListener('click', function () {
+    // 20261102 她指定：新增OC插到最前，编辑卡（OC名称在最上）直接出现在页面顶部
+    OCS.unshift(normOc({ createdAt: Date.now() }));
+    OCS_EDIT = 0;
+    renderOcs();
+  });
+  document.getElementById('btn-oc-save').addEventListener('click', function () { // 工具栏保存：存改动并自动收起编辑区，与色卡/BJD 同一套
+    if (EDIT_TYPE !== 'oc') { toast('先点「⋮ → 编辑」再保存'); return; }
+    saveOcsQuiet(function () {
+      OCS_EDIT = -1;
+      EDIT_TYPE = null;
+      renderOcs();
+      toast('已保存');
+    });
+  });
+  document.getElementById('ocs-list').addEventListener('click', function (e) {
+    var card = e.target.closest('.oc-item');
+    if (!card) return;
+    var i = parseInt(card.getAttribute('data-i'), 10);
+    var wledit = e.target.closest('.o-list-edit');
+    if (wledit) { // 20261107 晚：卡上通栏编辑按钮 → 进入原完整编辑界面
+      OCS_EDIT = i; EDIT_TYPE = 'oc'; renderOcs(); goEditTop(); return;
+    }
+    if (e.target.classList.contains('btn-oc-save')) { // 方框内的保存：存这个OC并退出编辑
+      saveOcsQuiet(function () {
+        OCS_EDIT = -1; EDIT_TYPE = null;
+        renderOcs();
+        toast('已保存');
+      });
+      return;
+    }
+    if (e.target.classList.contains('btn-oc-cancel')) { // 取消：从最近保存的快照还原
+      OCS = JSON.parse(JSON.stringify(OCS_SAVED));
+      OCS_EDIT = -1; EDIT_TYPE = null;
+      renderOcs();
+      return;
+    }
+    var wpk = e.target.closest('.o-photo-kebab');
+    if (wpk) {
+      if (SC_POP && POP_BTN === wpk) { popClose(); return; }
+      popOpen('oc-ph', i, -1, -1, wpk, { pi: parseInt(wpk.getAttribute('data-pi'), 10) });
+      return;
+    }
+    var kebab = e.target.closest('.oc-kebab');
+    if (kebab) {
+      if (SC_POP && POP_BTN === kebab) { popClose(); return; }
+      popOpen(i === OCS_EDIT ? 'oc-e' : 'oc', i, -1, -1, kebab);
+      return;
+    }
+    var tgl = e.target.closest('.o-vis-toggle');
+    if (tgl) {
+      var wv = normOc(OCS[i]);
+      wv.visible = !(wv.visible !== false);
+      tgl.classList.toggle('on', wv.visible !== false);
+      tgl.setAttribute('aria-pressed', String(wv.visible !== false));
+      saveOcsQuiet();
+      return;
+    }
+    if (i !== OCS_EDIT && e.target.closest('.sc-name')) {
+      window.open('/circle/oc/?id=' + i, '_blank'); return; // 点OC名 → 打开前台检视页
+    }
+    if (SC_POP) { popClose(); return; }
+  });
+  document.getElementById('ocs-list').addEventListener('input', function (e) {
+    var card = e.target.closest('.oc-item');
+    if (!card) return;
+    var w = normOc(OCS[parseInt(card.getAttribute('data-i'), 10)]);
+    var wmap = { 'ok-name': ['name'], 'ok-czh': ['desc_zh'], 'ok-cen': ['desc_en'], 'ok-price': ['price'], 'ok-artist': ['artist'], 'ok-cat': ['cat'] };
+    var wpath = wmap[e.target.className];
+    if (wpath) { w[wpath[0]] = e.target.value; saveOcsQuiet(); }
+  });
+  document.getElementById('ocs-list').addEventListener('change', function (e) {
+    var card = e.target.closest('.oc-item');
+    if (!card) return;
+    var w = normOc(OCS[parseInt(card.getAttribute('data-i'), 10)]);
+    if (e.target.classList.contains('ok-date')) { w.date = e.target.value; saveOcsQuiet(); return; }
+    if (e.target.classList.contains('o-photos')) {
+      var fsW = Array.prototype.slice.call(e.target.files);
+      if (!fsW.length) return;
+      toast('上传中…');
+      (function seqW(k) { // 依次上传保持选择顺序；第一张默认设为封面
+        if (k >= fsW.length) return;
+        bjdUpload(fsW[k], function (url) {
+          if (!w.image) w.image = url;
+          else w.photos.push(url);
+          saveOcsQuiet();
+          renderOcs();
           toast('已添加');
           seqW(k + 1);
         });

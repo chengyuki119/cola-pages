@@ -20,7 +20,7 @@
     <link rel="preload" href="/fonts/Millo-RiceSoyMilk80.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/Millo-RiceSoyMilk90.woff2" as="font" type="font/woff2" crossorigin>
 <meta charset="UTF-8">
-  <script src="/js/lang-path.js?v=20261212A"></script>
+  <script src="/js/lang-path.js?v=20261226C"></script>
   <script src="/js/yk-i18n.js?v=20261128A"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>My Little World · Yuki</title>
@@ -47,9 +47,11 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/icon-yuki2-32.png">
 <link rel="icon" type="image/png" sizes="180x180" href="/icon-yuki2-180.png">
 <meta name="apple-mobile-web-app-title" content="小柚的小世界">
-<link rel="stylesheet" href="/css/site.css?v=20261117N">
-  <link rel="stylesheet" href="/site-menu.css?v=20261117M">
-    <script src="/site-menu.js?v=20261129A" defer></script>
+<link rel="stylesheet" href="/css/site.css?v=20261226B">
+  <link rel="stylesheet" href="/site-menu.css?v=20261226C">
+  <link rel="stylesheet" href="/css/site-side.css?v=20261226P">
+    <script src="/site-menu.js?v=20261226G" defer></script>
+  <script src="/js/site-side.js?v=20261226J" defer></script>
   <link rel="stylesheet" href="/css/button-theme.css?v=20261117H">
   <!-- 她 20261104：英文版手机端「重要日子明细」固定两行（分类 / 重复+周年），中文版不动 -->
   <style id="en-cal-sub-2lines">
@@ -71,6 +73,111 @@
   @media (max-width: 640px) { #foodie-home-map { height: 180px; } }
 
 </style>
+  <!-- 她 20261226：主页重排 —— 左上头像框，右上是原本的朋友圈封面（整张显示不裁切）；左半边目录（五个入口），中间留白，右边日历；主页不要汉堡菜单 -->
+  <style id="home-dashboard">
+    body.home .burger { display: none; }                 /* 主页不要汉堡菜单（入口都在左边目录里） */
+    body.home .menu, body.home .menu-mask { display: none; } /* 主页没有菜单，浮层也一并关掉 */
+
+    /* 顶部一行：左头像框 + 右朋友圈封面 */
+    #page-home .hero { max-width: var(--page-w, 1500px); width: auto; margin: 0 auto; padding: clamp(12px, 1.2vw, 22px) var(--page-pad, 24px) 0; background: transparent !important; }
+    #page-home .hero::after { display: none; }           /* 封面不再是整页背景，不需要底部过渡遮罩 */
+    /* 她 20261226 17:40：布局照她给的参考图 —— 上排「头像卡 + 朋友圈封面」，下排「左侧目录 + 右侧日历」；
+       目录（全站那块固定的）跟头像卡同一条左边缘、同一个宽度，就是同一个竖列 */
+    #page-home .hero-inner {
+      position: static; padding: 0;
+      display: grid; grid-template-columns: minmax(0, var(--side-w, 232px)) minmax(0, 1fr);
+      gap: clamp(12px, 1.1vw, 22px); align-items: stretch;
+    }
+    /* 左上：头像框（白卡，头像在上、名字和两句签名在下） */
+    #page-home .avatar-row {
+      transform: none; margin: 0; min-width: 0;
+      flex-direction: column; align-items: center; justify-content: center; gap: clamp(6px, .6vw, 10px);
+      padding: clamp(11px, .95vw, 18px) clamp(12px, 1.05vw, 20px); border: 1.5px solid #F9E5ED; border-radius: 18px; background: #FFFFFF;
+      box-shadow: 0 4px 16px rgba(180,120,150,.10);
+    }
+    #page-home .avatar { width: clamp(64px, 5.2vw, 96px); height: clamp(64px, 5.2vw, 96px); border-width: 3px; }  /* 她 20261226 17:29：「这个弄小点」 */
+    #page-home .hero-name { padding-bottom: 0; text-align: center; }
+    #page-home .hero-name h1 { text-align: center; font-size: clamp(20px, 1.45vw, 30px); text-shadow: none; }
+    #page-home .hero-name p { font-size: 15px; text-shadow: none; }
+    html[lang="en"] #page-home .hero-name p { font-size: 14px; }  /* 英文签名长一行，收小一点免得头像卡比封面高、把一屏撑出滚动条 */
+    /* 旧规则（en-hero-bio-2lines：英文签名两句各占一行）是给原来横排头像写的，头像卡改成竖排后要盖掉，否则名字和签名被拆散 */
+    html[lang="en"] #page-home .avatar-row { flex-wrap: nowrap; row-gap: 0; }
+    html[lang="en"] #page-home .hero-name { display: block; }
+    html[lang="en"] #page-home .hero-name p { flex: none; width: auto; }
+    /* 右上：朋友圈封面 —— 原样整张显示，不裁切、不拉伸 */
+    #page-home .home-cover {
+      margin: 0; align-self: start; overflow: hidden;
+      border: 1.5px solid #F9E5ED; border-radius: 18px; background: #FFFFFF;
+      box-shadow: 0 4px 16px rgba(180,120,150,.10);
+    }
+    #page-home .home-cover .hero-img { display: block; width: 100%; height: auto; }
+
+    /* 最左边一小排目录 / 中间留白 / 右边日历（她 20261226 16:48：目录不要大卡片，只要最左边小小的一排） */
+    /* 她 20261226 17:22：「我只是要上个版本那个图片里面那样的同比例放大」——
+       版面回到 17:19 那张（左目录卡 / 中留白 / 右日历），只是三列的宽度全跟着屏幕同比例缩放 */
+    /* 下排：左边那列留给全站固定目录（内容流里那张目录卡留成空占位，撑住列宽），右边是日历 */
+    #page-home .home-dash {
+      max-width: var(--page-w, 1500px); margin: 0 auto; padding: clamp(12px, 1.2vw, 22px) var(--page-pad, 24px) clamp(6px, .6vw, 10px);
+      display: grid; grid-template-columns: minmax(0, var(--side-w, 232px)) minmax(0, 1fr) minmax(0, clamp(290px, 23vw, 460px));
+      gap: clamp(12px, 1.1vw, 22px); align-items: start;
+    }
+    #page-home .home-dash > .home-entries { grid-column: 1; grid-row: 1; }
+    #page-home .home-dash > .home-cal-col { grid-column: 3; grid-row: 1; }
+    #page-home #home-cal { flex-direction: column; margin: 0; gap: 10px; }
+    #page-home #home-cal .cal-main, #page-home #home-cal .cal-side { padding: 10px 12px; }
+    /* 她 20261226 16:58：日历改小一点 —— 整列 340px，字号和格子一起收 */
+    #page-home #home-cal .cal-head { margin-bottom: 6px; }
+    #page-home #home-cal .cal-head b { font-size: 16px; }
+    #page-home #home-cal .cal-head .cal-btn { width: 24px !important; height: 24px !important; }
+    #page-home #home-cal .cal-head .cal-btn.wide { height: 24px !important; padding: 0 10px !important; font-size: 14px; }
+    #page-home #home-cal .cal-grid { font-size: 13.5px; gap: 1px; }
+    #page-home #home-cal .cal-wd { font-size: 12.5px; padding: 2px 0; }
+    #page-home #home-cal .cal-day { padding: 4px 0; }
+    #page-home #home-cal .cal-day .dots i { width: 3.5px; height: 3.5px; }
+    #page-home #home-cal .cal-date-big { font-size: 15px; }
+    #page-home #home-cal .cal-side-sub { font-size: 14px; margin: 8px 0 2px; }
+    #page-home #home-cal .cal-ev, #page-home #home-cal .cal-ev-none { font-size: 14px; }
+    #page-home #home-cal .cal-main:hover, #page-home #home-cal .cal-side:hover { transform: none; }
+    #page-home #cal-upcoming { max-height: 92px; }
+
+    /* 目录：一张窄白卡，里面一行一个入口 */
+    #page-home .home-entries {
+      display: flex; flex-direction: column; gap: 4px; padding: 10px;
+      border: 1.5px solid #F9E5ED; border-radius: 18px; background: #FFFFFF;
+      box-shadow: 0 4px 16px rgba(180,120,150,.10);
+    }
+    #page-home .home-entry {
+      display: block; padding: 9px 14px; border-radius: 12px;
+      color: #65515D; text-decoration: none;
+      transition: background .18s ease, color .18s ease;
+    }
+    #page-home .home-entry b { font-size: clamp(14.5px, 0.98vw, 16.5px); font-weight: 600; letter-spacing: .2px; }   /* 跟全站固定目录同一号字（她 20261226 17:33） */
+    #page-home .home-entry:hover { background: #FCECF2; color: #B98598; }
+
+    /* 旧的主页区块收起来（代码留着，想恢复删这条）：JS 的主页顺序逻辑会把它们从 .home-legacy 挪到 #page-home 下面，所以两种位置都盖住 */
+    #page-home .page-body.home-legacy,
+    #page-home > #shop, #page-home > #sec-bjd, #page-home > #sec-circle,
+    #page-home > #sec-gallery, #page-home > #sec-works, #page-home > #sec-foodie,
+    #page-home > [data-area] { display: none !important; }
+    body.home footer { display: none; }                               /* 主页一屏放不下页脚，放别的页 */
+
+    /* 中列：稿件 / 色卡 封面图库（她 20261226 19:57「这里空白的地方可以利用一下」；20:12「弄点不同的样式 不要这么固定」）——
+       大小图混排拼贴：稿件 3 张占 2×2 大格，色卡 8 张占 1×1 小格；7 列栅格自动落位刚好铺满 3 行、不留空洞：
+       第一行 3 张大图 + 1 张小图，第二行 1 张小图，第三行 6 张小图 */
+    #page-home .home-gallery { grid-column: 2; grid-row: 1; margin: 0; } /* section 全局有 margin-bottom，主页这里会撑出滚动条 */
+    #page-home .hg-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: clamp(6px, .5vw, 8px); }
+    #page-home .hg-tile { display: block; aspect-ratio: 1 / 1; border-radius: 14px; overflow: hidden; background: #FDF6F9; box-shadow: 0 2px 10px rgba(180,120,150,.14); }
+    #page-home .hg-tile.big { grid-column: span 2; grid-row: span 2; border-radius: 18px; }
+    #page-home .hg-tile img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    #page-home .hg-tile:hover { box-shadow: 0 4px 18px rgba(180,120,150,.30); }
+
+    @media (max-width: 900px) {
+      #page-home .hero-inner { grid-template-columns: minmax(0, 1fr); } /* 手机：单列 */
+      #page-home .home-dash { grid-template-columns: minmax(0, 1fr); }
+      #page-home .home-dash > .home-entries, #page-home .home-dash > .home-cal-col, #page-home .home-dash > .home-gallery { grid-column: auto; grid-row: auto; }
+      #page-home .hg-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+  </style>
   <!-- 她 20261104：手机端英文版头像旁的两句介绍被挤成四行（每句各折一次），改成两句各一行；桌面端与中文版不动 -->
   <style id="en-hero-bio-2lines">
     @media (max-width: 760px) {
@@ -117,7 +224,6 @@
 <div class="page active" id="page-home">
 
   <header class="hero">
-      <img class="hero-img" src="/home-cover-20261122.jpg?v=20261122a" alt="">
     <div class="hero-inner">
       <div class="avatar-row">
         <div class="avatar"><img src="/avatar.jpg" alt="头像" style="width:100%;height:100%;object-fit:cover;border-radius:50%;"></div>
@@ -126,36 +232,72 @@
           <p><span data-zh="ᜊ ·̩͙ Hello~ 欢迎来到小柚世界の指南 ·̩͙ ᜊ" data-en="ᜊ ·̩͙ Hello~ Welcome to Yuki’s Little World ·̩͙ ᜊ">ᜊ ·̩͙ Hello~ 欢迎来到小柚世界の指南 ·̩͙ ᜊ</span><br><span data-zh="°⑅+「全世界最好の小桓宝宝」+⑅°" data-en="°⑅+「The Best Baby HuanHuan in the Whole World」+⑅°">°⑅+「全世界最好の小桓宝宝」+⑅°</span></p>
         </div>
       </div>
+      <!-- 右上：朋友圈封面（整张显示，不裁切） -->
+      <figure class="home-cover"><img class="hero-img" src="/home-cover-20261122.jpg?v=20261122a" alt=""></figure>
     </div>
   </header>
 
-  <div class="page-body">
-
-    <!-- 月历 + 重要日子（Apple Calendar 式；数据存 important_days 表，与后台同一套） -->
-    <div id="home-cal">
-      <div class="cal-main">
-        <div class="cal-head">
-          <span class="cal-head-pad"></span>
-          <div class="cal-nav">
-            <button class="cal-btn" id="cal-prev" aria-label="上个月">‹</button>
-            <b id="cal-title"></b>
-            <button class="cal-btn" id="cal-next" aria-label="下个月">›</button>
+  <div class="home-dash">
+    <!-- 最左边：小目录 —— 六个入口（她 20261226 16:58：我的小铺 / 照片展示 / 原创圈 / BJD / 稿件展示 / 美食地图） -->
+    <nav class="home-entries" aria-label="Home">
+      <a class="home-entry" href="/en/shop/">
+        <b data-zh="柚の小铺" data-en="柚の小铺">柚の小铺</b>
+      </a>
+      <a class="home-entry" href="/en/photos/">
+        <b data-zh="照片展示" data-en="Photo Gallery">照片展示</b>
+      </a>
+      <a class="home-entry" href="/en/circle/">
+        <b data-zh="原创圈" data-en="Original Circle">原创圈</b>
+      </a>
+      <a class="home-entry" href="/en/bjd/">
+        <b data-zh="BJD" data-en="Doll Family">BJD</b>
+      </a>
+      <a class="home-entry" href="/en/works/">
+        <b data-zh="稿件展示" data-en="Commissions">稿件展示</b>
+      </a>
+      <a class="home-entry" href="/en/foodie/map/">
+        <b data-zh="美食地图" data-en="Foodie Map">美食地图</b>
+      </a>
+    
+      <a class="home-entry" href="/en/receipt/">
+        <b data-zh="小票收据" data-en="Receipt">小票收据</b>
+      </a>
+      <a class="home-entry" href="/en/account/">
+        <b data-zh="我的账号" data-en="My Account">我的账号</b>
+      </a>
+    </nav>
+    <!-- 中列：稿件 / 色卡 封面图库（她 20261226 19:57：「这里空白的地方 可以利用一下」）—— 封面图来自 site_settings.works / cards，点图进各自详情页 -->
+    <section class="home-gallery" id="home-gallery" aria-label="Gallery">
+      <div class="hg-grid" id="hg-grid"></div>
+    </section>
+    <aside class="home-cal-col">
+      <div id="home-cal">
+        <div class="cal-main">
+          <div class="cal-head">
+            <span class="cal-head-pad"></span>
+            <div class="cal-nav">
+              <button class="cal-btn" id="cal-prev" aria-label="上个月">‹</button>
+              <b id="cal-title"></b>
+              <button class="cal-btn" id="cal-next" aria-label="下个月">›</button>
+            </div>
           </div>
-          <span class="cal-head-pad r"><button class="cal-btn wide" id="cal-today" data-zh="今天" data-en="Today">今天</button></span>
+          <div class="cal-grid" id="cal-grid"></div>
+          <button class="cal-add" id="cal-add" style="display:none" data-zh="+ 添加重要日子" data-en="+ Add a Day">+ 添加重要日子</button>
+          <div id="cal-ym-pop"></div>
         </div>
-        <div class="cal-grid" id="cal-grid"></div>
-        <button class="cal-add" id="cal-add" style="display:none" data-zh="+ 添加重要日子" data-en="+ Add a Day">+ 添加重要日子</button>
-        <div id="cal-ym-pop"></div>
+        <div class="cal-side">
+          <div class="cal-date-big" id="cal-sel-title"></div>
+          <div id="cal-sel-list" style="margin-top:8px;"></div>
+          <div class="cal-side-sub" data-zh="接下来 7 天" data-en="Upcoming 7 Days">接下来 7 天</div>
+          <div id="cal-upcoming"></div>
+        </div>
       </div>
-      <div class="cal-side">
-        <div class="cal-date-big" id="cal-sel-title"></div>
-        <div id="cal-sel-list" style="margin-top:8px;"></div>
-        <div class="cal-side-sub" data-zh="接下来 7 天" data-en="Upcoming 7 Days">接下来 7 天</div>
-        <div id="cal-upcoming"></div>
-      </div>
-    </div>
+    </aside>
 
-    <!-- 主页精选：三个入口，各自独立页 -->
+    <!-- 右边：月历 + 重要日子（Apple Calendar 式；数据存 important_days 表，与后台同一套） -->
+
+  </div>
+
     <!-- 添加重要日子：小弹窗（不撑开主页） -->
     <div class="cal-modal-mask" id="cal-modal-mask"></div>
     <div class="cal-modal" id="cal-modal">
@@ -163,6 +305,8 @@
       <div id="cal-form"></div>
     </div>
 
+  <!-- 旧主页区块（她 20261226：主页改看板后整块隐藏，代码留着，JS 还要用这些格子） -->
+  <div class="page-body home-legacy" aria-hidden="true">
     <!-- 自制小铺（日历下方） -->
     <section id="shop">
       <h2><a href="/en/shop/">我的小铺</a></h2>
@@ -177,13 +321,6 @@
       <a class="home-long-btn" href="/en/bjd/"><span data-zh="进入 BJD 小屋" data-en="Enter BJD World">进入 BJD 小屋</span></a>
     </section>
 
-    <!-- 色卡：每张色卡简洁预览（方图 + 名字 + 铺名 + 总金额 + 长条按钮） -->
-    <section id="sec-cards">
-      <h2><a href="/en/color-card/" data-zh="色卡" data-en="Color Cards">色卡</a></h2>
-      <div id="cards-home-grid"></div>
-      <a class="home-long-btn" href="/en/color-card/"><span data-zh="进入色卡小屋" data-en="Enter Color Card Studio">进入色卡小屋</span></a>
-    </section>
-
     <section id="sec-gallery">
       <h2><a href="/en/photos/" data-zh="照片墙" data-en="Photo Gallery">照片墙</a></h2>
       <div class="preview-grid">
@@ -193,11 +330,10 @@
       <a class="home-long-btn" href="/en/photos/" style="margin-top:16px;"><span data-zh="看全部照片" data-en="See all photos">看全部照片</span></a>
     </section>
 
-    <!-- 稿件展示 -->
-    <section id="sec-works">
-      <h2><a href="/en/works/" data-zh="稿件" data-en="Commissions">稿件</a></h2>
-      <div id="works-home-grid"></div>
-      <a class="home-long-btn" href="/en/works/"><span data-zh="查看全部" data-en="View All">查看全部</span></a>
+    <!-- 原创圈（她 20261226）：我的门槛 / 我的色卡 / 我的OC / 我的稿件 都从这里进 -->
+    <section id="sec-circle">
+      <h2><a href="/en/circle/" data-zh="原创圈" data-en="Original Circle">原创圈</a></h2>
+      <a class="home-long-btn" href="/en/circle/"><span data-zh="进入原创圈" data-en="Enter Original Circle">进入原创圈</span></a>
     </section>
 
     <!-- Foodie Map：最新发现的餐厅（她 20261115 Phase 2） -->
@@ -220,7 +356,7 @@
 <div id="share-pop"></div>
 
 
-<script src="/js/site-common.js?v=20261129A"></script>
+<script src="/js/site-common.js?v=20261226A"></script>
 
 <!-- ═══════════ 桓桓 · AI 助手（AI 入口 · 第一阶段测试：模拟回复 + 后台知识库匹配，未接真 AI）═══════════ -->
 <style>
@@ -894,24 +1030,7 @@
 
   if (!curSession) addMsg('ai', Lt('welcome'), nowTime());
 
-  // 「今天」避让：日历的今天按钮与小助手圆形重叠时小助手滑出（20261029，替代旧 z-index hack）
-  var calTodayBtn = document.getElementById('cal-today');
-  if (calTodayBtn) {
-    var fabDodging = false;
-    var dodgeCheck = function () {
-      // 用 offset*（不含 transform 的静止位）判定，避免 dodge 后 rect 变化造成抖动回弹。
-      // 判据 = 按钮中心点落在小助手静止区内（与手指点击同判据）；首屏只搭到几px边时不避让，小助手仍在。
-      var fl = fab.offsetLeft, ft = fab.offsetTop;
-      var tr = calTodayBtn.getBoundingClientRect();
-      if (!tr.width && !tr.height) { if (fabDodging) { fabDodging = false; fab.classList.remove('dodge'); } return; }
-      var cx = tr.left + tr.width / 2, cy = tr.top + tr.height / 2;
-      var hit = cx >= fl && cx <= fl + fab.offsetWidth && cy >= ft && cy <= ft + fab.offsetHeight;
-      if (hit !== fabDodging) { fabDodging = hit; fab.classList.toggle('dodge', hit); }
-    };
-    window.addEventListener('scroll', dodgeCheck, { passive: true });
-    window.addEventListener('resize', dodgeCheck);
-    dodgeCheck();
-  }
+  // 她 20261226 17:01：日历的「今天」按钮删掉了，原来为它写的小助手避让逻辑（20261029）一并撤掉
 })();
 </script>
 <script>
@@ -1141,90 +1260,8 @@
     CARDS_CACHE = cardsList.map(function (c) { return normCardView(c); });
     var bjdsRaw = parseSetting('bjds', []);
     BJDS_CACHE = (Array.isArray(bjdsRaw) ? bjdsRaw : []).map(function (b) { return normBjdView(b); });
-    // 色卡：主页简洁预览（点卡片进色卡子页详情）
-    var chGrid = document.getElementById('cards-home-grid');
-    if (chGrid) {
-      var showCards = CARDS_CACHE.map(function (c, i) { return { c: c, i: i }; }).filter(function (x) { return x.c.homeShow !== false; }).slice(0, 4); // 只显示勾选「主页展示」的色卡，最多四张
-      if (!CARDS_CACHE.length) {
-        chGrid.style.display = 'block';
-        chGrid.innerHTML = '<p style="color:var(--muted);text-align:center;padding:30px 0;font-size:17px;">' + t('还没有色卡，去后台「色卡管理」新建吧', 'No color cards yet — add one in the admin panel') + '</p>';
-      } else if (!showCards.length) {
-        chGrid.style.display = 'block';
-        chGrid.innerHTML = '<p style="color:var(--muted);text-align:center;padding:30px 0;font-size:17px;">' + (LANG === 'en' ? 'No color cards to show yet' : '暂无展示中的色卡') + '</p>';
-      } else {
-        chGrid.style.display = 'grid';
-        /* 色卡预览固定 4 列（CSS 硬编码） */
-        chGrid.innerHTML = showCards.map(function (x) {
-          var c = x.c, i = x.i;
-          return '<div class="card sc-product" data-i="' + i + '" style="margin-bottom:0;padding:0;overflow:hidden;cursor:pointer;position:relative;">' +
-            (c.image ? '<div style="width:100%;aspect-ratio:1/1;overflow:hidden;background:var(--card);"><img src="' + escAttrDb(normImg(c.image)) + '" style="width:100%;height:100%;object-fit:cover;display:block;" alt="' + (LANG === 'en' ? 'Color Card' : '色卡') + '" loading="lazy"></div>'
-                     : '<div style="width:100%;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;background:var(--accent-soft,#FCECF2);color:var(--muted);font-size:15px;">' + (LANG === 'en' ? 'No photo' : '暂无图片') + '</div>') +
-            '<div style="padding:12px 14px;">' +
-            '<div style="display:flex;align-items:center;gap:8px;">' +
-            '<b style="flex:1;font-size:18px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + escDb(y18(c.name) || (LANG === 'en' ? 'Untitled Card' : '未命名色卡')) + '</b>' +
-            shareBtnHtml(i, null, true) +
-            '</div>' +
-            '<div style="font-size:15px;color:var(--muted);margin-top:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + (c.shop ? escDb(y18(c.shop)) : '&nbsp;') + '</div>' +
-            '<div style="display:flex;align-items:center;gap:8px;margin-top:4px;">' +
-            '<span style="flex:1;font-size:17px;color:var(--text,#65515D);font-weight:600;">' + (LANG === 'en' ? 'Total ' : '色卡总价 ') + '</span><span style="color:var(--price,#F48FB1);font-weight:600;">¥' + fmtMoney(cardFinalV(c)) + '</span>' +
-            cardEditBtn(i) +
-            '</div>' +
-            '</div></div>';
-        }).join('');
-      }
-      if (!chGrid.dataset.bound) {
-        chGrid.dataset.bound = '1';
-        chGrid.addEventListener('click', function (e) {
-          if (e.target.closest('.share-btn')) return; // 分享按钮自己处理
-          var eb = e.target.closest('.card-edit-btn');
-          if (eb) { // 编辑卡：直接进入后台的编辑色卡（按 card_id）
-            try { sessionStorage.setItem('admin-edit-card', eb.getAttribute('data-edit-card')); } catch (err) {}
-            location.href = '/admin.html#cards';
-            return;
-          }
-          var pc = e.target.closest('.sc-product');
-          if (pc) location.href = ykLink('/color-card/?card=') + pc.getAttribute('data-i');
-        });
-      }
-    }
-    // 稿件展示：主页预览（跟 /works/ 同一份数据，点卡片进稿件详情）
-    var wkGrid = document.getElementById('works-home-grid');
-    if (wkGrid) {
-      var worksRaw = parseSetting('works', []);
-      var worksList = (Array.isArray(worksRaw) ? worksRaw : []).map(function (w, i) { return { w: w, i: i }; }).filter(function (x) { return x.w && x.w.visible !== false; }).slice(0, 4); // 与 /works/ 同样过滤，序号一致，主页最多四张
-      if (!worksList.length) {
-        wkGrid.style.display = 'block';
-        wkGrid.innerHTML = '<p style="color:var(--muted);text-align:center;padding:30px 0;font-size:17px;">' + t('还没有稿件，去后台「稿件管理」上传吧', 'No commissions yet — upload one in the admin panel') + '</p>';
-      } else {
-        wkGrid.style.display = 'grid';
-        /* 稿件预览固定 4 列（CSS 硬编码） */
-        wkGrid.innerHTML = worksList.map(function (x, i) {
-          var w = x.w, i = x.i; // 用原始序号：详情/分享/编辑都与 /works/ 一致
-          return '<div class="card work-card" data-i="' + i + '" style="margin-bottom:0;padding:0;overflow:hidden;cursor:pointer;position:relative;">' +
-            (w.image ? '<div style="width:100%;aspect-ratio:1/1;overflow:hidden;background:var(--card);"><img src="' + escAttrDb(normImg(w.image)) + '" style="width:100%;height:100%;object-fit:cover;display:block;" alt="' + (LANG === 'en' ? 'Artwork' : '稿件') + '" loading="lazy"></div>'
-                     : '<div style="width:100%;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;background:var(--accent-soft,#FCECF2);color:var(--muted);font-size:15px;">' + (LANG === 'en' ? 'No photo' : '暂无图片') + '</div>') +
-            '<div style="padding:12px 14px;">' +
-            '<div style="display:flex;align-items:center;gap:8px;">' +
-            '<b style="flex:1;font-size:18px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + escDb(y18(w.name) || (LANG === 'en' ? 'Untitled Work' : '未命名稿件')) + '</b>' +
-            shareBtnHtml(i, 'work', true) +
-            workEditBtn(i, worksRaw) +
-            '</div>' +
-            (w.date ? '<div style="font-size:15px;color:var(--muted);margin-top:3px;">' + escDb(String(w.date).replace(/-/g, '/')) + '</div>' : '') +
-            (parseFloat(w.price) ? '<div style="font-size:17px;color:var(--price,#F48FB1);font-weight:600;margin-top:4px;">¥' + fmtMoney(w.price) + '</div>' : '') +
-            '</div></div>';
-        }).join('');
-      }
-      if (!wkGrid.dataset.bound) {
-        wkGrid.dataset.bound = '1';
-        wkGrid.addEventListener('click', function (e) {
-          if (e.target.closest('.share-btn')) return; // 分享按钮自己处理
-          var wc = e.target.closest('.work-card');
-          if (wc) location.href = ykLink('/works/?id=') + wc.getAttribute('data-i');
-        });
-      }
-    }
     // 区域管理：显示/隐藏、标题、顺序、自定义文字区块
-    var FIXED_AREA_SEL = { gallery: '#sec-gallery', works: '#sec-works', shop: '#shop', anon: '#anon', cards: '#sec-cards' };
+    var FIXED_AREA_SEL = { gallery: '#sec-gallery', shop: '#shop', anon: '#anon', circle: '#sec-circle' };
     var areas = parseSetting('areas', []);
     areas.forEach(function (a) {
       if (a.key === 'cards' && a.title_zh === '色卡展示') a.title_zh = '色卡'; // 旧默认名按新版规范显示
@@ -1280,7 +1317,7 @@
       applyLang(LANG);
     }
     // 主页模块顺序（她 20261117 17:48 任务书 §二）：Calendar → My Shop → BJD → Color Cards → Photo Gallery → Commissions → Foodie Map
-    var HOME_ORDER = ['#shop', '#sec-bjd', '#sec-cards', '#sec-gallery', '#sec-works', '#sec-foodie'];
+    var HOME_ORDER = ['#shop', '#sec-bjd', '#sec-circle', '#sec-gallery', '#sec-foodie'];
     var homeHead = document.getElementById('cal-modal') || document.getElementById('home-cal');
     HOME_ORDER.forEach(function (sel) {
       var el = document.querySelector('#page-home ' + sel);
@@ -1744,13 +1781,6 @@
     if (!prev) return;
     prev.addEventListener('click', function () { CAL_VIEW.m--; if (CAL_VIEW.m < 0) { CAL_VIEW.m = 11; CAL_VIEW.y--; } renderCal(); });
     document.getElementById('cal-next').addEventListener('click', function () { CAL_VIEW.m++; if (CAL_VIEW.m > 11) { CAL_VIEW.m = 0; CAL_VIEW.y++; } renderCal(); });
-    document.getElementById('cal-today').addEventListener('click', function () {
-      var t0 = todayYMD();
-      CAL_VIEW = { y: t0.y, m: t0.m };
-      SEL = { y: t0.y, m: t0.m, d: t0.d };
-      renderCal();
-      renderCalSide();
-    });
     var addBtn = document.getElementById('cal-add');
     var calMask = document.getElementById('cal-modal-mask');
     function hasAdminSession() { // 登录柚子专属后台（admin.html）后才有添加入口
@@ -1946,6 +1976,41 @@
     var _hsRender = function () { grid.innerHTML = list.map(function (p, i) { return cardHtml(p, i, list); }).join(''); };
     if (window.YK18N) { window.YK18N.need(_hpt).then(_hsRender, _hsRender); } else _hsRender();
   });
+})();
+</script>
+<script>
+(function () {
+  // 主页中列图库：稿件 / 色卡 封面图（她 20261226 19:57）—— 与 /works/、/color-card/ 同一份数据，点图进对应详情页
+  var grid = document.getElementById('hg-grid');
+  if (!grid) return;
+  var box = document.getElementById('home-gallery');
+  function escA(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  function coverOf(x) {
+    if (!x) return '';
+    if (x.image) return normImg(x.image);
+    var ps = Array.isArray(x.photos) ? x.photos.filter(Boolean) : [];
+    return ps.length ? normImg(ps[0]) : '';
+  }
+  function tile(href, src, alt, big) {
+    return '<a class="hg-tile' + (big ? ' big' : '') + '" href="' + escA(href) + '" title="' + escA(alt) + '"><img src="' + escA(src) + '" alt="" loading="lazy"></a>';
+  }
+  function wTs(w) { var p = String((w && w.date) || '').split('-'); return p.length === 3 ? new Date(p[0], p[1] - 1, p[2]).getTime() : NaN; }
+  ykAuthFetch('site_settings?select=key,value&key=in.(works,cards)').then(function (rows) {
+    var S = {};
+    (rows || []).forEach(function (r) { try { S[r.key] = JSON.parse(r.value); } catch (e) {} });
+    // 稿件：跟 /works/ 一致 —— 只取 visible 不为 false 的（详情 id 就是这串里的下标），按日期新→旧、没填日期排最后
+    var wAll = Array.isArray(S.works) ? S.works : [];
+    var wl = wAll.filter(function (w) { return w && w.visible !== false; }).map(function (w, i) { return { w: w, i: i }; });
+    wl.sort(function (a, b) { var ta = wTs(a.w), tb = wTs(b.w); if (isNaN(ta) && isNaN(tb)) return 0; if (isNaN(ta)) return 1; if (isNaN(tb)) return -1; return tb - ta; });
+    var out = wl.map(function (x) { var s = coverOf(x.w); return s ? tile(ykLink('/works/?id=' + x.i), s, x.w.name || '', true) : ''; });
+    // 色卡：跟 /color-card/ 一致 —— homeShow 的排前面，详情 id 用原始下标
+    var cAll = Array.isArray(S.cards) ? S.cards : [];
+    var cl = cAll.map(function (c, i) { return { c: c, i: i }; }).filter(function (x) { return x.c; });
+    cl = cl.filter(function (x) { return x.c.homeShow !== false; }).concat(cl.filter(function (x) { return x.c.homeShow === false; }));
+    cl.forEach(function (x) { var s = coverOf(x.c); if (s) out.push(tile(ykLink('/color-card/?card=' + x.i), s, x.c.name || '', false)); });
+    grid.innerHTML = out.join('');
+    if (!out.length) box.style.display = 'none';
+  }).catch(function () { box.style.display = 'none'; });
 })();
 </script>
 <script src="/js/site-footer.js?v=20261114A"></script>

@@ -1,0 +1,21 @@
+/* ═══════════ 原创圈 · 四页共用的顶部切换条 ═══════════
+   挂在各页 .subpage-header 里：我的门槛 / 我的色卡 / 我的OC / 我的稿件
+   选中态 #F6C5D7，未选中白底 #F8DDE8 描边 */
+/* 原创圈四页共用的顶部切换条（挂在 .subpage-header 里） */
+.circle-tabs {
+  max-width: var(--page-w, 1500px); margin: 14px auto 34px; padding: 0 24px; /* 她 20261226 19:09：标签条跟下面的内容离得太近 */
+  display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
+}
+.circle-tab {
+  display: inline-flex; align-items: center; gap: 6px;
+  min-height: 40px; padding: 0 16px; border-radius: 999px;
+  border: 1.5px solid #F8DDE8; background: #FFFFFF; color: #65515D;
+  font-size: 16px; font-weight: 600; text-decoration: none;
+  transition: background .2s, border-color .2s, color .2s;
+}
+.circle-tab:hover { background: #FCECF2; }
+.circle-tab.active, .circle-tab[aria-current="page"] { background: #F6C5D7; border-color: #F6C5D7; color: #65515D; }
+@media (max-width: 700px) {
+  .circle-tabs { padding: 0 16px; }
+  .circle-tab { min-height: 38px; padding: 0 13px; font-size: 15px; }
+}

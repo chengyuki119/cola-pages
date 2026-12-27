@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <link rel="preload" href="/fonts/Millo-RiceSoyMilk80.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/Millo-RiceSoyMilk90.woff2" as="font" type="font/woff2" crossorigin>
+<meta charset="UTF-8">
+  <script src="/js/lang-path.js?v=20261226C"></script>
+<script src="/js/yk-i18n.js?v=20261128A"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>小票收据 · Yuki / 柚子</title>
+<!-- yk-seo:begin -->
+<link rel="canonical" href="https://yukicheng.com/receipt/">
+<link rel="alternate" hreflang="zh-Hans" href="https://yukicheng.com/receipt/">
+<link rel="alternate" hreflang="en" href="https://yukicheng.com/en/receipt/">
+<link rel="alternate" hreflang="x-default" href="https://yukicheng.com/receipt/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="小柚的小世界">
+<meta property="og:title" content="小票收据 · Yuki / 柚子">
+<meta property="og:description" content="欢迎来到小柚的小世界 ♡">
+<meta property="og:image" content="https://yukicheng.com/og-image.jpg">
+<meta property="og:url" content="https://yukicheng.com/receipt/">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="小票收据 · Yuki / 柚子">
+<meta name="twitter:description" content="欢迎来到小柚的小世界 ♡">
+<meta name="twitter:image" content="https://yukicheng.com/og-image.jpg">
+<!-- yk-seo:end -->
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" sizes="180x180" href="/icon-yuki2-180.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/icon-yuki2-32.png">
+<link rel="icon" type="image/png" sizes="180x180" href="/icon-yuki2-180.png">
+<meta name="apple-mobile-web-app-title" content="小柚的小世界">
+<link rel="stylesheet" href="/css/site.css?v=20261226B">
+<link rel="stylesheet" href="/css/button-theme.css?v=20261117H">
+  <link rel="stylesheet" href="/site-menu.css?v=20261226C">
+  <link rel="stylesheet" href="/css/site-side.css?v=20261226P">
+<style>
+  /* 小票收据（她 20261226 17:03）：左边填讯息，右边实时吐出一张热敏小票 */
+  .rc-wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); gap: 26px; align-items: start; }
+  @media (max-width: 900px) { .rc-wrap { grid-template-columns: minmax(0, 1fr); } }
+
+  /* ---------- 左：输入 ---------- */
+  .rc-form { background: #FFFFFF; border: 1.5px solid #F9E5ED; border-radius: 18px; padding: 18px 20px 20px; box-shadow: 0 4px 16px rgba(180,120,150,.10); }
+  .rc-field { display: grid; grid-template-columns: 84px minmax(0, 1fr); align-items: center; gap: 10px; margin-bottom: 10px; }
+  .rc-field > label { font-size: 16px; color: #897783; }
+  .rc-input {
+    width: 100%; box-sizing: border-box; font: inherit; font-size: 17px; color: #65515D;
+    background: #FFFDFE; border: 1.5px solid #F8DDE8; border-radius: 12px; padding: 8px 12px;
+  }
+  .rc-input:focus { outline: none; border-color: #F6C5D7; background: #FFFFFF; }
+  .rc-sec-title { font-size: 16px; color: #897783; margin: 16px 0 8px; }
+  .rc-item { display: grid; grid-template-columns: minmax(0, 1fr) 86px 62px 78px 30px; gap: 8px; align-items: center; margin-bottom: 8px; }
+  .rc-item .rc-sub { font-size: 15px; color: #897783; text-align: right; font-variant-numeric: tabular-nums; }
+  .rc-del { border: none; background: #FCECF2; color: #B98598; width: 28px; height: 28px; border-radius: 999px; font-size: 16px; line-height: 1; cursor: pointer; }
+  .rc-del:hover { background: #F6C5D7; color: #65515D; }
+  .rc-add { margin-top: 2px; border: 1.5px solid #F8DDE8; background: #FCECF2; color: #65515D; font-size: 15px; font-weight: 600; border-radius: 999px; padding: 6px 14px; cursor: pointer; }
+  .rc-add:hover { background: #F6C5D7; }
+  .rc-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
+  .rc-btn { border: 1.5px solid #F8DDE8; background: #FCECF2; color: #65515D; font-size: 16px; font-weight: 600; border-radius: 999px; padding: 8px 18px; cursor: pointer; }
+  .rc-btn:hover { background: #F6C5D7; border-color: #F6C5D7; }
+  .rc-btn.ghost { background: #FFFFFF; color: #897783; }
+  .rc-btn.ghost:hover { background: #FCECF2; color: #65515D; }
+  .rc-hint { font-size: 14px; color: #897783; margin-top: 10px; }
+
+  /* ---------- 右：小票预览 ---------- */
+  .rc-preview { position: sticky; top: 78px; }
+  .rc-paper {
+    background: #FFFFFF; color: #65515D; border-radius: 8px 8px 0 0;
+    padding: 22px 20px 16px; box-shadow: 0 8px 28px rgba(180,120,150,.16);
+    font-size: 15px; line-height: 1.5;
+  }
+  .rc-paper::after { /* 底部锯齿撕口 */
+    content: ''; display: block; position: relative; height: 10px; margin: 14px -20px -16px;
+    background: #FFFFFF;
+    -webkit-mask-image: radial-gradient(circle at 6px 10px, transparent 6px, #000 6.5px);
+    mask-image: radial-gradient(circle at 6px 10px, transparent 6px, #000 6.5px);
+    -webkit-mask-size: 12px 10px; mask-size: 12px 10px;
+    -webkit-mask-repeat: repeat-x; mask-repeat: repeat-x;
+  }
+  .rc-head { text-align: center; }
+  .rc-brand { font-size: 21px; font-weight: 700; letter-spacing: .5px; }
+  .rc-sub { font-size: 14px; margin-top: 4px; }
+  .rc-status { font-size: 13px; color: #B98598; margin-top: 6px; letter-spacing: .5px; }
+  .rc-dash { border: none; border-top: 1.5px dashed #F1D5E1; margin: 12px 0; }
+  .rc-kv { display: flex; justify-content: space-between; gap: 10px; font-size: 15px; }
+  .rc-kv + .rc-kv { margin-top: 4px; }
+  .rc-kv .k { color: #897783; }
+  .rc-kv .v { font-variant-numeric: tabular-nums; }
+  .rc-tbl { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+  .rc-tbl th { font-weight: 600; color: #897783; padding: 0 0 6px; text-align: right; }
+  .rc-tbl th:first-child, .rc-tbl td:first-child { text-align: left; }
+  .rc-tbl td { padding: 5px 0; text-align: right; font-variant-numeric: tabular-nums; border-top: 1px dashed #F5E2EA; }
+  .rc-tbl td:first-child { padding-right: 8px; word-break: break-word; }
+  .rc-mid { font-size: 14px; color: #897783; }
+  .rc-mid .t { color: #65515D; font-size: 15px; }
+  .rc-mid .n { font-size: 12.5px; color: #B0A0A8; line-height: 1.45; margin-top: 2px; }
+  .rc-total { display: flex; justify-content: space-between; align-items: baseline; margin-top: 8px; font-size: 16px; font-weight: 700; }
+  .rc-total .amt { font-variant-numeric: tabular-nums; color: #F48FB1; font-size: 18px; }
+  .rc-qr { display: block; margin: 14px auto 8px; width: 148px; height: 148px; }
+  .rc-serial { text-align: center; font-size: 12px; letter-spacing: .8px; color: #897783; font-variant-numeric: tabular-nums; }
+  .rc-thanks { text-align: center; font-size: 14px; margin-top: 10px; }
+
+  @media print { /* 只印小票 */
+    body > * { display: none !important; }
+    .rc-wrap, .rc-preview, .rc-paper { display: block !important; }
+    .rc-wrap { display: block; }
+    .rc-form { display: none !important; }
+    .rc-preview { position: static; }
+    .rc-paper { box-shadow: none; }
+  }
+</style>
+    <script src="/site-menu.js?v=20261226G" defer></script>
+  <script src="/js/site-side.js?v=20261226J" defer></script>
+</head>
+<body>
+
+<!-- 顶部白色长条：左边切换语言，中间 logo 点击回主页，右边菜单 -->
+<header class="topbar">
+    <div class="lang-switch">
+    <button class="lang-btn" data-lang="zh">简体中文</button>
+    <button class="lang-btn" data-lang="en">English</button>
+  </div>
+  <a class="site-logo" href="/" aria-label="回主页"><img src="/logo.png" alt="logo"></a>
+  <div class="topbar-right">
+    <a class="topbar-cart" id="topbar-cart" href="/shop/?sec=cart" aria-label="购物车">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2.5 3.5h2.2l2.3 11.2a1.8 1.8 0 0 0 1.8 1.4h8.5a1.8 1.8 0 0 0 1.8-1.4l1.5-8.2H6"/></svg>
+      <span class="topbar-cart-badge" id="topbar-cart-badge" style="display:none;">0</span>
+    </a>
+        <button class="topbar-acct" id="topbar-acct" aria-label="Account">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.2" r="3.4"/><path d="M5 20c.8-3.6 3.6-5.6 7-5.6s6.2 2 7 5.6"/></svg>
+          <span class="topbar-acct-dot"></span>
+        </button>
+    <button class="burger" id="burger" aria-label="菜单">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+<div class="menu-mask" id="menu-mask"></div>
+<nav class="menu" id="menu"></nav>
+
+<div class="page active" id="page-receipt">
+  <div class="subpage-header">
+    <h1 class="subpage-title" data-zh="小票收据" data-en="Receipt">小票收据</h1>
+  </div>
+<p class="subpage-sub" data-zh="填好讯息，右边实时吐出一张小票" data-en="Fill in the details, the receipt prints on the right">填好讯息，右边实时吐出一张小票</p>
+
+  <a class="back-link page-back" href="/" style="margin:8px 0 24px 2px;"><span data-zh="← 返回主页" data-en="← Back to Home">← 返回主页</span></a>
+
+  <div class="page-body album-body" style="padding-top:0;">
+    <div class="rc-wrap">
+      <!-- 左：输入 -->
+      <form class="rc-form" id="rc-form" autocomplete="off">
+        <div class="rc-field"><label data-zh="抬头" data-en="Title">抬头</label><input class="rc-input" id="f-brand" maxlength="24"></div>
+        <div class="rc-field"><label data-zh="副标题" data-en="Subtitle">副标题</label><input class="rc-input" id="f-sub" maxlength="30"></div>
+        <div class="rc-field"><label data-zh="订单时间" data-en="Date">订单时间</label><input class="rc-input" id="f-date" maxlength="24"></div>
+        <div class="rc-field"><label data-zh="直属" data-en="Handled by">直属</label><input class="rc-input" id="f-rep" maxlength="20"></div>
+        <div class="rc-field"><label data-zh="编号" data-en="Serial">编号</label><input class="rc-input" id="f-serial" maxlength="40"></div>
+
+        <div class="rc-sec-title" data-zh="项目明细" data-en="Items">项目明细</div>
+        <div id="rc-items"></div>
+        <button type="button" class="rc-add" id="rc-add" data-zh="+ 加一行" data-en="+ Add row">+ 加一行</button>
+
+        <div class="rc-sec-title" data-zh="底部" data-en="Footer">底部</div>
+        <div class="rc-field"><label data-zh="说明" data-en="Note">说明</label><input class="rc-input" id="f-note" maxlength="60"></div>
+        <div class="rc-field"><label data-zh="结语" data-en="Thanks">结语</label><input class="rc-input" id="f-thanks" maxlength="40"></div>
+
+        <div class="rc-actions">
+          <button type="button" class="rc-btn" id="rc-print" data-zh="打印 / 存成 PDF" data-en="Print / Save PDF">打印 / 存成 PDF</button>
+          <button type="button" class="rc-btn ghost" id="rc-reset" data-zh="清空" data-en="Clear">清空</button>
+        </div>
+        <div class="rc-hint" data-zh="讯息只存在这台设备上，不会上传" data-en="Everything stays on this device, nothing is uploaded">讯息只存在这台设备上，不会上传</div>
+      </form>
+
+      <!-- 右：小票 -->
+      <div class="rc-preview">
+        <section class="rc-paper" id="rc-paper" aria-live="polite"></section>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="/js/site-common.js?v=20261226A"></script>
+<script src="/js/site-footer.js?v=20261114A"></script>
+<script>
+  // 统一 Footer（页面没有 <footer> 时自动在页尾新建）
+  function initSiteFooter() { renderSiteFooter(); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initSiteFooter);
+  else initSiteFooter();
+  if (window.SiteMenu) SiteMenu.notify('receipt');
+  if (window.applyLang) applyLang((window.YK && window.YK.lang) || 'zh');
+</script>
+<script src="/js/vendor/qrcode-generator.js?v=20261226A"></script>
+<script>
+  /* ═══════════ 小票收据（她 20261226 17:03）：输入 → 实时预览 → 可打印 ═══════════ */
+  (function () {
+    var LANG = (window.YK && window.YK.lang) || 'zh';
+    function t(zh, en) { return LANG === 'en' ? en : zh; }
+    var KEY = 'yuki-receipt-v1';
+
+    function todayStr() {
+      var d = new Date();
+      function p(n) { return (n < 10 ? '0' : '') + n; }
+      return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
+    }
+    function defaultSerial() {
+      var d = new Date();
+      function p(n) { return (n < 10 ? '0' : '') + n; }
+      return 'KITTEN STATEMENT ' + d.getFullYear() + ' ' + p(d.getMonth() + 1) + p(d.getDate()) + p(d.getHours()) + p(d.getMinutes());
+    }
+    function defaultState() {
+      return {
+        brand: '祈愿club',
+        sub: t('· 专属结单小票 ·', '· Exclusive Statement ·'),
+        date: todayStr(),
+        rep: '',
+        serial: defaultSerial(),
+        note: t('此次结单金额如下 如有疑问可向派单/接待咨询/客诉', 'Any question about this statement, talk to your host or reception'),
+        thanks: t('/ 感谢小宝的支持 欢迎下次光临 /', '/ Thank you for your support, see you next time /'),
+        items: [{ name: t('项目名称', 'Item'), price: '0', qty: '1' }]
+      };
+    }
+    function clone(o) { return JSON.parse(JSON.stringify(o)); }
+
+    var S;
+    try { S = JSON.parse(localStorage.getItem(KEY) || 'null') || defaultState(); } catch (e) { S = defaultState(); }
+    if (!Array.isArray(S.items) || !S.items.length) S.items = defaultState().items;
+    function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+
+    var $ = function (id) { return document.getElementById(id); };
+    var paper = $('rc-paper');
+    var itemsBox = $('rc-items');
+
+    function money(n) { return (isFinite(n) ? n : 0).toFixed(2); }
+    function lineTotal(it) {
+      var p = parseFloat(it.price), q = parseFloat(it.qty);
+      if (!isFinite(p)) p = 0;
+      if (!isFinite(q)) q = 0;
+      return p * q;
+    }
+    function esc(s) {
+      return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+      });
+    }
+
+    /* ---------- 左边表单 ---------- */
+    function renderItems() {
+      itemsBox.innerHTML = '';
+      S.items.forEach(function (it, i) {
+        var row = document.createElement('div');
+        row.className = 'rc-item';
+        row.innerHTML =
+          '<input class="rc-input" data-i="' + i + '" data-k="name" placeholder="' + esc(t('项目名称', 'Item')) + '" value="' + esc(it.name) + '">' +
+          '<input class="rc-input" data-i="' + i + '" data-k="price" inputmode="decimal" placeholder="' + esc(t('单价', 'Price')) + '" value="' + esc(it.price) + '">' +
+          '<input class="rc-input" data-i="' + i + '" data-k="qty" inputmode="numeric" placeholder="' + esc(t('数量', 'Qty')) + '" value="' + esc(it.qty) + '">' +
+          '<span class="rc-sub">' + money(lineTotal(it)) + '</span>' +
+          '<button type="button" class="rc-del" data-del="' + i + '" aria-label="' + esc(t('删掉这一行', 'Remove row')) + '">×</button>';
+        itemsBox.appendChild(row);
+      });
+    }
+    function fillForm() {
+      $('f-brand').value = S.brand || '';
+      $('f-sub').value = S.sub || '';
+      $('f-date').value = S.date || '';
+      $('f-rep').value = S.rep || '';
+      $('f-serial').value = S.serial || '';
+      $('f-note').value = S.note || '';
+      $('f-thanks').value = S.thanks || '';
+      renderItems();
+    }
+
+    /* ---------- 右边小票 ---------- */
+    /* 她 20261226 17:19：原来那排假条码换成真二维码，扫出来就是这张小票的订单明细 */
+    function qrPayload() {
+      var total = S.items.reduce(function (a, it) { return a + lineTotal(it); }, 0);
+      var L = [];
+      if (S.brand) L.push(S.brand);
+      if (S.sub) L.push(S.sub);
+      L.push(t('订单时间', 'Date') + ' ' + (S.date || ''));
+      if (S.rep) L.push(t('直属', 'Handled by') + ' ' + S.rep);
+      if (S.serial) L.push(t('编号', 'Serial') + ' ' + S.serial);
+      L.push('--');
+      S.items.forEach(function (it) {
+        var q = parseFloat(it.qty); if (!isFinite(q)) q = 0;
+        L.push((it.name || t('项目名称', 'Item')) + ' x' + q + ' ' + money(lineTotal(it)));
+      });
+      L.push(t('总计合计', 'Total') + ' ' + money(total) + ' ¥');
+      L.push(t('实付金额', 'Paid') + ' ' + money(total) + ' ¥');
+      return L.join('\n');
+    }
+    function qrSvg() {
+      var q = window.qrcode;
+      if (typeof q !== 'function') return '';
+      try {
+        if (q.stringToBytesFuncs && q.stringToBytesFuncs['UTF-8']) q.stringToBytes = q.stringToBytesFuncs['UTF-8'];
+        var qr = q(0, 'M');           // 0 = 自动挑版本
+        qr.addData(qrPayload());
+        qr.make();
+        var n = qr.getModuleCount(), pad = 4, dim = n + pad * 2, d = '';
+        for (var r = 0; r < n; r++) {
+          for (var c = 0; c < n; c++) {
+            if (qr.isDark(r, c)) d += 'M' + (c + pad) + ' ' + (r + pad) + 'h1v1h-1z';
+          }
+        }
+        return '<svg class="rc-qr" viewBox="0 0 ' + dim + ' ' + dim + '" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + esc(t('订单二维码', 'Order QR code')) + '">' +
+          '<rect width="' + dim + '" height="' + dim + '" fill="#FFFFFF"/>' +
+          '<path d="' + d + '" fill="#65515D"/></svg>';
+      } catch (e) { return ''; }
+    }
+    function renderPaper() {
+      var total = S.items.reduce(function (a, it) { return a + lineTotal(it); }, 0);
+      var rows = S.items.map(function (it) {
+        var q = parseFloat(it.qty); if (!isFinite(q)) q = 0;
+        return '<tr><td>' + esc(it.name || t('项目名称', 'Item')) + '</td><td>' + esc(it.price || '0') +
+               '</td><td>*' + esc(q) + '</td><td>' + money(lineTotal(it)) + '</td></tr>';
+      }).join('');
+      paper.innerHTML =
+        '<div class="rc-head">' +
+          '<div class="rc-brand">' + esc(S.brand || '') + '</div>' +
+          '<div class="rc-sub">' + esc(S.sub || '') + '</div>' +
+          '<div class="rc-status">' + esc(t('-- 正在吐票 --', '-- printing --')) + '</div>' +
+        '</div>' +
+        '<hr class="rc-dash">' +
+        '<div class="rc-kv"><span class="k">' + esc(t('订单时间', 'Date')) + '</span><span class="v">' + esc(S.date || '') + '</span></div>' +
+        (S.rep ? '<div class="rc-kv"><span class="k">' + esc(t('直属', 'Handled by')) + '</span><span class="v">' + esc(S.rep) + '</span></div>' : '') +
+        '<hr class="rc-dash">' +
+        '<table class="rc-tbl"><thead><tr>' +
+          '<th>' + esc(t('项目名称', 'Item')) + '</th><th>' + esc(t('单价', 'Price')) + '</th><th>' + esc(t('数量', 'Qty')) + '</th><th>' + esc(t('小计', 'Subtotal')) + '</th>' +
+        '</tr></thead><tbody>' + rows + '</tbody></table>' +
+        '<hr class="rc-dash">' +
+        '<div class="rc-mid"><div class="t">' + esc(t('项目金额', 'Amount')) + '</div>' +
+          (S.note ? '<div class="n">（' + esc(S.note) + '）</div>' : '') + '</div>' +
+        '<div class="rc-total"><span>' + esc(t('总计合计', 'Total')) + '</span><span class="amt">' + money(total) + ' ¥</span></div>' +
+        '<div class="rc-total"><span>' + esc(t('实付金额', 'Paid')) + '</span><span class="amt">' + money(total) + ' ¥</span></div>' +
+        '<hr class="rc-dash">' +
+        qrSvg() +
+        '<div class="rc-serial">' + esc(S.serial || '') + '</div>' +
+        '<div class="rc-thanks">' + esc(S.thanks || '') + '</div>';
+    }
+
+    function renderAll() { renderItems(); renderPaper(); }
+
+    /* ---------- 事件 ---------- */
+    ['brand', 'sub', 'date', 'rep', 'serial', 'note', 'thanks'].forEach(function (k) {
+      $('f-' + k).addEventListener('input', function () { S[k] = this.value; save(); renderPaper(); });
+    });
+    itemsBox.addEventListener('input', function (e) {
+      var el = e.target.closest('[data-i]'); if (!el) return;
+      var i = +el.getAttribute('data-i'), k = el.getAttribute('data-k');
+      S.items[i][k] = el.value;
+      save(); renderPaper();
+      var sub = el.parentNode.querySelector('.rc-sub');
+      if (sub) sub.textContent = money(lineTotal(S.items[i]));
+    });
+    itemsBox.addEventListener('click', function (e) {
+      var del = e.target.closest('[data-del]'); if (!del) return;
+      var i = +del.getAttribute('data-del');
+      if (S.items.length <= 1) { S.items[0] = { name: t('项目名称', 'Item'), price: '0', qty: '1' }; }
+      else S.items.splice(i, 1);
+      save(); renderAll();
+    });
+    $('rc-add').addEventListener('click', function () {
+      S.items.push({ name: t('项目名称', 'Item'), price: '0', qty: '1' });
+      save(); renderAll();
+    });
+    $('rc-print').addEventListener('click', function () { window.print(); });
+    $('rc-reset').addEventListener('click', function () {
+      if (!confirm(t('清空所有已填的讯息？', 'Clear everything you typed?'))) return;
+      S = defaultState(); save(); fillForm(); renderPaper();
+    });
+
+    fillForm();
+    renderPaper();
+  })();
+</script>
+
+</body>
+</html>

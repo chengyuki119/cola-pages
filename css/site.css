@@ -4,6 +4,10 @@
   @font-face { font-family: "Millo Body"; src: url("/fonts/Millo-RiceSoyMilk80.woff2") format("woff2"), url("/fonts/Millo-RiceSoyMilk80.ttf") format("truetype"); font-display: swap; }
 
   :root {
+    /* 她 20261226 17:20：「不要固定 PX，直接改成符合显示器荧幕大小」——
+       内容列不再卡死 1500px，铺满屏幕；页面左右留白跟着视口缩放 */
+    --page-w: 100%;
+    --page-pad: clamp(16px, 1.7vw, 40px);         /* 页面左右留白 */
     --bg: #FFF8FA;
     --card: #FFFFFF;
     --card-hover: #FCECF2;
@@ -152,7 +156,7 @@
     text-shadow: 0 1px 6px rgba(255,111,165,.45);
   }
   .page-body {
-    max-width: 1200px; /* 她 20261117 01:25：前台回 1200px */
+    max-width: var(--page-w, 1500px); /* 她 20261117 01:25：前台回 1200px */
     margin: 0 auto;
     padding: 80px 24px 64px;
   }
@@ -567,7 +571,7 @@
   }
   @media (max-width: 700px) { .subpage-header { padding: 32px 0 26px; } }
   .subpage-header > h1, .subpage-header > p {
-    max-width: 1200px; margin-left: auto; margin-right: auto;
+    max-width: var(--page-w, 1500px); margin-left: auto; margin-right: auto;
     padding-left: 24px; padding-right: 24px; box-sizing: border-box;
   }
   .back-link {
@@ -584,10 +588,10 @@
   .back-link:hover { background: #F6C5D7; border-color: #F6C5D7; }
   .back-link:active { background: #F8DDE8; transform: scale(.97); }
   /* 返回链接与横幅标题同轴（她 20261028 01:06：参考前台 PC 布局，不再悬在视口最左） */
-  .back-link.page-back { margin-left: max(2px, calc((100% - 1200px) / 2 + 10px)) !important; }
+  .back-link.page-back { margin-left: max(2px, calc((100% - var(--page-w, 1500px)) / 2)) !important; }
   .subpage-title { font-size:31px; margin: 0 auto 6px; }
   .subpage-sub { color: var(--muted); font-size:17px; margin-bottom: 0; } /* 横幅自身 padding-bottom 提供空隙 */
-  .album-body { max-width: 1200px; } /* 与页头同宽，照片和返回按钮左边对齐 */
+  .album-body { max-width: var(--page-w, 1500px); } /* 与页头同宽，照片和返回按钮左边对齐 */
 
   /* 复制成功提示 */
   .toast {

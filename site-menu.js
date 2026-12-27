@@ -22,17 +22,14 @@
       { key: 'about', zh: '关于 Snow Yuzu', en: 'About', page: 'about', url: '/about/' },
       { key: 'contact', zh: '联系我们', en: 'Contact', page: 'askbox', url: '/askbox/' } // 她 20261117 23:14 §三-1：首页栏新增「联系我们」（现有 /askbox/ 页就是联系我们）
     ]},
-    { key: 'shop', num: '02', zh: '我的小铺', en: 'My Shop', nav: 'shop', url: '/shop/', items: [
-      { key: 'shop-main', zh: '小铺', en: 'My Shop', page: 'shop', url: '/shop/' },
-      { key: 'howto', zh: '下单流程', en: 'How to Order', page: 'howto', url: '/how-to-order/' },
-      { key: 'cart', zh: '购物车', en: 'Cart', page: 'shop', url: '/shop/?sec=cart', sec: 'cart', area: 'shop' }
-      // 她 20261117 23:14 §三-5：「我的订单」已从小铺移到账号栏（见 account 栏第二位）
+    { key: 'shop', num: '02', zh: '柚の小铺', en: '柚の小铺', nav: 'shop', url: '/shop/', items: [
+      { key: 'shop-main', zh: '柚の小铺', en: '柚の小铺', page: 'shop', url: '/shop/' }
+      // 她 20261226：菜单瘦身——「下单流程」「购物车」从菜单里拿掉（购物车仍可从顶栏购物车图标进 /shop/?sec=cart）
     ]},
     { key: 'gallery', num: '03', zh: '收藏展示', en: 'Collection Display', nav: 'gallery', url: '/collection/', items: [ // 她 20261124 指令 §一：点「收藏展示」先进主页面 /collection/（不再直接进 BJD）；四个子页原地址不动
       { key: 'bjd', zh: 'BJD', en: 'BJD', page: 'bjd', url: '/bjd/', area: 'bjd' },
-      { key: 'cards', zh: '色卡', en: 'Color Cards', page: 'cards', url: '/color-card/', area: 'cards' },
-      { key: 'photos', zh: '照片展示', en: 'Photo Gallery', page: 'photos', url: '/photos/', area: 'gallery' },
-      { key: 'works-all', zh: '稿件展示', en: 'All Commissions', page: 'works', url: '/works/', area: 'works' }
+      { key: 'circle', zh: '原创圈', en: 'Original Circle', page: 'circle', url: '/circle/' }, // 她 20261226：色卡/稿件并入原创圈（我的门槛 · 我的色卡 · 我的OC · 我的稿件）
+      { key: 'photos', zh: '照片展示', en: 'Photo Gallery', page: 'photos', url: '/photos/', area: 'gallery' }
     ]},
     { key: 'explore', num: '04', zh: '探索', en: 'Explore', nav: 'foodie', url: '/foodie/map/', items: [ // 她 20261123 指令 §一：/foodie/map/ 是唯一主页面
       { key: 'foodie', zh: '美食地图', en: 'Food Map', page: 'foodie', url: '/foodie/map/', path: '/foodie/map/', area: 'foodie' },
@@ -41,9 +38,7 @@
     ]},
     { key: 'account', num: '05', zh: '账号', en: 'Account', url: '/account/', items: [
       { key: 'acct-profile', zh: '我的账号', en: 'My Account', page: 'account', url: '/account/' },
-      { key: 'orders', zh: '我的订单', en: 'My Orders', page: 'account', url: '/account/?sec=orders', sec: 'orders' },
-      { key: 'acct-reviews', zh: '我的评价', en: 'My Reviews', page: 'account', url: '/account/?sec=my-reviews', sec: 'my-reviews' },
-      { key: 'acct-questions', zh: '我的提问', en: 'My Questions', page: 'account', url: '/account/?sec=my-questions', sec: 'my-questions' },
+      // 她 20261226：账号栏只留「我的账号」+「管理后台」，我的订单 / 我的评价 / 我的提问 从菜单里拿掉（这些分区页里还在）
       { key: 'admin', zh: '管理后台', en: 'Admin', page: 'admin', url: '/admin.html', adminOnly: true } // 仅管理员可见（shop_is_admin 服务端判定）
     ]}
   ];
@@ -61,6 +56,7 @@
     if (p.indexOf('/photos/') === 0) return 'photos';
     if (p.indexOf('/collection/') === 0) return 'collection'; // 她 20261124：收藏展示主页面
     if (p.indexOf('/bjd/') === 0) return 'bjd';
+    if (p.indexOf('/circle/') === 0) return 'circle'; // 她 20261226：原创圈（/circle/ 与 /circle/oc/）
     if (p.indexOf('/color-card/') === 0) return 'cards';
     if (p.indexOf('/works/') === 0) return 'works';
     if (p.indexOf('/shop/') === 0 || p.indexOf('/shop.html') === 0) return 'shop';
@@ -333,7 +329,7 @@
       var items = col.items.filter(function (it) {
         if (it.adminOnly) return window.__YK_ADMIN_OK === true;
         if (it.key === 'photos' || it.key === 'instax' || it.key === 'film' || it.area === 'gallery' && it.page === 'photos') return logged;
-        if (it.key === 'bjd' || it.key === 'cards' || it.page === 'works') return window.__YK_MENU_OK === true;
+        if (it.key === 'bjd' || it.key === 'circle' || it.key === 'cards' || it.page === 'works') return window.__YK_MENU_OK === true;
         return true;
       });
       if (items.length) out.push(Object.assign({}, col, { items: items }));
@@ -408,7 +404,7 @@
       if (gal) {
         // 她 20261117 17:48：Collection 固定四个入口，顺序 BJD → Color Cards → Photo Gallery → All Commissions
         // （不再把照片分区动态塞进这栏；拍立得 / 胶卷分区仍在 /photos/ 页内的分区里）
-        var statics = gal.items.filter(function (it) { return it.key === 'bjd' || it.key === 'cards' || it.key === 'photos' || it.key === 'works-all'; });
+        var statics = gal.items.filter(function (it) { return it.key === 'bjd' || it.key === 'circle' || it.key === 'photos'; });
         gal.items = statics;
       }
       // BJD/色卡（她 20261027 02:16：只要一个按钮，点进去就是列表页）——保持单链接直达

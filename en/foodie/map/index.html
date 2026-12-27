@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <script src="/js/lang-path.js?v=20261212A"></script>
+  <script src="/js/lang-path.js?v=20261226C"></script>
   <script>if(new URLSearchParams(location.search).get('embed')==='1')document.documentElement.classList.add('fd-map-embed');</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Foodie Map · Snow Yuzu</title>
@@ -27,14 +27,16 @@
 <meta name="description" content="Explore restaurants around the world on the Snow Yuzu Foodie Map.">
   <link rel="icon" type="image/png" sizes="32x32" href="/icon-yuki2-32.png">
 <link rel="icon" type="image/png" sizes="180x180" href="/icon-yuki2-180.png">
-  <link rel="stylesheet" href="/css/site.css?v=20261117N">
-  <link rel="stylesheet" href="/site-menu.css?v=20261117M">
+  <link rel="stylesheet" href="/css/site.css?v=20261226B">
+  <link rel="stylesheet" href="/site-menu.css?v=20261226C">
+  <link rel="stylesheet" href="/css/site-side.css?v=20261226P">
   <link rel="stylesheet" href="/css/foodie.css?v=20261123A">
   <link rel="stylesheet" href="/vendor/leaflet/leaflet.css?v=20261114B">
   <link rel="stylesheet" href="/vendor/leaflet/MarkerCluster.css?v=20261114B">
   <link rel="stylesheet" href="/vendor/leaflet/MarkerCluster.Default.css?v=20261114B">
-  <script src="/js/site-common.js?v=20261129A"></script>
-  <script src="/site-menu.js?v=20261129A" defer></script>
+  <script src="/js/site-common.js?v=20261226A"></script>
+  <script src="/site-menu.js?v=20261226G" defer></script>
+  <script src="/js/site-side.js?v=20261226J" defer></script>
   <script src="/js/foodie-app.js?v=20261117D" defer></script>
   <script src="/js/foodie-coord.js?v=20261116B"></script>
   <script src="/vendor/leaflet/leaflet.js?v=20261114B"></script>
@@ -53,7 +55,7 @@
     .fd-q-clear { border: none; background: none; color: var(--muted,#897783); cursor: pointer; font-size: 15px; line-height: 1; padding: 2px 4px; flex-shrink: 0; font-family: inherit; }
     .fd-q-clear:hover { color: var(--accent-strong,#B98598); }
     .fd-map-cta[disabled] { opacity: .6; cursor: wait; }
-    .page-body.fd-page-wide { max-width:1200px; } /* 她 20261212 §四：Foodie 全系统一 1200px，不再各自一套固定宽 */
+    .page-body.fd-page-wide { max-width: var(--page-w, 1500px); } /* 她 20261212 §四：Foodie 全系统一 1200px，不再各自一套固定宽 */
     .fd-home-map { border: 1.5px solid var(--card-border,#F9E5ED); border-radius: 18px; overflow: hidden; background: #fcecf2; box-shadow: 0 4px 18px rgba(190,130,155,.06); }
     .fd-home-map #fd-map { width: 100%; height: 56vh; min-height: 400px; }
     .fd-home-entries { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 18px; }
@@ -117,8 +119,9 @@
 
 <div class="subpage-header">
   <h1 class="subpage-title" data-zh="美食地图" data-en="Foodie Map">Foodie Map</h1>
-  <p class="subpage-sub" data-zh="拖动地图找好吃的" data-en="Drag the map, find something delicious">Drag the map, find something delicious</p>
-</div>
+  </div>
+<p class="subpage-sub" data-zh="拖动地图找好吃的" data-en="Drag the map, find something delicious">Drag the map, find something delicious</p>
+
 <a class="back-link page-back" href="/en/" style="margin:8px 0 20px 2px;"><span data-zh="← 返回主页" data-en="← Back to Home">← Back to Home</span></a>
 
 <div class="page-body fd-page-wide" style="padding-top:4px;">

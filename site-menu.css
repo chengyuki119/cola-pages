@@ -303,3 +303,15 @@ header.topbar > .site-logo { justify-self: center; margin: 0; display: flex; ali
 /* 右侧留白：桌面 16px、手机 10px，与原来一致（不改尺寸/位置，只锁死右边界） */
 .topbar { padding-right: 16px; padding-left: 16px; }
 @media (max-width: 400px) { .topbar { padding-right: 10px; padding-left: 10px; } }
+
+/* ═══ 她 20261226：宽屏下菜单面板不再通栏铺满 —— 跟全站内容列对齐（1200px 居中卡片）═══ */
+@media (min-width: 1260px) {
+  .menu {
+    left: 50%; right: auto;
+    width: var(--page-w, 1500px);
+    border-left: 1px solid var(--card-hover,#F9E5ED);
+    border-right: 1px solid var(--card-hover,#F9E5ED);
+    transform: translateX(-50%) translateY(-8px);
+  }
+  .menu.open { transform: translateX(-50%) translateY(0); }
+}

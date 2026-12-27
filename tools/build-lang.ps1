@@ -49,7 +49,11 @@ $script:Pages = @(
   '/foodie/map/',
   '/foodie/restaurant/',
   '/what-to-eat/',
-  '/collection/'
+  '/collection/',
+  '/circle/',
+  '/circle/oc/',
+  '/receipt/',
+  '/foodie/recommend/'
 )
 
 # 站内一级路径（链接改前缀时只认这些；css/js/img/photos/admin.html 不动）
@@ -57,6 +61,7 @@ $script:Segments = @($script:Pages | Where-Object { $_ -ne '/' } | ForEach-Objec
 
 # 标题（键 = 页面当前的 <title>，取自 site-common.js 的 TITLE_MAP）
 $script:Titles = @{
+  '小票收据 · Yuki / 柚子'         = @{ zh = '小票收据 · Yuki / 柚子'; en = 'Receipt · Yuki' }
   '小柚的小世界'                    = @{ zh = '小柚的小世界'; en = 'My Little World · Yuki' }
   '关于 Snow Yuzu · 小柚的小世界'   = @{ zh = '关于 Snow Yuzu · 小柚的小世界'; en = 'About Snow Yuzu · My Little World' }
   "我的账号 · Yuki's Shop"          = @{ zh = "我的账号 · Yuki's Shop"; en = "My Account · Yuki's Shop" }
@@ -77,6 +82,8 @@ $script:Titles = @{
   '服务条款 · Snow Yuzu'            = @{ zh = '服务条款 · Snow Yuzu'; en = 'Terms of Service · Snow Yuzu' }
   '物流查询 · Snow Yuzu'            = @{ zh = '物流查询 · Snow Yuzu'; en = 'Track Your Order · Snow Yuzu' }
   '稿件展示 · Yuki / 柚子'          = @{ zh = '稿件展示 · Yuki / 柚子'; en = 'Commissions · Yuki' }
+  '原创圈 · Yuki / 柚子'            = @{ zh = '原创圈 · Yuki / 柚子'; en = 'Original Circle · Yuki' }
+  '我的OC · Yuki / 柚子'            = @{ zh = '我的OC · Yuki / 柚子'; en = 'My OCs · Yuki' }
   'Foodie Map · Snow Yuzu'          = @{ zh = 'Foodie Map · Snow Yuzu'; en = 'Foodie Map · Snow Yuzu' }
   'Restaurant · Foodie Map · Snow Yuzu' = @{ zh = 'Restaurant · Foodie Map · Snow Yuzu'; en = 'Restaurant · Foodie Map · Snow Yuzu' }
   'What To Eat Today · Foodie Map · Snow Yuzu' = @{ zh = 'What To Eat Today · Foodie Map · Snow Yuzu'; en = 'What To Eat Today · Foodie Map · Snow Yuzu' }

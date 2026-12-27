@@ -4,7 +4,7 @@
     <link rel="preload" href="/fonts/Millo-RiceSoyMilk80.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/Millo-RiceSoyMilk90.woff2" as="font" type="font/woff2" crossorigin>
 <meta charset="UTF-8">
-  <script src="/js/lang-path.js?v=20261212A"></script>
+  <script src="/js/lang-path.js?v=20261226C"></script>
   <script src="/js/yk-i18n.js?v=20261128A"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>My Account · Yuki's Shop</title>
@@ -82,7 +82,7 @@ h1, h2, .subpage-title { font-family: "Millo Body Heavy", -apple-system, "PingFa
     padding: 84px 0 40px;
     position: relative;
   }
-  .shop-header-inner { max-width: 1200px; margin: 0 auto; padding: 0 24px; } /* 与主页照片页同宽，同一条左边线 */
+  .shop-header-inner { max-width: var(--page-w, 1500px); margin: 0 auto; padding: 0 24px; } /* 与主页照片页同宽，同一条左边线 */
   .shop-header h1 { font-size:31px; margin: 20px 0 6px; }
   .shop-header p { color: var(--muted); font-size:17px; }
   .back-link {
@@ -135,7 +135,7 @@ h1, h2, .subpage-title { font-family: "Millo Body Heavy", -apple-system, "PingFa
   }
 
   .shop-body {
-    max-width: 1200px;
+    max-width: var(--page-w, 1500px);
     margin: 0 auto;
     padding: 12px 24px 72px;
   }
@@ -361,9 +361,11 @@ h2 span[data-zh]::after { content: " ☆"; font-size: .85em; }
   select { font-family: inherit; font-size: 15px; color: var(--text, #65515D); background: #fff; border: 1.5px solid var(--border, #F9E5ED); border-radius: 10px; padding: 7px 10px; outline: none; max-width: 100%; cursor: pointer; box-sizing: border-box; }
   select:focus { border-color: var(--text, #65515D); }
 </style>
-  <link rel="stylesheet" href="/site-menu.css?v=20261117M">
-  <script src="/js/site-common.js?v=20261129A"></script>
-  <script src="/site-menu.js?v=20261129A" defer></script>
+  <link rel="stylesheet" href="/site-menu.css?v=20261226C">
+  <link rel="stylesheet" href="/css/site-side.css?v=20261226P">
+  <script src="/js/site-common.js?v=20261226A"></script>
+  <script src="/site-menu.js?v=20261226G" defer></script>
+  <script src="/js/site-side.js?v=20261226J" defer></script>
   <link rel="stylesheet" href="/css/button-theme.css?v=20261117H">
     <link rel="stylesheet" href="/css/input-unify.css?v=20261107H">
   </head>
@@ -394,9 +396,10 @@ h2 span[data-zh]::after { content: " ☆"; font-size: .85em; }
 <header class="shop-header">
   <div class="shop-header-inner">
     <h1><span data-zh="我的账号" data-en="My Account">我的账号</span></h1>
-    <p><span data-zh="登录后可以看订单、收藏和地址" data-en="Log in to see your orders, favorites and addresses">登录后可以看订单、收藏和地址</span></p>
   </div>
 </header>
+<p class="shop-sub"><span data-zh="登录后可以看订单、收藏和地址" data-en="Log in to see your orders, favorites and addresses">登录后可以看订单、收藏和地址</span></p>
+
 
 <div class="shop-body">
 <a class="back-link page-back" href="/en/" style="margin:8px 0 24px 2px;"><span data-zh="← 返回主页" data-en="← Back to Home">← 返回主页</span></a>

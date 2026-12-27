@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="preload" href="/fonts/Millo-RiceSoyMilk80.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/Millo-RiceSoyMilk90.woff2" as="font" type="font/woff2" crossorigin>
+<meta charset="UTF-8">
+  <script src="/js/lang-path.js?v=20261226C"></script>
+<script src="/js/yk-i18n.js?v=20261128A"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Original Circle · Yuki</title>
+<!-- yk-seo:begin -->
+<link rel="canonical" href="https://yukicheng.com/en/circle/">
+<link rel="alternate" hreflang="zh-Hans" href="https://yukicheng.com/circle/">
+<link rel="alternate" hreflang="en" href="https://yukicheng.com/en/circle/">
+<link rel="alternate" hreflang="x-default" href="https://yukicheng.com/circle/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="小柚的小世界">
+<meta property="og:title" content="Original Circle · Yuki">
+<meta property="og:description" content="Welcome to Yuki's Little World ♡">
+<meta property="og:image" content="https://yukicheng.com/og-image.jpg">
+<meta property="og:url" content="https://yukicheng.com/en/circle/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Original Circle · Yuki">
+<meta name="twitter:description" content="Welcome to Yuki's Little World ♡">
+<meta name="twitter:image" content="https://yukicheng.com/og-image.jpg">
+<!-- yk-seo:end -->
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" sizes="180x180" href="/icon-yuki2-180.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/icon-yuki2-32.png">
+<link rel="icon" type="image/png" sizes="180x180" href="/icon-yuki2-180.png">
+<meta name="apple-mobile-web-app-title" content="小柚的小世界">
+<link rel="stylesheet" href="/css/site.css?v=20261226B">
+  <link rel="stylesheet" href="/site-menu.css?v=20261226C">
+  <link rel="stylesheet" href="/css/site-side.css?v=20261226P">
+  <link rel="stylesheet" href="/css/circle-tabs.css?v=20261226F">
+  <link rel="stylesheet" href="/css/circle-app.css?v=20261226H">
+    <script src="/site-menu.js?v=20261226G" defer></script>
+  <script src="/js/site-side.js?v=20261226J" defer></script>
+</head>
+<body>
+
+<!-- 顶部白色长条：左边切换语言，中间 logo 点击回主页，右边菜单 -->
+<header class="topbar">
+    <div class="lang-switch">
+    <button class="lang-btn" data-lang="zh">简体中文</button>
+    <button class="lang-btn" data-lang="en">English</button>
+  </div>
+  <a class="site-logo" href="/en/" aria-label="回主页"><img src="/logo.png" alt="logo"></a>
+  <div class="topbar-right">
+    <a class="topbar-cart" id="topbar-cart" href="/en/shop/?sec=cart" aria-label="购物车">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2.5 3.5h2.2l2.3 11.2a1.8 1.8 0 0 0 1.8 1.4h8.5a1.8 1.8 0 0 0 1.8-1.4l1.5-8.2H6"/></svg>
+      <span class="topbar-cart-badge" id="topbar-cart-badge" style="display:none;">0</span>
+    </a>
+        <button class="topbar-acct" id="topbar-acct" aria-label="Account">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8.2" r="3.4"/><path d="M5 20c.8-3.6 3.6-5.6 7-5.6s6.2 2 7 5.6"/></svg>
+          <span class="topbar-acct-dot"></span>
+        </button>
+    <button class="burger" id="burger" aria-label="菜单">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+<div class="menu-mask" id="menu-mask"></div>
+<nav class="menu" id="menu"></nav>
+
+<div class="page active" id="page-circle">
+  <div class="subpage-header">
+    <h1 class="subpage-title" data-zh="原创圈" data-en="Original Circle">原创圈</h1>
+  </div>
+
+  <a class="back-link page-back" href="/en/" style="margin:8px 0 24px 2px;"><span data-zh="← 返回主页" data-en="← Back to Home">← 返回主页</span></a>
+    <nav class="circle-tabs" aria-label="Original Circle">
+      <a class="circle-tab active" href="/en/circle/" aria-current="page" data-zh="我的门槛" data-en="My Thresholds">我的门槛</a>
+      <a class="circle-tab" href="/en/color-card/" data-zh="我的色卡" data-en="My Color Cards">我的色卡</a>
+      <a class="circle-tab" href="/en/circle/oc/" data-zh="我的OC" data-en="My OCs">我的OC</a>
+      <a class="circle-tab" href="/en/works/" data-zh="我的稿件" data-en="My Commissions">我的稿件</a>
+    </nav>
+
+  <div class="mk-app" id="mk-app">
+    <main id="main" class="mk-main" tabindex="-1">
+      <div class="startup"><strong>门槛手账</strong><p>正在打开本地档案…</p></div>
+    </main>
+    <dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+    <div id="toast" role="status" aria-live="polite"></div>
+  </div>
+</div>
+
+<script src="/js/site-common.js?v=20261226A"></script>
+<script src="/js/circle/model.js?v=20261226F"></script>
+<script src="/js/circle/store.js?v=20261226C"></script>
+<script src="/js/circle/collage.js?v=20261226C"></script>
+<script src="/js/circle/app.js?v=20261226F"></script>
+<script src="/js/site-footer.js?v=20261114A"></script>
+<script>
+  // 统一 Footer（页面没有 <footer> 时自动在页尾新建）
+  function initSiteFooter() { renderSiteFooter(); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initSiteFooter);
+  else initSiteFooter();
+  if (window.SiteMenu) SiteMenu.notify('circle');
+  if (window.applyLang) applyLang((window.YK && window.YK.lang) || 'zh');
+</script>
+
+</body>
+</html>

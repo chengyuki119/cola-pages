@@ -2,14 +2,14 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://yukicheng.com/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yukicheng.com/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://yukicheng.com/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://yukicheng.com/"/>
   </url>
   <url>
     <loc>https://yukicheng.com/en/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yukicheng.com/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://yukicheng.com/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://yukicheng.com/"/>
@@ -44,28 +44,28 @@
   </url>
   <url>
     <loc>https://yukicheng.com/color-card/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yukicheng.com/color-card/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://yukicheng.com/en/color-card/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://yukicheng.com/color-card/"/>
   </url>
   <url>
     <loc>https://yukicheng.com/en/color-card/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yukicheng.com/color-card/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://yukicheng.com/en/color-card/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://yukicheng.com/color-card/"/>
   </url>
   <url>
     <loc>https://yukicheng.com/works/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yukicheng.com/works/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://yukicheng.com/en/works/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://yukicheng.com/works/"/>
   </url>
   <url>
     <loc>https://yukicheng.com/en/works/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yukicheng.com/works/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://yukicheng.com/en/works/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://yukicheng.com/works/"/>
@@ -338,16 +338,58 @@
   </url>
   <url>
     <loc>https://yukicheng.com/collection/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yukicheng.com/collection/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://yukicheng.com/en/collection/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://yukicheng.com/collection/"/>
   </url>
   <url>
+    <loc>https://yukicheng.com/circle/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yukicheng.com/circle/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yukicheng.com/en/circle/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yukicheng.com/circle/"/>
+  </url>
+  <url>
+    <loc>https://yukicheng.com/en/circle/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yukicheng.com/circle/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yukicheng.com/en/circle/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yukicheng.com/circle/"/>
+  </url>
+  <url>
+    <loc>https://yukicheng.com/circle/oc/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yukicheng.com/circle/oc/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yukicheng.com/en/circle/oc/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yukicheng.com/circle/oc/"/>
+  </url>
+  <url>
+    <loc>https://yukicheng.com/en/circle/oc/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yukicheng.com/circle/oc/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yukicheng.com/en/circle/oc/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yukicheng.com/circle/oc/"/>
+  </url>
+  <url>
     <loc>https://yukicheng.com/en/collection/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yukicheng.com/collection/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://yukicheng.com/en/collection/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://yukicheng.com/collection/"/>
+  </url>
+  <url>
+    <loc>https://yukicheng.com/receipt/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yukicheng.com/receipt/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yukicheng.com/en/receipt/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yukicheng.com/receipt/"/>
+  </url>
+  <url>
+    <loc>https://yukicheng.com/en/receipt/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://yukicheng.com/receipt/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yukicheng.com/en/receipt/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yukicheng.com/receipt/"/>
   </url>
 </urlset>

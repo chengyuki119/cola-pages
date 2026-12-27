@@ -457,7 +457,7 @@ var ADMIN_LOGGED = false;
 try { ADMIN_LOGGED = !!localStorage.getItem('yuki-admin-session'); } catch (e) {}
 // ===== 前台「编辑」按钮（只有登录了后台账号才出现）：色卡 / BJD / 小铺 共用同一套 =====
 // 传真实 id（色卡 / 商品有 id）；没有 id 的（BJD 档案）传位置编号，后台按编号打开
-var EDIT_TAB_OF = { card: 'cards', bjd: 'bjd', product: 'shop', work: 'works' };
+var EDIT_TAB_OF = { card: 'cards', bjd: 'bjd', product: 'shop', work: 'works', oc: 'ocs' };
 function adminEditBtn(kind, i, list) {
   if (!ADMIN_LOGGED) return '';
   var it = (list || [])[i] || {};
@@ -469,6 +469,7 @@ function adminEditBtn(kind, i, list) {
 function cardEditBtn(i) { return adminEditBtn('card', i, (window.CARDS_CACHE || CARDS_CACHE)); }
 function bjdEditBtn(i) { return adminEditBtn('bjd', i, (window.BJDS_CACHE || BJDS_CACHE)); }
 function workEditBtn(i, list) { return adminEditBtn('work', i, list).replace(/编辑卡/g, '编辑稿'); } // 稿件：同套编辑按钮，文案用「编辑稿」
+function ocEditBtn(i, list) { return adminEditBtn('oc', i, list).replace(/编辑卡/g, '编辑OC'); } // 她 20261226 19:09：我的OC 跟稿件同一套（画师/图片/价格）
 // 点「编辑」→ 记下要编辑的对象，跳到后台对应 tab 直接展开它
 if (!window.__editBtnBound) {
   window.__editBtnBound = 1;
@@ -492,7 +493,7 @@ function shareLink(i, type) {
     var href = pc ? pc.getAttribute('data-href') : (window.ykLink ? window.ykLink('/shop/') : '/shop/');
     return location.origin + href;
   }
-  var p = type === 'bjd' ? '/bjd/?id=' : type === 'work' ? '/works/?id=' : '/color-card/?card=';
+  var p = type === 'bjd' ? '/bjd/?id=' : type === 'oc' ? '/circle/oc/?id=' : type === 'work' ? '/works/?id=' : '/color-card/?card=';
   return location.origin + (window.ykLink ? window.ykLink(p) : p) + i;
 }
 function sharePopItems() {
@@ -545,8 +546,9 @@ function doShare(opt, i, type) {
   var kind = type || 'card';
   var isBjd = kind === 'bjd';
   var isWork = kind === 'work';
+  var isOc = kind === 'oc';
   var isProd = kind === 'product';
-  var c = isProd ? null : isBjd ? BJDS_CACHE[i] : isWork ? WORKS_CACHE[i] : CARDS_CACHE[i];
+  var c = isProd ? null : isBjd ? BJDS_CACHE[i] : isWork ? WORKS_CACHE[i] : isOc ? (window.OC_CACHE || [])[i] : CARDS_CACHE[i];
   var link = shareLink(i, kind);
   var title;
   if (isProd) { // 小铺商品：标题从卡片上的名称取（商品不在 CACHE 序号体系里）
@@ -554,8 +556,8 @@ function doShare(opt, i, type) {
     var pnm = pcard && pcard.querySelector('.hs-name');
     title = t('来看看这件小物：', 'Check out this item: ') + (pnm ? pnm.textContent : t('小铺商品', 'Shop item'));
   } else {
-  title = (isBjd ? t('来看看这个娃娃：', 'Check out this doll: ') : isWork ? t('来看看这篇稿件：', 'Check out this work: ') : t('来看看这张色卡：', 'Check out this color card: ')) +
-    ((c && c.name) || (isBjd ? t('未命名娃娃', 'Unnamed doll') : isWork ? t('未命名稿件', 'Untitled work') : t('未命名色卡', 'Unnamed card')));
+  title = (isBjd ? t('来看看这个娃娃：', 'Check out this doll: ') : isOc ? t('来看看这个 OC：', 'Check out this OC: ') : isWork ? t('来看看这篇稿件：', 'Check out this work: ') : t('来看看这张色卡：', 'Check out this color card: ')) +
+    ((c && c.name) || (isBjd ? t('未命名娃娃', 'Unnamed doll') : isOc ? t('未命名OC', 'Untitled OC') : isWork ? t('未命名稿件', 'Untitled work') : t('未命名色卡', 'Unnamed card')));
   }
   var enc = encodeURIComponent;
   if (opt === 'copy') { copyText(link); return; }

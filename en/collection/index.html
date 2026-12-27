@@ -4,7 +4,7 @@
     <link rel="preload" href="/fonts/Millo-RiceSoyMilk80.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/Millo-RiceSoyMilk90.woff2" as="font" type="font/woff2" crossorigin>
 <meta charset="UTF-8">
-  <script src="/js/lang-path.js?v=20261212A"></script>
+  <script src="/js/lang-path.js?v=20261226C"></script>
   <script src="/js/yk-i18n.js?v=20261128A"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Collection Display · Yuki</title>
@@ -31,9 +31,11 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/icon-yuki2-32.png">
 <link rel="icon" type="image/png" sizes="180x180" href="/icon-yuki2-180.png">
 <meta name="apple-mobile-web-app-title" content="小柚的小世界">
-<link rel="stylesheet" href="/css/site.css?v=20261117N">
-<link rel="stylesheet" href="/site-menu.css?v=20261117M">
-<script src="/site-menu.js?v=20261129A" defer></script>
+<link rel="stylesheet" href="/css/site.css?v=20261226B">
+<link rel="stylesheet" href="/site-menu.css?v=20261226C">
+  <link rel="stylesheet" href="/css/site-side.css?v=20261226P">
+<script src="/site-menu.js?v=20261226G" defer></script>
+  <script src="/js/site-side.js?v=20261226J" defer></script>
 <script src="/js/page-covers.js?v=20261129A" defer></script>
   <link rel="stylesheet" href="/css/button-theme.css?v=20261117H">
 <style>
@@ -87,8 +89,9 @@
 <div class="page active" id="page-collection">
   <div class="subpage-header">
     <h1 class="subpage-title" data-zh="收藏展示" data-en="Collection Display">收藏展示</h1>
-    <p class="subpage-sub" data-zh="BJD · 色卡 · 照片 · 稿件 · 点进去逛逛" data-en="BJD · Color Cards · Photos · Artwork · pick one to explore">BJD · 色卡 · 照片 · 稿件 · 点进去逛逛</p>
   </div>
+<p class="subpage-sub" data-zh="BJD · 色卡 · 照片 · 稿件 · 点进去逛逛" data-en="BJD · Color Cards · Photos · Artwork · pick one to explore">BJD · 色卡 · 照片 · 稿件 · 点进去逛逛</p>
+
   <a class="back-link page-back" href="/en/" style="margin:8px 0 24px 2px;"><span data-zh="← 返回主页" data-en="← Back to Home">← 返回主页</span></a>
   <div class="page-body" style="padding-top:0;">
     <div class="col-hub-grid" id="col-hub-grid"></div>
@@ -96,7 +99,7 @@
   </div>
 </div>
 
-<script src="/js/site-common.js?v=20261129A"></script>
+<script src="/js/site-common.js?v=20261226A"></script>
 <script>
 (function () {
   var LANG = (window.YK && window.YK.lang) || 'en';
@@ -108,9 +111,8 @@
   var logged = !!(session() && (session().a || session().r));
   var ENTRIES = [
     { key: 'bjd',    page: 'bjd',    zh: 'BJD',  en: 'BJD',                subZh: '娃娃们的家',   subEn: 'Doll family',   url: '/bjd/',         coverKey: 'bjd',        fb: '/photos/bjd1.jpg', exclusive: true },
-    { key: 'cards',  page: 'cards',  zh: '色卡', en: 'Color Cards',        subZh: '色彩搭配卡',   subEn: 'Palette cards', url: '/color-card/',  coverKey: 'color-card', fb: '',                 exclusive: true },
-    { key: 'photos', page: 'photos', zh: '照片', en: 'Photo Gallery',      subZh: '拍立得与胶卷', subEn: 'Instax & film', url: '/photos/',      coverKey: 'photos',     fb: '/photos/vct1.jpg', exclusive: false },
-    { key: 'works',  page: 'works',  zh: '稿件', en: 'Artwork',            subZh: '和画师的稿件', subEn: 'Commissioned art', url: '/works/',  coverKey: 'works',      fb: '',                 exclusive: true }
+    { key: 'circle', page: 'circle', zh: '原创圈', en: 'Original Circle', subZh: '门槛 · 色卡 · OC · 稿件', subEn: 'Thresholds · Cards · OCs · Commissions', url: '/circle/', coverKey: 'circle', fb: '', exclusive: true }, // 她 20261226：色卡/稿件并入原创圈
+    { key: 'photos', page: 'photos', zh: '照片', en: 'Photo Gallery',      subZh: '拍立得与胶卷', subEn: 'Instax & film', url: '/photos/',      coverKey: 'photos',     fb: '/photos/vct1.jpg', exclusive: false }
   ];
   // 柚子专属确认（与全站菜单同一套异步确认，确认后 BJD/色卡/稿件入口自动出现）
   var exclusiveOK = window.__YK_MENU_OK === true;

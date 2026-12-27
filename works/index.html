@@ -4,7 +4,7 @@
     <link rel="preload" href="/fonts/Millo-RiceSoyMilk80.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/Millo-RiceSoyMilk90.woff2" as="font" type="font/woff2" crossorigin>
 <meta charset="UTF-8">
-  <script src="/js/lang-path.js?v=20261212A"></script>
+  <script src="/js/lang-path.js?v=20261226C"></script>
   <script src="/js/yk-i18n.js?v=20261128A"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>稿件展示 · Yuki / 柚子</title>
@@ -31,9 +31,12 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/icon-yuki2-32.png">
 <link rel="icon" type="image/png" sizes="180x180" href="/icon-yuki2-180.png">
 <meta name="apple-mobile-web-app-title" content="小柚的小世界">
-<link rel="stylesheet" href="/css/site.css?v=20261117N">
-<link rel="stylesheet" href="/site-menu.css?v=20261117M">
-<script src="/site-menu.js?v=20261129A" defer></script>
+<link rel="stylesheet" href="/css/site.css?v=20261226B">
+<link rel="stylesheet" href="/css/circle-tabs.css?v=20261226F">
+<link rel="stylesheet" href="/site-menu.css?v=20261226C">
+  <link rel="stylesheet" href="/css/site-side.css?v=20261226P">
+<script src="/site-menu.js?v=20261226G" defer></script>
+  <script src="/js/site-side.js?v=20261226J" defer></script>
 <script src="/js/page-covers.js?v=20261129A" defer></script>
   <link rel="stylesheet" href="/css/button-theme.css?v=20261117H">
 </head>
@@ -66,9 +69,16 @@
   <div id="works-list-page">
 <div class="subpage-header">
       <h1 class="subpage-title" data-zh="稿件" data-en="Commissions">稿件</h1>
-      <p class="subpage-sub" data-zh="和桓桓宝宝一起完成的稿件 · 点开看大图" data-en="Pieces made together with Huanhuan · tap to view">和桓桓宝宝一起完成的稿件 · 点开看大图</p>
-    </div>
-    <a class="back-link page-back" href="/" style="margin:8px 0 24px 2px;"><span data-zh="← 返回主页" data-en="← Back to Home">← 返回主页</span></a>
+  </div>
+<p class="subpage-sub" data-zh="和桓桓宝宝一起完成的稿件 · 点开看大图" data-en="Pieces made together with Huanhuan · tap to view">和桓桓宝宝一起完成的稿件 · 点开看大图</p>
+
+    <a class="back-link page-back" href="/circle/" style="margin:8px 0 24px 2px;"><span data-zh="← 返回原创圈" data-en="← Back to Original Circle">← 返回原创圈</span></a>
+      <nav class="circle-tabs" aria-label="原创圈">
+            <a class="circle-tab" href="/circle/" data-zh="我的门槛" data-en="My Thresholds">我的门槛</a>
+            <a class="circle-tab" href="/color-card/" data-zh="我的色卡" data-en="My Color Cards">我的色卡</a>
+            <a class="circle-tab" href="/circle/oc/" data-zh="我的OC" data-en="My OCs">我的OC</a>
+            <a class="circle-tab active" href="/works/" aria-current="page" data-zh="我的稿件" data-en="My Commissions">我的稿件</a>
+      </nav>
     <div class="page-body" style="padding-top:0;">
       <div id="works-filter" style="display:none;margin-bottom:16px;">
         <div id="wf-artist-row" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
@@ -92,10 +102,12 @@
   </div>
 
   <div id="works-view-page" style="display:none;">
-    <div class="subpage-header">
+  <div class="subpage-header">
+      <div class="subpage-header">
       <h1 class="subpage-title" id="works-view-title"></h1>
-      <p class="subpage-sub" data-zh="和桓桓宝宝一起完成的稿件" data-en="Pieces made together with Huanhuan">和桓桓宝宝一起完成的稿件</p>
-    </div>
+  </div>
+  <p class="subpage-sub" data-zh="和桓桓宝宝一起完成的稿件" data-en="Pieces made together with Huanhuan">和桓桓宝宝一起完成的稿件</p>
+
     <div class="page-body" style="padding-top:0;">
       <a class="back-link page-back" href="/works/" style="margin:8px 0 24px 2px;"><span data-zh="← 返回稿件主页" data-en="← Back to Commission Gallery">← 返回稿件主页</span></a>
       <div id="works-view-body"></div>
@@ -106,7 +118,7 @@
 <div id="share-pop"></div>
 <div class="toast" id="toast"></div>
 
-<script src="/js/site-common.js?v=20261129A"></script>
+<script src="/js/site-common.js?v=20261226A"></script>
 <script>
   // ===== 稿件展示：独立子页（稿件墙 + 稿件详情 /works/?id=N）=====
   // 数据：site_settings.works（与后台「稿件管理」同一份，单一数据源）
