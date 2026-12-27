@@ -88,8 +88,27 @@ body.home .home-entries { visibility: hidden; }
   body.has-site-side { padding-left: 0; }
   body.has-site-side .subpage-header,
   body.has-site-side .shop-header { margin-left: 0; padding-left: 0; }
-  .site-side { display: none; }
   body.home .home-entries { visibility: visible; }   /* 窄屏没有固定目录，还回主页内容流里那张目录卡 */
+
+  /* 她 20261227：手机上头像是没了 —— 全站汉堡菜单已隐藏，窄屏又把 .site-side 整块 display:none，
+     结果手机上除了主页，各子页既没头像卡也没目录。改成页面里的一段（js/site-side.js 把它插到顶栏/菜单后面）：
+     头像卡横排（头像左、名字签名右）+ 两列目录，跟主页手机端同一套样子。 */
+  .site-side {
+    position: static; top: auto; left: auto;
+    display: flex; flex-direction: column; gap: 10px;
+    width: auto; max-width: none; margin: 12px auto 0; padding: 0 var(--page-pad, 16px);
+    box-sizing: border-box;
+  }
+  .site-side .side-avatar {
+    display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 12px; row-gap: 1px;
+    align-items: center; justify-items: start; height: auto; padding: 10px 14px;
+  }
+  .site-side .side-avatar-img { grid-row: 1 / span 2; width: 58px; height: 58px; border-width: 2px; }
+  .site-side .side-avatar-name { font-size: 18px; text-align: left; }
+  .site-side .side-avatar p { text-align: left; font-size: 12.5px; }
+  .site-side .side-dir { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; padding: 8px; }
+  .site-side .side-dir a { padding: 9px 6px; text-align: center; font-size: 14.5px; }
+  body.home .site-side { display: none; }   /* 主页自带那张头像卡 + 内容流里的目录卡，不用再摆一份 */
 }
 
 /* 她 20261226 18:33：「header 里不要有多余的东西，都统一成只剩标题那一行」——

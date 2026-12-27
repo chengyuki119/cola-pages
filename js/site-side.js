@@ -69,7 +69,24 @@
   });
   aside.appendChild(dir);
 
-  document.body.appendChild(aside);
+  /* 她 20261227：窄屏（≤1099px）左栏不再是 position:absolute 的固定栏，而是页面里的一段（site-side.css 里改成 static），
+     所以挂载位置跟着断点走：窄屏插在顶栏/菜单后面（所有子页通用，列表↔详情切换也不会跟着被藏掉），
+     宽屏照旧挂 body 末尾。 */
+  var narrowMQ = window.matchMedia ? window.matchMedia('(max-width: 1099px)') : null;
+  function placeAside() {
+    if (isHome) { if (aside.parentNode !== document.body) document.body.appendChild(aside); return; }
+    if (narrowMQ && narrowMQ.matches) {
+      var anchor = document.querySelector('nav#menu') || document.getElementById('menu') || document.querySelector('.menu-mask');
+      if (anchor && anchor.parentNode) {
+        if (aside.previousElementSibling !== anchor) anchor.parentNode.insertBefore(aside, anchor.nextSibling);
+        return;
+      }
+    }
+    if (aside.parentNode !== document.body) document.body.appendChild(aside);
+  }
+  placeAside();
+  if (narrowMQ && narrowMQ.addEventListener) narrowMQ.addEventListener('change', placeAside);
+  else if (narrowMQ && narrowMQ.addListener) narrowMQ.addListener(placeAside);
   document.body.classList.add('has-site-side');
 
   /* 她 20261226 22:42：主页那个鼠标拖尾小星星 / 点击飘心同步到全站（桌面端才撒，尊重「减少动态效果」） */
