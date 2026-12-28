@@ -81,7 +81,9 @@ body.home .home-entries { visibility: hidden; }
 }
 .shop-header > h1:first-child, .subpage-header > h1:first-child { margin-top: 0 !important; }   /* askbox 那种自带 20px 上边的，跟别页对齐 */
 @media (max-width: 700px) {
-  .subpage-header, .shop-header { height: auto; min-height: 150px; padding-top: 32px !important; padding-bottom: 26px !important; }
+  /* 她 20261227：手机端粉色标题条下面的空太多 —— 条高从 150 收到 128（标题字、字号、位置都不动，只收底下的空，底边落到她画的红线处） */
+  .subpage-header, .shop-header { height: auto; min-height: 128px; padding-top: 32px !important; padding-bottom: 40px !important; }
+  .shop-header .shop-header-inner h1 { margin-top: 0 !important; }
 }
 
 @media (max-width: 1099px) {
