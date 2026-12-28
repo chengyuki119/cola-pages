@@ -76,6 +76,13 @@
   function placeAside() {
     if (isHome) { if (aside.parentNode !== document.body) document.body.appendChild(aside); return; }
     if (narrowMQ && narrowMQ.matches) {
+      /* 登录门禁页（bjdselfie 等）：site-common 的提示卡是 body 最前面那个 min-height:62vh 的 div，
+         左栏要排在提示卡前面，手机端才是「顶栏 → 头像+目录 → 提示卡」而不是提示卡压在头像上面 */
+      var gate = document.querySelector('body > div[style*="62vh"]');
+      if (gate && gate.parentNode === document.body) {
+        if (aside.nextElementSibling !== gate) document.body.insertBefore(aside, gate);
+        return;
+      }
       var anchor = document.querySelector('nav#menu') || document.getElementById('menu') || document.querySelector('.menu-mask');
       if (anchor && anchor.parentNode) {
         if (aside.previousElementSibling !== anchor) anchor.parentNode.insertBefore(aside, anchor.nextSibling);
