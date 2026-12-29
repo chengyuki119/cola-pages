@@ -132,7 +132,7 @@
     #page-home #home-cal .cal-head { margin-bottom: 6px; }
     #page-home #home-cal .cal-head b { font-size: 16px; }
     #page-home #home-cal .cal-head .cal-btn { width: 24px !important; height: 24px !important; }
-    #page-home #home-cal .cal-head .cal-btn.wide { height: 24px !important; padding: 0 10px !important; font-size: 14px; }
+    #page-home #home-cal .cal-head .cal-btn.wide { width: auto !important; height: 24px !important; padding: 0 10px !important; font-size: 14px; } /* 她 20261229 13:55：加回「今天」，宽按钮要 width:auto 才不被上面那条 24px 挤成两行 */
     #page-home #home-cal .cal-grid { font-size: 13.5px; gap: 1px; }
     #page-home #home-cal .cal-wd { font-size: 12.5px; padding: 2px 0; }
     #page-home #home-cal .cal-day { padding: 4px 0; }
@@ -398,6 +398,7 @@
               <b id="cal-title"></b>
               <button class="cal-btn" id="cal-next" aria-label="下个月">›</button>
             </div>
+            <span class="cal-head-pad r"><button class="cal-btn wide" id="cal-today" data-zh="今天" data-en="Today">今天</button></span>
           </div>
           <div class="cal-grid" id="cal-grid"></div>
           <button class="cal-add" id="cal-add" style="display:none" data-zh="+ 添加重要日子" data-en="+ Add a Day">+ 添加重要日子</button>
@@ -1898,6 +1899,15 @@
     if (!prev) return;
     prev.addEventListener('click', function () { CAL_VIEW.m--; if (CAL_VIEW.m < 0) { CAL_VIEW.m = 11; CAL_VIEW.y--; } renderCal(); });
     document.getElementById('cal-next').addEventListener('click', function () { CAL_VIEW.m++; if (CAL_VIEW.m > 11) { CAL_VIEW.m = 0; CAL_VIEW.y++; } renderCal(); });
+    /* 她 20261229 13:55：「还是添加一个今天的按钮」—— 回到今天（视图 + 选中日期都回今天） */
+    var calToday = document.getElementById('cal-today');
+    if (calToday) calToday.addEventListener('click', function () {
+      var t0 = todayYMD();
+      CAL_VIEW = { y: t0.y, m: t0.m };
+      SEL = { y: t0.y, m: t0.m, d: t0.d };
+      renderCal();
+      renderCalSide();
+    });
     var addBtn = document.getElementById('cal-add');
     var calMask = document.getElementById('cal-modal-mask');
     function hasAdminSession() { // 登录柚子专属后台（admin.html）后才有添加入口
