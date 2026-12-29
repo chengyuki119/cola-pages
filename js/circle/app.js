@@ -246,7 +246,7 @@
     const lib = state.library;
     const opts = [['', '全部分类']];
     if (lib === 'original') {
-      opts.push(['club', '会（套会 / 年会 / 永会 / 期会）'], ['car', '车（同人车 / 设车 / 福利车）'], ['watermark', '水印 / 预览']);
+      opts.push(['club', '会（套会 / 年会 / 永会 / 期会）'], ['car', '车（同人车 / 设车 / 福利车）'], ['watermark', '水印 / 预览'], ['colorcard', '色卡']);
     }
     for (const id of M.recordCategories(lib, state.categories)) {
       const info = catOf(id);

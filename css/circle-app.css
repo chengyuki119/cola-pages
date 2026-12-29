@@ -146,7 +146,7 @@
 .mk-app .metric strong {color: var(--ink); font-size: clamp(23px, 4vw, 34px); line-height: 1.2; letter-spacing: -.025em; font-variant-numeric: tabular-nums; overflow-wrap: anywhere;}
 .mk-app .metric .balance {color: var(--accent-dark); font-size: clamp(24.6px, 4vw, 42.5px);}
 .mk-app .metric small {font-size: 15px; color: var(--muted);}
-.mk-app .category-grid {display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; padding: 5px;
+.mk-app .category-grid {display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; padding: 5px;
   background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--soft-shadow);}
 .mk-app .category-card {display: flex; text-align: left; align-items: flex-start; gap: 9px; min-width: 0; padding: 12px 10px;
   color: var(--ink); border: 1px solid transparent; background: transparent; border-radius: 12px;}

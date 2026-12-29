@@ -5,7 +5,7 @@
   // 她 20261226 16:57：只要原创圈，定制圈和其他两个库都不要了
   const LIBRARIES = {
     // 她 20261226 18:47：扭蛋、直购这两张分类卡删掉，分类里也不再出现
-    original: { name: '原创圈', categories: ['season', 'annual', 'lifetime', 'term', 'fan', 'design', 'benefit'] }
+    original: { name: '原创圈', categories: ['season', 'annual', 'lifetime', 'term', 'fan', 'design', 'benefit', 'colorcard'] }
   };
 
   const UNCLASSIFIED = 'unclassified';
@@ -19,6 +19,8 @@
     fan: { name: '同人车', short: '同人车', group: 'car', icon: 'palette', tone: 'blue' },
     design: { name: '设车', short: '设车', group: 'car', icon: 'pen', tone: 'peach' },
     benefit: { name: '福利车', short: '福利车', group: 'car', icon: 'gift', tone: 'ochre' },
+    /* 她 20261229 13:21：门槛手账里加一块「色卡」区域（跟展示色卡的那个页面没关系，是单独记买过的色卡） */
+    colorcard: { name: '色卡', short: '色卡', group: 'colorcard', icon: 'palette', tone: 'peach' },
     'custom-club': { name: '定制会', short: '定制会', icon: 'gem', tone: 'purple' },
     'emoji-club': { name: '表情包会', short: '表情包会', icon: 'image', tone: 'pink' },
     'template-club': { name: '模板会', short: '模板会', icon: 'layers', tone: 'purple' },
@@ -35,11 +37,12 @@
   const PARENTS = {
     club: { name: '会', short: '会', icon: 'gem', tone: 'purple' },
     car: { name: '车', short: '车', icon: 'palette', tone: 'blue' },
-    watermark: { name: '水印', short: '水印', icon: 'image', tone: 'pink' }
+    watermark: { name: '水印', short: '水印', icon: 'image', tone: 'pink' },
+    colorcard: { name: '色卡', short: '色卡', icon: 'palette', tone: 'peach' }
   };
 
   const PARENTS_BY_LIBRARY = {
-    original: ['club', 'car', 'watermark']
+    original: ['club', 'car', 'watermark', 'colorcard']
   };
 
   const STATUSES = { updating: '在更', completed: '完结', refunded: '退款' };
@@ -101,6 +104,7 @@
     if (parentId === 'watermark') return 'watermark';
     if (parentId === 'car') return 'car';
     if (parentId === 'club') return 'club';
+    if (parentId === 'colorcard') return 'colorcard';
     if (parentId && parentId.startsWith('user-')) return 'group:' + parentId;
     return parentId;
   }
@@ -147,7 +151,8 @@
         { key: 'annual', label: '年会', tone: 'purple', icon: 'calendar' },
         { key: 'lifetime', label: '永会', tone: 'pink', icon: 'gem' },
         { key: 'car', label: '车', tone: 'blue', icon: 'palette' },
-        { key: 'watermark', label: '水印', tone: 'pink', icon: 'image' }
+        { key: 'watermark', label: '水印', tone: 'pink', icon: 'image' },
+        { key: 'colorcard', label: '色卡', tone: 'peach', icon: 'palette' }
       ];
     }
     const cats = (LIBRARIES[library] ? LIBRARIES[library].categories : []).slice();
