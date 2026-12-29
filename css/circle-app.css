@@ -343,6 +343,23 @@
 .mk-app .drop-zone .empty {background: transparent; border: 0;}
 .mk-app .upload-button {position: relative; overflow: hidden;}
 .mk-app .upload-button input[type="file"] {position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%;}
+/* 她 20261229 12:57：录入证明 / 编辑档案改版 —— 字段单列铺满弹窗；照片就排在「上传照片」那块虚线框里（可以多张） */
+.mk-app .form-grid.proof-form {grid-template-columns: minmax(0, 1fr);}
+.mk-app .proof-upload {margin-top: 14px;}
+.mk-app .proof-upload-head {display: flex; align-items: baseline; gap: 8px; margin-bottom: 8px;}
+.mk-app .proof-upload-head b {font-size: 16px; color: var(--ink);}
+.mk-app .proof-upload-head .fine {margin: 0;}
+.mk-app .proof-thumbs {display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; padding: 12px 12px 0;}
+.mk-app .proof-thumb {position: relative; margin: 0; display: grid; gap: 4px; min-width: 0;}
+.mk-app .proof-thumb img {display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 12px; border: 1px solid var(--line); background: var(--bg);}
+.mk-app .proof-thumb figcaption {font-size: 13px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap;}
+.mk-app .proof-thumb-x {position: absolute; top: -6px; right: -6px; width: 24px; height: 24px; padding: 0; border-radius: 50%;
+  border: 1.5px solid #F8DDE8; background: #FFFFFF; color: #B98598; font-size: 15px; line-height: 1; cursor: pointer;}
+.mk-app .proof-thumb-x:hover {background: #FCECF2;}
+.mk-app .proof-upload-row {padding: 12px;}
+.mk-app .proof-image {position: relative;}
+.mk-app .proof-count {position: absolute; right: 8px; bottom: 8px; min-width: 20px; padding: 1px 6px; border-radius: 999px;
+  background: #F6C5D7; color: #65515D; font-size: 12px; font-weight: 700; text-align: center;}
 .mk-app .edit-list {display: grid; gap: 10px; padding: 10px 0 4px;}
 .mk-app .edit-card {display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 12px; padding: 10px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface);}
 .mk-app .edit-preview {margin: 0; display: grid; gap: 6px; align-content: start;}
@@ -354,6 +371,10 @@
 .mk-app .batch-bar label {min-width: 150px;}
 .mk-app .proof-preview-dialog {padding: 14px 20px 18px; display: grid; gap: 12px; justify-items: center;}
 .mk-app .proof-preview-dialog img {max-height: 64vh; max-width: 100%; object-fit: contain; border-radius: 12px;}
+.mk-app .proof-preview-imgs {display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; width: 100%; align-items: start;}
+.mk-app .proof-preview-imgs.one {grid-template-columns: minmax(0, 1fr);}
+.mk-app .proof-preview-imgs img {max-height: 44vh; width: 100%;}
+.mk-app .proof-preview-imgs.one img {max-height: 64vh; width: auto;}
 .mk-app .proof-preview-meta {display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; font-size: 14.6px; color: var(--muted);}
 .mk-app .backup-section {padding: 4px 0 10px;}
 .mk-app .backup-section + .backup-section {border-top: 1px solid var(--line); padding-top: 12px;}

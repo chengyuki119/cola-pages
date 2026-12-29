@@ -100,10 +100,17 @@
 
   /* ================= 数据载入 ================= */
   function hydrate(list) {
-    return list.map((r) => Object.assign({}, r, {
-      thumbUrl: r.thumb ? trackUrl(URL.createObjectURL(r.thumb)) : '',
-      imageUrl: r.image ? trackUrl(URL.createObjectURL(r.image)) : ''
-    }));
+    return list.map((r) => {
+      const imgs = recordImages(r);   /* 她 20261229：一条档案可以有多张图（images 数组；老的只有 image/thumb，自动包成一张） */
+      const urls = imgs.map((im) => trackUrl(URL.createObjectURL(im.image || im.thumb)));
+      const firstThumb = imgs[0] && (imgs[0].thumb || imgs[0].image);
+      return Object.assign({}, r, {
+        images: imgs,
+        imageUrls: urls,
+        thumbUrl: (r.thumb || firstThumb) ? trackUrl(URL.createObjectURL(r.thumb || firstThumb)) : '',
+        imageUrl: urls[0] || ''
+      });
+    });
   }
 
   function plain(r) {
@@ -113,7 +120,7 @@
       note: r.note || '', po: r.po || '', filename: r.filename || '',
       width: r.width || 0, height: r.height || 0,
       createdAt: r.createdAt || new Date().toISOString(), updatedAt: r.updatedAt || new Date().toISOString(),
-      image: r.image, thumb: r.thumb
+      image: r.image, thumb: r.thumb, images: recordImages(r)
     };
   }
 
@@ -289,6 +296,7 @@
       <button type="button" class="button quiet small proof-edit" data-action="edit" data-id="${r.id}" aria-label="编辑 ${esc(title)}"><span>编辑</span></button>
       <button type="button" class="proof-image" data-action="preview" data-id="${r.id}" aria-label="预览 ${esc(title)}" title="预览 ${esc(title)}">
         ${r.thumbUrl ? `<img alt="${esc(title)}的证明截图" loading="lazy" src="${r.thumbUrl}">` : ''}
+        ${(r.images && r.images.length > 1) ? `<span class="proof-count" title="这条档案有 ${r.images.length} 张图">${r.images.length}</span>` : ''}
       </button>
     </article>`;
   }
@@ -383,76 +391,77 @@
     if (box) box.innerHTML = archiveListHtml();
   }
 
-  /* ================= 录入证明对话框 ================= */
+  /* ================= 录入证明对话框（她 20261229 12:57 重做）=================
+     她：「我不想要像现在这样上完图片才能填写这些信息。我想要直接就是一个填写信息的页面，然后选择上传照片。
+     图片可以上传两张或者更多。不喜欢照片展示在左边那种，希望照片展示在建议上传照片的地方。
+     名称、分类、金额、日期、状态、备注，希望它们都是符合这个弹窗的宽度。」
+     —— 所以：上面一张单列铺满弹窗的表单，下面「上传照片」一块（缩略图就排在虚线框里），一条档案可以放多张图。 */
+  function recordImages(r) {
+    if (Array.isArray(r.images) && r.images.length) return r.images;
+    if (r.image || r.thumb) return [{ image: r.image, thumb: r.thumb || r.image, filename: r.filename || '证明截图', width: r.width || 0, height: r.height || 0 }];
+    return [];
+  }
+  function fieldsHtml(d, attr) {
+    const draft = d || {};
+    const a = attr || 'data-draft';
+    const catRows = M.recordCategories(state.library, state.categories).map((id) => `<option value="${id}" ${draft.category === id ? 'selected' : ''}>${esc(catOf(id).short)}</option>`).join('');
+    return `<div class="form-grid proof-form">
+        <label>名称（可选）<input ${a}="name" maxlength="80" placeholder="例如 春日永会" value="${esc(draft.name || '')}"></label>
+        <label>分类<select ${a}="category"><option value="">请选择分类</option>${catRows}</select></label>
+        <label>金额（元）<input ${a}="amount" inputmode="decimal" placeholder="0.00" value="${esc(draft.amount || '')}"></label>
+        <label>日期（可选）<input type="date" ${a}="date" value="${esc(draft.date || '')}"></label>
+        <label>状态（可选）<select ${a}="updateStatus">
+          <option value="">不填</option>
+          ${M.STATUS_KEYS.map((k) => `<option value="${k}" ${draft.updateStatus === k ? 'selected' : ''}>${M.STATUSES[k]}</option>`).join('')}
+        </select></label>
+        <label>备注（可选）<textarea ${a}="note" maxlength="1000" rows="3">${esc(draft.note || '')}</textarea></label>
+      </div>`;
+  }
+  function thumbsHtml(images, removeAction) {
+    if (!images.length) return '';
+    return '<div class="proof-thumbs">' + images.map((im, i) => `
+        <figure class="proof-thumb">
+          <img src="${im.url || ''}" alt="第 ${i + 1} 张证明预览">
+          <figcaption title="${esc(im.filename || '')}">${esc(im.filename || '证明截图')}</figcaption>
+          <button type="button" class="proof-thumb-x" data-action="${removeAction}" data-key="${esc(im.key)}" aria-label="移除这张" title="移除这张">×</button>
+        </figure>`).join('') + '</div>';
+  }
+  function uploadRowHtml(count) {
+    return `<div class="button-row proof-upload-row">
+        <label class="button ${count ? 'secondary' : 'primary'} upload-button">
+          <span>${count ? '继续添加图片' : '选择图片'}</span>
+          <input type="file" id="proof-files" accept="image/png,image/jpeg,image/webp,image/avif,image/gif,image/bmp" multiple>
+        </label>
+        <span class="fine">${count ? `已选 ${count} 张` : '可以选择多张，也可以把图片拖到这里。'}</span>
+      </div>`;
+  }
   function editorDialogHtml() {
     const ed = state.editor;
-    const entries = ed.entries;
+    const images = ed.images;
     const libName = M.LIBRARIES[state.library].name;
-    const catOptions = (selected) => {
-      const rows = M.recordCategories(state.library, state.categories).map((id) => {
-        const info = catOf(id);
-        return `<option value="${id}" ${selected === id ? 'selected' : ''}>${esc(info.short)}</option>`;
-      }).join('');
-      return `<option value="">请选择分类</option>${rows}<option value="" disabled></option>`;
-    };
-
-    const entryCards = entries.map((en, index) => `
-      <div class="edit-card" data-entry="${en.key}">
-        <figure class="edit-preview">
-          <img src="${en.previewUrl}" alt="第 ${index + 1} 张证明预览">
-          <figcaption title="${esc(en.filename)}">${index + 1}. ${esc(en.filename)}</figcaption>
-        </figure>
-        <div class="edit-fields">
-          <div class="edit-card-head">
-            <span>${en.width} × ${en.height}</span>
-            <button type="button" class="button quiet small danger-text" data-action="remove-entry" data-key="${en.key}"><span>移除此图</span></button>
-          </div>
-          <div class="form-grid">
-            <label>金额（元）<input data-draft="amount" data-key="${en.key}" inputmode="decimal" placeholder="0.00" value="${esc(en.amount)}"></label>
-            <label>分类<select data-draft="category" data-key="${en.key}">${catOptions(en.category)}</select></label>
-            <label>名称（可选）<input data-draft="name" data-key="${en.key}" maxlength="80" placeholder="例如 春日永会" value="${esc(en.name)}"></label>
-            <label>日期（可选）<input type="date" data-draft="date" data-key="${en.key}" value="${esc(en.date)}"></label>
-            <label>状态（可选）<select data-draft="updateStatus" data-key="${en.key}">
-              <option value="">不填</option>
-              ${M.STATUS_KEYS.map((k) => `<option value="${k}" ${en.updateStatus === k ? 'selected' : ''}>${M.STATUSES[k]}</option>`).join('')}
-            </select></label>
-            <label class="span-all">备注（可选）<textarea data-draft="note" data-key="${en.key}" maxlength="1000" rows="2">${esc(en.note)}</textarea></label>
-          </div>
-        </div>
-      </div>`).join('');
-
+    const thumbs = thumbsHtml(images.map((im) => ({ key: im.key, url: im.previewUrl, filename: im.filename })), 'remove-image');
     return `<header class="dialog-heading">
         <h2 id="dialog-title">录入证明</h2>
         <button type="button" class="button icon-button quiet" data-action="close-dialog" aria-label="关闭窗口" title="关闭窗口">${icon('close')}</button>
       </header>
       <div class="editor-content"><div class="editor-scroll"><div class="dialog-body">
-        <p class="fine dialog-intro">当前门槛库：${libName}。一张截图对应一条档案，每张最大 40 MB。</p>
-        <div class="drop-zone${ed.over ? ' over' : ''}" id="drop-zone">
-          ${entries.length ? `<div class="batch-bar">
-              <label>批量设置分类
-                <select data-field="batch-category"><option value="">选择分类</option>${M.recordCategories(state.library, state.categories).map((id) => `<option value="${id}">${esc(catOf(id).short)}</option>`).join('')}</select>
-              </label>
-              <button type="button" class="button secondary small" data-action="apply-editor-batch"><span>设为全部图片的分类</span></button>
-              <button type="button" class="button quiet small" data-action="clear-entries"><span>清空全部</span></button>
-            </div>` : ''}
-          <div class="edit-list" id="edit-list">${entryCards}</div>
-          <div class="button-row" style="padding:10px 0 12px">
-            <label class="button ${entries.length ? 'secondary' : 'primary'} upload-button">
-              <span>${entries.length ? '继续添加图片' : '选择图片'}</span>
-              <input type="file" id="proof-files" accept="image/png,image/jpeg,image/webp,image/avif,image/gif,image/bmp" multiple>
-            </label>
-            <span class="fine" style="margin:0">${entries.length ? `已选 ${entries.length} 张` : '可选择多张图片，也可把图片拖到这里。'}</span>
+        <p class="fine dialog-intro">当前门槛库：${libName}。一条档案可以放两张或更多截图，每张最大 40 MB。</p>
+        ${fieldsHtml(ed.draft, 'data-draft')}
+        <div class="proof-upload">
+          <div class="proof-upload-head"><b>上传照片</b><span class="fine">可以上传两张或更多</span></div>
+          <div class="drop-zone${ed.over ? ' over' : ''}" id="drop-zone">
+            ${thumbs}
+            ${uploadRowHtml(images.length)}
           </div>
         </div>
-        <p class="fine" role="status">${entries.length ? '还没有保存。保存后会回到证明档案。' : ''}</p>
         <p class="form-error" id="editor-error" role="alert" hidden></p>
       </div></div>
       <footer class="dialog-footer">
         <div class="button-row"><button type="button" class="button quiet" data-action="close-dialog"><span>取消</span></button></div>
         <div class="button-row">
-          <button type="button" class="button primary" data-action="save-records" ${entries.length ? '' : 'disabled'}><span>保存 ${entries.length || ''} 条档案</span></button>
+          <button type="button" class="button primary" data-action="save-records" ${images.length ? '' : 'disabled'}><span>保存档案</span></button>
         </div>
-      </footer></div>`;
+      </footer>`;
   }
 
   function renderEditor() {
@@ -466,7 +475,7 @@
   }
 
   function openEditorDialog() {
-    state.editor = { entries: [], over: false };
+    state.editor = { images: [], draft: {}, over: false };
     openDialog(editorDialogHtml(), { type: 'editor' });
     bindEditorDrop();
   }
@@ -479,24 +488,25 @@
     zone.addEventListener('drop', (e) => {
       e.preventDefault();
       zone.classList.remove('over');
-      if (e.dataTransfer && e.dataTransfer.files) addFiles(e.dataTransfer.files);
+      if (e.dataTransfer && e.dataTransfer.files) {
+        if (state.dialogCtx && state.dialogCtx.type === 'edit') addEditFiles(e.dataTransfer.files);
+        else addFiles(e.dataTransfer.files);
+      }
     });
   }
 
   async function addFiles(fileList) {
     const files = Array.from(fileList || []);
     if (!files.length || !state.editor) return;
-    const errEl = document.getElementById('editor-error');
+    collectEditorForm();
     const failed = [];
     for (const file of files) {
       try {
         const info = await S.readImageFile(file);
-        state.editor.entries.push({
-          key: M.uid(),
-          filename: info.filename,
+        state.editor.images.push({
+          key: M.uid(), filename: info.filename,
           image: info.image, thumb: info.thumb, width: info.width, height: info.height,
-          previewUrl: trackUrl(URL.createObjectURL(info.thumb)),
-          amount: '', category: '', name: '', date: '', updateStatus: '', note: ''
+          previewUrl: trackUrl(URL.createObjectURL(info.thumb))
         });
       } catch (err) {
         failed.push((file.name || '图片') + '：' + err.message);
@@ -512,11 +522,9 @@
   function collectEditorForm() {
     const ed = state.editor;
     if (!ed) return;
-    $$('[data-draft]', dialog).forEach((el) => {
-      const key = el.dataset.key;
-      const entry = ed.entries.find((e) => e.key === key);
-      if (entry) entry[el.dataset.draft] = el.value;
-    });
+    const next = Object.assign({}, ed.draft);
+    $$('[data-draft]', dialog).forEach((el) => { next[el.dataset.draft] = el.value; });
+    ed.draft = next;
   }
 
   async function saveEditorRecords() {
@@ -528,68 +536,56 @@
       if (errEl) { errEl.hidden = false; errEl.textContent = msg; }
       if (el) { el.focus(); el.scrollIntoView({ block: 'center' }); }
     };
-    if (!ed.entries.length) return;
-    for (let i = 0; i < ed.entries.length; i++) {
-      const en = ed.entries[i];
-      const card = dialog.querySelector(`[data-entry="${en.key}"]`);
-      const amountEl = card ? card.querySelector('[data-draft="amount"]') : null;
-      const cents = M.parseMoney(en.amount);
-      if (cents === null) return showError(`第 ${i + 1} 张的金额需要填写（最多两位小数）。`, amountEl);
-      if (!en.category) return showError(`第 ${i + 1} 张还没选分类。`, card ? card.querySelector('[data-draft="category"]') : null);
-      if (!M.validDate(en.date)) return showError(`第 ${i + 1} 张的日期无效。`, card ? card.querySelector('[data-draft="date"]') : null);
-    }
+    const d = ed.draft || {};
+    if (!ed.images.length) return showError('先选一张照片吧。', dialog.querySelector('#proof-files'));
+    const cents = M.parseMoney(d.amount || '');
+    if (cents === null) return showError('金额需要填写（最多两位小数）。', dialog.querySelector('[data-draft="amount"]'));
+    if (!d.category) return showError('还没选分类。', dialog.querySelector('[data-draft="category"]'));
+    if (!M.validDate(d.date || '')) return showError('日期无效。', dialog.querySelector('[data-draft="date"]'));
     const now = new Date().toISOString();
-    const records = ed.entries.map((en) => ({
-      id: M.uid(), library: state.library, category: en.category,
-      cents: M.parseMoney(en.amount), name: en.name.trim().slice(0, 80), date: en.date || '',
-      updateStatus: en.updateStatus || '', note: (en.note || '').slice(0, 1000), po: '',
-      filename: en.filename, width: en.width, height: en.height,
-      image: en.image, thumb: en.thumb, createdAt: now, updatedAt: now
-    }));
+    const images = ed.images.map((im) => ({ image: im.image, thumb: im.thumb, filename: im.filename, width: im.width, height: im.height }));
+    const first = images[0];
+    const record = {
+      id: M.uid(), library: state.library, category: d.category, cents,
+      name: (d.name || '').trim().slice(0, 80), date: d.date || '', updateStatus: d.updateStatus || '',
+      note: (d.note || '').slice(0, 1000), po: '',
+      filename: first.filename, width: first.width, height: first.height,
+      image: first.image, thumb: first.thumb, images,
+      createdAt: now, updatedAt: now
+    };
     try {
-      await S.putRecords(records);
+      await S.putRecords([record]);
     } catch (err) {
       return showError('保存失败：' + (err && err.message ? err.message : '本机存储空间不足'));
     }
     state.editor = null;
     closeDialog();
     await reload();
-    toast(`已保存 ${records.length} 条档案`);
+    toast('已保存 1 条档案');
   }
 
-  /* ================= 编辑单条 ================= */
-  function openEditDialog(id) {
-    const r = state.byId.get(id);
-    if (!r) return;
+  /* ================= 编辑单条 =================
+     她 20261229：跟「录入证明」一样 —— 字段单列铺满弹窗，照片放在「照片」那一块里，可以继续加图 / 移除某一张。 */
+  function editDialogHtml() {
+    const buf = state.editBuf;
+    const r = state.byId.get(buf.id);
     const info = catOf(r.category);
-    const title = M.recordTitle(r, state.catMap);
-    const cats = M.recordCategories(r.library, state.categories).map((cid) => `<option value="${cid}" ${r.category === cid ? 'selected' : ''}>${esc(catOf(cid).short)}</option>`).join('');
-    openDialog(`<header class="dialog-heading">
+    const thumbs = thumbsHtml(buf.images.map((im) => ({ key: im.key, url: im.url, filename: im.filename })), 'remove-edit-image');
+    return `<header class="dialog-heading">
         <h2 id="dialog-title">编辑档案</h2>
-        <button type="button" class="button icon-button quiet" data-action="close-dialog" aria-label="关闭窗口">${icon('close')}</button>
+        <button type="button" class="button icon-button quiet" data-action="close-dialog" aria-label="关闭窗口" title="关闭窗口">${icon('close')}</button>
       </header>
       <div class="editor-content"><div class="editor-scroll"><div class="dialog-body">
-        <div class="edit-card" style="border:0;padding:0">
-          <figure class="edit-preview">
-            <img src="${r.thumbUrl}" alt="${esc(title)}的证明截图">
-            <figcaption title="${esc(r.filename)}">${esc(r.filename || '证明截图')}</figcaption>
-          </figure>
-          <div class="edit-fields">
-            <div class="edit-card-head"><span>${r.width} × ${r.height}</span><span class="tag ${info.tone}">${esc(info.short)}</span></div>
-            <div class="form-grid">
-              <label>金额（元）<input data-edit="cents" inputmode="decimal" value="${(r.cents / 100).toFixed(2)}"></label>
-              <label>分类<select data-edit="category">${cats}</select></label>
-              <label>名称（可选）<input data-edit="name" maxlength="80" value="${esc(r.name || '')}" placeholder="例如 春日永会"></label>
-              <label>日期（可选）<input type="date" data-edit="date" value="${esc(r.date || '')}"></label>
-              <label>状态（可选）<select data-edit="updateStatus">
-                <option value="">不填</option>
-                ${M.STATUS_KEYS.map((k) => `<option value="${k}" ${r.updateStatus === k ? 'selected' : ''}>${M.STATUSES[k]}</option>`).join('')}
-              </select></label>
-              <label class="span-all">备注（可选）<textarea data-edit="note" maxlength="1000" rows="2">${esc(r.note || '')}</textarea></label>
-            </div>
-            <p class="form-error" id="edit-error" role="alert" hidden></p>
+        <p class="fine dialog-intro">这条档案属于「${esc(info.short)}」。照片可以放两张或更多。</p>
+        ${fieldsHtml(buf.draft, 'data-edit')}
+        <div class="proof-upload">
+          <div class="proof-upload-head"><b>照片</b><span class="fine">${buf.images.length ? `一共 ${buf.images.length} 张` : '还没有照片'}</span></div>
+          <div class="drop-zone" id="drop-zone">
+            ${thumbs}
+            ${uploadRowHtml(buf.images.length)}
           </div>
         </div>
+        <p class="form-error" id="edit-error" role="alert" hidden></p>
       </div></div>
       <footer class="dialog-footer">
         <div class="button-row"><button type="button" class="button quiet danger-text" data-action="delete-record" data-id="${r.id}">${icon('trash')}<span>删除档案</span></button></div>
@@ -597,29 +593,96 @@
           <button type="button" class="button quiet" data-action="close-dialog"><span>取消</span></button>
           <button type="button" class="button primary" data-action="save-edit" data-id="${r.id}"><span>保存修改</span></button>
         </div>
-      </footer>`, { type: 'edit', id });
+      </footer>`;
+  }
+
+  function openEditDialog(id) {
+    const r = state.byId.get(id);
+    if (!r) return;
+    state.editBuf = {
+      id: r.id,
+      images: recordImages(r).map((im, i) => ({
+        key: 'e' + i, image: im.image, thumb: im.thumb || im.image,
+        filename: im.filename || '证明截图', width: im.width || 0, height: im.height || 0,
+        url: (r.imageUrls && r.imageUrls[i]) || ''
+      })),
+      draft: {
+        name: r.name || '', category: r.category, amount: (r.cents / 100).toFixed(2),
+        date: r.date || '', updateStatus: r.updateStatus || '', note: r.note || ''
+      }
+    };
+    openDialog(editDialogHtml(), { type: 'edit', id });
+    bindEditorDrop();
+  }
+
+  function collectEditForm() {
+    const buf = state.editBuf;
+    if (!buf) return;
+    const next = Object.assign({}, buf.draft);
+    $$('[data-edit]', dialog).forEach((el) => { next[el.dataset.edit] = el.value; });
+    buf.draft = next;
+  }
+
+  function renderEditDialog() {
+    if (!state.editBuf) return;
+    const scroll = dialog.querySelector('.editor-scroll');
+    const keep = scroll ? scroll.scrollTop : 0;
+    dialog.innerHTML = editDialogHtml();
+    const next = dialog.querySelector('.editor-scroll');
+    if (next) next.scrollTop = keep;
+    bindEditorDrop();
+  }
+
+  async function addEditFiles(fileList) {
+    const files = Array.from(fileList || []);
+    if (!files.length || !state.editBuf) return;
+    collectEditForm();
+    const failed = [];
+    for (const file of files) {
+      try {
+        const info = await S.readImageFile(file);
+        state.editBuf.images.push({
+          key: M.uid(), filename: info.filename,
+          image: info.image, thumb: info.thumb, width: info.width, height: info.height,
+          url: trackUrl(URL.createObjectURL(info.image))
+        });
+      } catch (err) {
+        failed.push((file.name || '图片') + '：' + err.message);
+      }
+    }
+    renderEditDialog();
+    if (failed.length) {
+      const errEl = document.getElementById('edit-error');
+      if (errEl) { errEl.hidden = false; errEl.textContent = failed.join('；'); }
+    }
   }
 
   async function saveEdit(id) {
     const r = state.byId.get(id);
-    if (!r) return;
+    const buf = state.editBuf;
+    if (!r || !buf) return;
+    collectEditForm();
     const errEl = document.getElementById('edit-error');
     const fail = (msg, el) => { if (errEl) { errEl.hidden = false; errEl.textContent = msg; } if (el) el.focus(); };
-    const amount = dialog.querySelector('[data-edit="cents"]').value;
-    const cents = M.parseMoney(amount);
-    if (cents === null) return fail('金额需要填写（最多两位小数）。', dialog.querySelector('[data-edit="cents"]'));
-    const date = dialog.querySelector('[data-edit="date"]').value;
-    if (!M.validDate(date)) return fail('日期无效。', dialog.querySelector('[data-edit="date"]'));
+    const d = buf.draft || {};
+    const cents = M.parseMoney(d.amount || '');
+    if (cents === null) return fail('金额需要填写（最多两位小数）。', dialog.querySelector('[data-edit="amount"]'));
+    if (!M.validDate(d.date || '')) return fail('日期无效。', dialog.querySelector('[data-edit="date"]'));
+    const images = buf.images.map((im) => ({ image: im.image, thumb: im.thumb, filename: im.filename, width: im.width, height: im.height }));
+    const first = images[0] || { filename: r.filename, width: r.width, height: r.height, image: r.image, thumb: r.thumb };
     const updated = Object.assign({}, plain(r), {
       cents,
-      category: dialog.querySelector('[data-edit="category"]').value,
-      name: dialog.querySelector('[data-edit="name"]').value.trim().slice(0, 80),
-      date,
-      updateStatus: dialog.querySelector('[data-edit="updateStatus"]').value,
-      note: dialog.querySelector('[data-edit="note"]').value.slice(0, 1000),
+      category: d.category || r.category,
+      name: (d.name || '').trim().slice(0, 80),
+      date: d.date || '',
+      updateStatus: d.updateStatus || '',
+      note: (d.note || '').slice(0, 1000),
+      filename: first.filename, width: first.width, height: first.height,
+      image: first.image, thumb: first.thumb, images,
       updatedAt: new Date().toISOString()
     });
     await S.putRecords([updated]);
+    state.editBuf = null;
     closeDialog();
     await reload();
     toast('已保存修改');
@@ -645,7 +708,9 @@
       </header>
       <div class="editor-content"><div class="editor-scroll">
         <div class="proof-preview-dialog">
-          <img src="${r.imageUrl}" alt="${esc(title)}的证明截图">
+          <div class="proof-preview-imgs${((r.imageUrls && r.imageUrls.length) || 1) > 1 ? '' : ' one'}">
+            ${(r.imageUrls && r.imageUrls.length ? r.imageUrls : [r.imageUrl]).map((u, i) => `<img src="${u}" alt="${esc(title)}的证明截图 ${i + 1}">`).join('')}
+          </div>
           <div class="proof-preview-meta">
             <span class="tag ${info.tone}">${esc(info.short)}</span>
             <strong class="amount">${M.yuan(r.cents)}</strong>
@@ -1160,25 +1225,18 @@
         if (run) await run();
         break;
       }
-      case 'remove-entry': {
+      case 'remove-image': {
         collectEditorForm();
         const key = actionEl.dataset.key;
-        state.editor.entries = state.editor.entries.filter((en) => en.key !== key);
+        state.editor.images = state.editor.images.filter((im) => im.key !== key);
         renderEditor();
         break;
       }
-      case 'clear-entries':
-        collectEditorForm();
-        state.editor.entries = [];
-        renderEditor();
-        break;
-      case 'apply-editor-batch': {
-        collectEditorForm();
-        const sel = dialog.querySelector('[data-field="batch-category"]');
-        const val = sel ? sel.value : '';
-        if (!val) { toast('先选一个分类'); break; }
-        state.editor.entries.forEach((en) => { en.category = val; });
-        renderEditor();
+      case 'remove-edit-image': {
+        collectEditForm();
+        const key = actionEl.dataset.key;
+        state.editBuf.images = state.editBuf.images.filter((im) => im.key !== key);
+        renderEditDialog();
         break;
       }
       case 'save-records': await saveEditorRecords(); break;
@@ -1241,7 +1299,9 @@
     if (!el || !el.dataset) return;
 
     if (el.id === 'proof-files') {
-      if (el.files && el.files.length) await addFiles(el.files);
+      if (!el.files || !el.files.length) return;
+      if (state.dialogCtx && state.dialogCtx.type === 'edit') await addEditFiles(el.files);
+      else await addFiles(el.files);
       return;
     }
     if (el.id === 'backup-file') {
@@ -1310,6 +1370,7 @@
     if (state.dialogCtx && state.dialogCtx.type === 'editor' && state.editor) {
       state.editor = null;
     }
+    state.editBuf = null;
     dialog.innerHTML = '';
     state.dialogCtx = null;
   });

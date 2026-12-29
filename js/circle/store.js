@@ -171,10 +171,22 @@
     const { records, templates, categories } = await loadAll();
     const packed = [];
     for (const r of records) {
-      const { image, thumb, ...rest } = r;
+      const { image, thumb, images, ...rest } = r;
+      /* 她 20261229：一条档案可以有多张图 —— images 数组一起打包（老的只有 image/thumb 的，按一张处理） */
+      const src = Array.isArray(images) && images.length ? images
+        : (image ? [{ image, thumb: thumb || image, filename: r.filename, width: r.width, height: r.height }] : []);
+      const packedImgs = [];
+      for (const im of src) {
+        packedImgs.push({
+          image: im.image ? await blobToBase64(im.image) : null,
+          thumb: im.thumb ? await blobToBase64(im.thumb) : null,
+          filename: im.filename || '证明截图', width: im.width || 0, height: im.height || 0
+        });
+      }
       packed.push(Object.assign(rest, {
         image: image ? await blobToBase64(image) : null,
-        thumb: thumb ? await blobToBase64(thumb) : null
+        thumb: thumb ? await blobToBase64(thumb) : null,
+        images: packedImgs
       }));
     }
     return {
@@ -202,9 +214,17 @@
 
     for (const raw of data.records) {
       if (!raw || typeof raw.id !== 'string' || !Number.isSafeInteger(raw.cents) || raw.cents < 0) { skipped += 1; continue; }
-      const image = base64ToBlob(raw.image);
-      const thumb = base64ToBlob(raw.thumb) || image;
-      if (!image) { skipped += 1; continue; }
+      const rawImgs = Array.isArray(raw.images) && raw.images.length
+        ? raw.images
+        : [{ image: raw.image, thumb: raw.thumb, filename: raw.filename, width: raw.width, height: raw.height }];
+      const imgs = rawImgs.map((it) => {
+        const im = base64ToBlob(it && it.image);
+        return { image: im, thumb: (it && base64ToBlob(it.thumb)) || im, filename: (it && typeof it.filename === 'string' && it.filename) || '证明截图',
+          width: Number.isFinite(it && it.width) ? it.width : 0, height: Number.isFinite(it && it.height) ? it.height : 0 };
+      }).filter((it) => it.image);
+      if (!imgs.length) { skipped += 1; continue; }
+      const image = imgs[0].image;
+      const thumb = imgs[0].thumb;
       const record = {
         id: raw.id,
         library: Object.hasOwn(global.Model.LIBRARIES, raw.library) ? raw.library : 'original',
@@ -215,12 +235,12 @@
         updateStatus: global.Model.STATUS_KEYS.includes(raw.updateStatus) ? raw.updateStatus : '',
         note: typeof raw.note === 'string' ? raw.note.slice(0, 1000) : '',
         po: typeof raw.po === 'string' ? raw.po.slice(0, 60) : '',
-        filename: typeof raw.filename === 'string' ? raw.filename : '证明截图',
-        width: Number.isFinite(raw.width) ? raw.width : 0,
-        height: Number.isFinite(raw.height) ? raw.height : 0,
+        filename: imgs[0].filename,
+        width: imgs[0].width,
+        height: imgs[0].height,
         createdAt: raw.createdAt || new Date().toISOString(),
         updatedAt: raw.updatedAt || new Date().toISOString(),
-        image, thumb
+        image, thumb, images: imgs
       };
       const current = recById.get(record.id);
       if (!current) { addRecords.push(record); continue; }
