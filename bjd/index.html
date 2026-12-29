@@ -201,7 +201,7 @@
     }
     // 她 20261027 02:31：不再按尺寸分组分栏，改色卡同款平铺网格（#bjd-grid 每行 5 个），尺寸筛选条继续可用
     var html = list.map(bjdCardHtml).join('');
-    grid.innerHTML = list.length ? html : '<p style="color:var(--muted);text-align:center;padding:30px 0;font-size:17px;">' + t('还没有 BJD 档案，去后台「BJD管理」新增吧', 'No BJD profiles yet. Add one in the admin BJD tab.') + '</p>';
+    grid.innerHTML = list.length ? html : '<p style="grid-column:1/-1;color:var(--muted);text-align:center;padding:30px 0;font-size:17px;">' + t('还没有 BJD 档案，去后台「BJD管理」新增吧', 'No BJD profiles yet. Add one in the admin BJD tab.') + '</p>';
   }
   function renderBjdToolbar() {
     var chips = document.getElementById('bjd-size-chips');
