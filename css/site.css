@@ -266,6 +266,11 @@
     grid-template-columns: repeat(var(--pr, 5), 1fr);
     gap: 14px;
     padding: 6px 0 30px;
+    /* 她 20261226 23:08：「为什么我缩小页面，这些图片不会跟着一起缩小」——
+       原来 5 列永远撑满整行，浏览器缩放（CSS 视口变宽）时字变小了、照片反而被撑大。
+       给相册一个跟列数绑定的宽度上限（每格最多 262px；1710 宽时本来没到这个数，桌面端布局不变），
+       再缩小页面时照片就跟文字一起缩了。 */
+    max-width: calc(var(--pr, 5) * 262px + (var(--pr, 5) - 1) * 14px);
   }
   @media (max-width: 900px) { .album { grid-template-columns: repeat(var(--pr-md, 3), 1fr); } }
   @media (max-width: 640px) { .album { grid-template-columns: repeat(var(--pr-sm, 2), 1fr); } }

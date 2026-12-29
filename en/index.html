@@ -47,7 +47,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="/icon-yuki2-32.png">
 <link rel="icon" type="image/png" sizes="180x180" href="/icon-yuki2-180.png">
 <meta name="apple-mobile-web-app-title" content="小柚的小世界">
-<link rel="stylesheet" href="/css/site.css?v=20261226B">
+<link rel="stylesheet" href="/css/site.css?v=20261226C">
   <link rel="stylesheet" href="/site-menu.css?v=20261226C">
   <link rel="stylesheet" href="/css/site-side.css?v=20261227F">
     <script src="/site-menu.js?v=20261226G" defer></script>
@@ -211,8 +211,8 @@
     /* 留言簿 */
     #page-home .rt-gb-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; min-height: 0; }
     #page-home .rt-gb-item { border: 1px solid #F9E5ED; background: #FFF9FB; border-radius: 12px; padding: 7px 10px; }
-    #page-home .rt-gb-q { font-size: 15px; color: #65515D; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    #page-home .rt-gb-r { font-size: 14px; color: #897783; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    #page-home .rt-gb-q { font-size: 15px; color: #65515D; font-weight: 600; line-height: 1.45; white-space: normal; overflow-wrap: anywhere; }   /* 她 20261229：留言要展示完全 —— 整条换行，不再 nowrap + 省略号 */
+    #page-home .rt-gb-r { font-size: 14px; color: #897783; line-height: 1.45; white-space: normal; overflow-wrap: anywhere; }
     #page-home .rt-gb-r b { color: #B98598; font-weight: 600; }
     #page-home .rt-gb-d { font-size: 12px; color: #B7A6B0; margin-top: 2px; }
     #page-home .rt-gb-empty { font-size: 14px; color: #897783; }
@@ -237,14 +237,6 @@
     }
     #page-home .rt-gb-go:hover { background: #F6C5D7; }
 
-    #page-home .rt-gb-more {
-      display: inline-flex; align-items: center; justify-content: center; align-self: center;
-      margin: 2px auto 0; border: 1.5px solid #F8DDE8; background: #FCECF2; color: #65515D;
-      border-radius: 999px; padding: 5px 16px; font-size: 14px; font-weight: 600; font-family: inherit; cursor: pointer;
-      transition: background .18s;
-    }
-    #page-home .rt-gb-more:hover { background: #F6C5D7; }
-
     @media (max-width: 900px) {
       #page-home .rt-gb-list { grid-template-columns: minmax(0, 1fr); }
     }
@@ -267,7 +259,6 @@
       #page-home .rt-card { padding: 12px; }
       #page-home .rt-card-head { flex-wrap: wrap; row-gap: 4px; }
       #page-home .rt-gb-go { padding: 4px 12px; font-size: 13.5px; }
-      #page-home .rt-gb-q, #page-home .rt-gb-r { white-space: normal; overflow: visible; text-overflow: clip; word-break: break-word; }
       #page-home #home-cal .cal-grid { gap: 2px; }
       #page-home #home-cal .cal-day { padding: 6px 0; }
       #page-home #home-cal .cal-wd { padding: 4px 0; }
@@ -386,7 +377,6 @@
       <section class="rt-card rt-gb">
         <div class="rt-card-head"><b data-zh="✎ 留言簿" data-en="✎ Guestbook">✎ 留言簿</b><a class="rt-gb-go" href="/askbox/"><span data-zh="✎ 写留言" data-en="✎ Write a message">✎ 写留言</span></a></div>
         <div class="rt-gb-list" id="rt-gb-list"></div>
-        <button class="rt-gb-more" id="rt-gb-more" type="button" style="display:none;"></button>
       </section>
     </div>
     <aside class="home-cal-col">
@@ -2144,22 +2134,19 @@
 (function () {
   var isEn = (document.documentElement.lang || '').indexOf('en') === 0;
   function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
-  var GB_ROWS = [], GB_ADMIN = false, GB_OPEN = false, GB_SHOW = 3;
+  var GB_ROWS = [], GB_ADMIN = false;
 
-  /* ① 留言簿：跟 /askbox/ 留言墙同一份数据（questions 表）—— 全量拉取，主页默认露 3 条，点「展开」看全部（她 20261227） */
+  /* ① 留言簿：跟 /askbox/ 留言墙同一份数据（questions 表）—— 全量拉取，全部显示（她 20261229「留言簿要展示完全」：去掉原来「默认 3 条 + 展开全部」的折叠） */
   function fmtD(iso) { if (!iso) return ''; var d = new Date(iso); return (d.getMonth() + 1) + '.' + d.getDate(); }
   function gbRender() {
     var list = document.getElementById('rt-gb-list');
-    var moreBtn = document.getElementById('rt-gb-more');
     if (!list) return;
     list.className = 'rt-gb-list' + (GB_ADMIN ? ' admin' : '');
     if (!GB_ROWS.length) {
       list.innerHTML = '<div class="rt-gb-empty">' + (isEn ? 'No messages yet — say hi!' : '还没人留言，来做第一个吧～') + '</div>';
-      if (moreBtn) moreBtn.style.display = 'none';
       return;
     }
-    var shown = GB_OPEN ? GB_ROWS : GB_ROWS.slice(0, GB_SHOW);
-    list.innerHTML = shown.map(function (q) {
+    list.innerHTML = GB_ROWS.map(function (q) {
       var reply = q.reply ? '<div class="rt-gb-r"><b>' + (isEn ? 'Yuki: ' : '柚子：') + '</b>' + esc(q.reply) + '</div>' : '';
       var ops = GB_ADMIN
         ? '<button class="rt-gb-k" type="button" aria-label="' + (isEn ? 'Options' : '选项') + '">⋮</button>' +
@@ -2170,16 +2157,6 @@
              '<div class="rt-gb-q">' + esc(q.content) + '</div>' + reply +
              '<div class="rt-gb-d">' + fmtD(q.created_at) + '</div></div>';
     }).join('');
-    if (moreBtn) {
-      if (GB_ROWS.length > GB_SHOW) {
-        moreBtn.style.display = '';
-        moreBtn.textContent = GB_OPEN
-          ? (isEn ? 'Show less' : '收起')
-          : (isEn ? ('Show all ' + GB_ROWS.length + ' messages ▾') : ('展开全部 ' + GB_ROWS.length + ' 条留言 ▾'));
-      } else {
-        moreBtn.style.display = 'none';
-      }
-    }
   }
   function loadGb() {
     var list = document.getElementById('rt-gb-list');
@@ -2235,9 +2212,6 @@
       alert((isEn ? 'Save failed, try again' : '保存失败，再试一次') + (err && err.message ? '（' + err.message + '）' : ''));
     });
   }
-
-  var gbMore = document.getElementById('rt-gb-more');
-  if (gbMore) gbMore.addEventListener('click', function () { GB_OPEN = !GB_OPEN; gbRender(); });
 
   var listEl = document.getElementById('rt-gb-list');
   if (listEl) {
