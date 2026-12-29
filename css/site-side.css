@@ -31,7 +31,7 @@ body.has-site-side .subpage-header,
 body.has-site-side .shop-header { margin-left: calc(var(--side-shift, 320px) * -1); padding-left: var(--side-shift, 320px); width: auto; }  /* width:auto：subpage-header 原本 width:100%，加负边距后拉不到通栏 */
 
 .site-side {
-  position: absolute;   /* 她 20261226 22:41：左栏跟着页面一起滚（原来是 fixed，滚的时候只有它不动）；位置算式不变，落地位置跟以前一样 */ top: var(--side-avtop, 81px); left: var(--side-pad, 24px);
+  position: fixed;      /* 她 20261229 12:49：「左边这个固定住，不管怎么往下滑它都是固定的」—— 从 absolute 改回 fixed（位置算式没动，落地位置跟以前一样） */ top: var(--side-avtop, 81px); left: var(--side-pad, 24px);
   width: var(--side-w, 232px); z-index: 40;
   display: flex; flex-direction: column; gap: clamp(12px, 1.1vw, 22px);
   box-sizing: border-box;
