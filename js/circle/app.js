@@ -395,7 +395,10 @@
      她：「我不想要像现在这样上完图片才能填写这些信息。我想要直接就是一个填写信息的页面，然后选择上传照片。
      图片可以上传两张或者更多。不喜欢照片展示在左边那种，希望照片展示在建议上传照片的地方。
      名称、分类、金额、日期、状态、备注，希望它们都是符合这个弹窗的宽度。」
-     —— 所以：上面一张单列铺满弹窗的表单，下面「上传照片」一块（缩略图就排在虚线框里），一条档案可以放多张图。 */
+     她 20261229 13:09 / 13:12：「名称自己一行，金额跟分类在一行，日期跟状态在一行，然后照片在下面；
+     保存放最右边，保存左边有一个再加一条，一次可以连着加 4、5 条以上（不用一条一条重新开弹窗）。」
+     —— 所以：表单两列网格（名称 / 备注占整行，金额+分类一行，日期+状态一行），下面「上传照片」一块（缩略图就排在虚线框里），
+     一条档案可以放多张图；底部「保存并再加一条」存完这条就地清空接着录下一条。 */
   function recordImages(r) {
     if (Array.isArray(r.images) && r.images.length) return r.images;
     if (r.image || r.thumb) return [{ image: r.image, thumb: r.thumb || r.image, filename: r.filename || '证明截图', width: r.width || 0, height: r.height || 0 }];
@@ -406,15 +409,15 @@
     const a = attr || 'data-draft';
     const catRows = M.recordCategories(state.library, state.categories).map((id) => `<option value="${id}" ${draft.category === id ? 'selected' : ''}>${esc(catOf(id).short)}</option>`).join('');
     return `<div class="form-grid proof-form">
-        <label>名称（可选）<input ${a}="name" maxlength="80" placeholder="例如 春日永会" value="${esc(draft.name || '')}"></label>
-        <label>分类<select ${a}="category"><option value="">请选择分类</option>${catRows}</select></label>
+        <label class="wide">名称（可选）<input ${a}="name" maxlength="80" placeholder="例如 春日永会" value="${esc(draft.name || '')}"></label>
         <label>金额（元）<input ${a}="amount" inputmode="decimal" placeholder="0.00" value="${esc(draft.amount || '')}"></label>
+        <label>分类<select ${a}="category"><option value="">请选择分类</option>${catRows}</select></label>
         <label>日期（可选）<input type="date" ${a}="date" value="${esc(draft.date || '')}"></label>
         <label>状态（可选）<select ${a}="updateStatus">
           <option value="">不填</option>
           ${M.STATUS_KEYS.map((k) => `<option value="${k}" ${draft.updateStatus === k ? 'selected' : ''}>${M.STATUSES[k]}</option>`).join('')}
         </select></label>
-        <label>备注（可选）<textarea ${a}="note" maxlength="1000" rows="3">${esc(draft.note || '')}</textarea></label>
+        <label class="wide">备注（可选）<textarea ${a}="note" maxlength="1000" rows="3">${esc(draft.note || '')}</textarea></label>
       </div>`;
   }
   function thumbsHtml(images, removeAction) {
@@ -459,6 +462,7 @@
       <footer class="dialog-footer">
         <div class="button-row"><button type="button" class="button quiet" data-action="close-dialog"><span>取消</span></button></div>
         <div class="button-row">
+          <button type="button" class="button secondary" data-action="save-and-next" title="保存当前这条，接着录下一条" ${images.length ? '' : 'disabled'}><span>保存并再加一条</span></button>
           <button type="button" class="button primary" data-action="save-records" ${images.length ? '' : 'disabled'}><span>保存档案</span></button>
         </div>
       </footer>`;
@@ -527,7 +531,7 @@
     ed.draft = next;
   }
 
-  async function saveEditorRecords() {
+  async function saveEditorRecords(keepOpen) {
     const ed = state.editor;
     if (!ed) return;
     collectEditorForm();
@@ -557,6 +561,18 @@
       await S.putRecords([record]);
     } catch (err) {
       return showError('保存失败：' + (err && err.message ? err.message : '本机存储空间不足'));
+    }
+    if (keepOpen) {
+      /* 她 20261229 13:09：存完这条就地清空表单，接着录下一条（不用一条一条重新开弹窗） */
+      state.editor = { images: [], draft: {}, over: false };
+      await reload();
+      renderEditor();
+      const sc = dialog.querySelector('.editor-scroll');
+      if (sc) sc.scrollTop = 0;
+      const firstInput = dialog.querySelector('[data-draft="name"]');
+      if (firstInput) firstInput.focus();
+      toast('已保存 1 条档案，接着录下一条');
+      return;
     }
     state.editor = null;
     closeDialog();
@@ -1240,6 +1256,7 @@
         break;
       }
       case 'save-records': await saveEditorRecords(); break;
+      case 'save-and-next': await saveEditorRecords(true); break;
       case 'rename-cat': openCustomCatsDialog(actionEl.dataset.id); break;
       case 'cancel-rename': openCustomCatsDialog(); break;
       case 'save-rename': await renameCustomCategory(actionEl.dataset.id); break;

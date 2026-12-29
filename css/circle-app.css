@@ -343,8 +343,12 @@
 .mk-app .drop-zone .empty {background: transparent; border: 0;}
 .mk-app .upload-button {position: relative; overflow: hidden;}
 .mk-app .upload-button input[type="file"] {position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%;}
-/* 她 20261229 12:57：录入证明 / 编辑档案改版 —— 字段单列铺满弹窗；照片就排在「上传照片」那块虚线框里（可以多张） */
+/* 她 20261229 12:57 / 13:12：录入证明 / 编辑档案改版 —— 名称、备注占整行，金额+分类、日期+状态各并排一行；照片就排在「上传照片」那块虚线框里（可以多张） */
+.mk-app .form-grid.proof-form {grid-template-columns: repeat(2, minmax(0, 1fr));}
+.mk-app .form-grid.proof-form > label.wide {grid-column: 1 / -1;}
+@media (max-width: 560px) {
 .mk-app .form-grid.proof-form {grid-template-columns: minmax(0, 1fr);}
+}
 .mk-app .proof-upload {margin-top: 14px;}
 .mk-app .proof-upload-head {display: flex; align-items: baseline; gap: 8px; margin-bottom: 8px;}
 .mk-app .proof-upload-head b {font-size: 16px; color: var(--ink);}
