@@ -1513,21 +1513,32 @@
      她 20261229 13:30：「你帮我直接上传 我不需要保存本地 只要单纯在网站这里上传完就好了」
      —— 站上放一份 seed JSON，门槛页第一次打开时自动合并进本机档案（importBackup 只合并不覆盖，重复的跳过），
      合并完在 kv 里打标记，以后不再重复。 */
-  const SEED_URL = '/circle/seed-20261229.json';
-  const SEED_KEY = 'seed-20261229';
+  const SEEDS = [
+    { url: '/circle/seed-20261229.json', key: 'seed-20261229' },
+    { url: '/circle/seed-20261229b.json', key: 'seed-20261229b' }
+  ];
   async function applySeed() {
-    try {
-      if (await S.kvGet(SEED_KEY, false)) return;
-      const res = await fetch(SEED_URL, { cache: 'no-store' });
-      if (!res.ok) return;
-      const data = await res.json();
-      await S.importBackup(data);
-      await S.kvSet(SEED_KEY, true);
-    } catch (err) { /* 网络不通 / 文件已撤，下次打开再说 */ }
+    for (const seed of SEEDS) {
+      try {
+        if (await S.kvGet(seed.key, false)) continue;
+        const res = await fetch(seed.url, { cache: 'no-store' });
+        if (!res.ok) continue;
+        const data = await res.json();
+        await S.importBackup(data);
+        await S.kvSet(seed.key, true);
+      } catch (err) { /* 网络不通 / 文件已撤，下次打开再说 */ }
+    }
   }
 
   /* ================= 启动 ================= */
   async function init() {
+    /* 她 20261229 13:42：「原创圈这个不要设定公开的」—— 门槛手账走柚子专属门禁（未登录/非专属账号看不到内容） */
+    if (typeof window.ykGatePage === 'function') {
+      try {
+        const allowed = await window.ykGatePage('exclusive');
+        if (!allowed) return;
+      } catch (err) { /* 门禁检查失败就当没网，继续正常渲染 */ }
+    }
     try {
       const savedLib = await S.kvGet('library', 'original');
       if (M.LIBRARIES[savedLib]) state.library = savedLib;
