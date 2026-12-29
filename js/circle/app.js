@@ -1513,9 +1513,12 @@
      她 20261229 13:30：「你帮我直接上传 我不需要保存本地 只要单纯在网站这里上传完就好了」
      —— 站上放一份 seed JSON，门槛页第一次打开时自动合并进本机档案（importBackup 只合并不覆盖，重复的跳过），
      合并完在 kv 里打标记，以后不再重复。 */
+  /* 她 20261229 14:00「图片是不是都是高清原图的啊」—— 之前为了体积把最长边压到 2000（长截图会缩），
+     现在换成一份全尺寸的 seed-20261229c.json（118 张原尺寸，最长边 2868，webp q0.93，平均 16.6KB），
+     原来两份 seed 被它完全覆盖（46 条 + 分类 + 色卡顺序 + 绵绵冰年会完结都在里面），只留一份。
+     已经导入过的浏览器：c 的 key 没打勾 → 拉一次 c，importBackup 看到 updatedAt 更新就整条替换（图片换成全尺寸）。 */
   const SEEDS = [
-    { url: '/circle/seed-20261229.json', key: 'seed-20261229' },
-    { url: '/circle/seed-20261229b.json', key: 'seed-20261229b' }
+    { url: '/circle/seed-20261229c.json', key: 'seed-20261229c' }
   ];
   async function applySeed() {
     for (const seed of SEEDS) {
