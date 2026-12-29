@@ -45,8 +45,9 @@
     original: ['club', 'car', 'watermark', 'colorcard']
   };
 
-  const STATUSES = { updating: '在更', completed: '完结', refunded: '退款' };
-  const STATUS_KEYS = ['updating', 'completed', 'refunded'];
+  /* 她 20261229 13:32：车稿有跑路的 —— 状态加一个「跑路」 */
+  const STATUSES = { updating: '在更', completed: '完结', refunded: '退款', gone: '跑路' };
+  const STATUS_KEYS = ['updating', 'completed', 'refunded', 'gone'];
 
   /* ---------- 分类表（内置 + 自定义） ---------- */
 
@@ -76,7 +77,8 @@
   // 组装分类表：id -> {name, short, group, tone, icon, summary}
   function buildCategoryMap(custom) {
     const map = {};
-    for (const [id, info] of Object.entries(BUILTIN)) map[id] = Object.assign({ id }, info);
+    // 她 20261229 13:32：车稿（同人车 / 设车 / 福利车）要归到「车」那个方块 —— 之前内置车类没写 summary，方块永远 0 条
+    for (const [id, info] of Object.entries(BUILTIN)) map[id] = Object.assign({ id }, info, info.group === 'car' ? { summary: 'car' } : null);
     for (const id of WATERMARK_IDS) {
       map[id] = { id, name: WATERMARK_NAMES[id], short: '水印 · ' + WATERMARK_NAMES[id], group: 'watermark', tone: 'pink', icon: 'image', summary: 'watermark' };
     }

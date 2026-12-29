@@ -122,6 +122,7 @@
 .mk-app .tag.peach {color: #884d43; background: #faeee9;}
 .mk-app .update-tag {display: inline-flex; width: fit-content; border-radius: 9px; padding: 3px 7px; font-weight: 600; font-size: 13px; color: var(--green); background: var(--green-soft);}
 .mk-app .update-tag.status-refunded {background: var(--danger-soft); color: var(--danger);}
+.mk-app .update-tag.status-gone {background: var(--danger-soft); color: var(--danger);}
 .mk-app .update-tag.status-completed {background: var(--surface-soft); color: var(--muted);}
 .mk-app .status-pill {flex: none; border-radius: 6px; padding: 3px 7px; font-size: 13.4px; font-weight: 650;}
 .mk-app .status-pill.good {background: var(--green-soft); color: var(--green);}

@@ -206,16 +206,8 @@
           ${libs.map(([id, lib]) => `<button type="button" class="button library-button" data-action="library" data-id="${id}" aria-pressed="${state.library === id}"><span>${lib.name}</span></button>`).join('')}
         </div>`
       : '';
-    return `<div class="mk-top">
-        ${libSwitch}
-        <span class="privacy-label">${icon('lock')}仅保存在本机</span>
-        <div class="mk-top-actions">
-          <button type="button" class="button quiet small" data-action="backup">${icon('database')}<span>备份与恢复</span></button>
-          <button type="button" class="button secondary small" data-action="custom-cats">${icon('layers')}<span>自定义分类</span></button>
-          <button type="button" class="button primary small" data-action="add-records">${icon('upload')}<span>录入证明</span></button>
-        </div>
-      </div>
-      <nav class="mk-view-tabs" aria-label="门槛手账">
+    // 她 20261229 13:34（截图「仅保存在本机 / 备份与恢复 / 自定义分类 / 录入证明」）：这一行整行删掉
+    return `<nav class="mk-view-tabs" aria-label="门槛手账">
         ${tabs.map(([id, label]) => `<a class="mk-view-tab" href="#${id}" ${route === id ? 'aria-current="page"' : ''}><span>${label}</span></a>`).join('')}
       </nav>`;
   }
@@ -1517,11 +1509,29 @@
       </footer></div>`);
   }
 
+  /* ================= 站上种子导入 =================
+     她 20261229 13:30：「你帮我直接上传 我不需要保存本地 只要单纯在网站这里上传完就好了」
+     —— 站上放一份 seed JSON，门槛页第一次打开时自动合并进本机档案（importBackup 只合并不覆盖，重复的跳过），
+     合并完在 kv 里打标记，以后不再重复。 */
+  const SEED_URL = '/circle/seed-20261229.json';
+  const SEED_KEY = 'seed-20261229';
+  async function applySeed() {
+    try {
+      if (await S.kvGet(SEED_KEY, false)) return;
+      const res = await fetch(SEED_URL, { cache: 'no-store' });
+      if (!res.ok) return;
+      const data = await res.json();
+      await S.importBackup(data);
+      await S.kvSet(SEED_KEY, true);
+    } catch (err) { /* 网络不通 / 文件已撤，下次打开再说 */ }
+  }
+
   /* ================= 启动 ================= */
   async function init() {
     try {
       const savedLib = await S.kvGet('library', 'original');
       if (M.LIBRARIES[savedLib]) state.library = savedLib;
+      await applySeed();
       await reload();
     } catch (err) {
       main.innerHTML = `<div class="empty"><h3>本机档案打不开</h3><p>${esc(err && err.message ? err.message : '未知错误')}。可以刷新页面重试；如果浏览器处于无痕模式，资料无法保存。</p></div>`;
