@@ -1517,9 +1517,10 @@
      现在换成一份全尺寸的 seed-20261229c.json（118 张原尺寸，最长边 2868，webp q0.93，平均 16.6KB），
      原来两份 seed 被它完全覆盖（46 条 + 分类 + 色卡顺序 + 绵绵冰年会完结都在里面），只留一份。
      已经导入过的浏览器：c 的 key 没打勾 → 拉一次 c，importBackup 看到 updatedAt 更新就整条替换（图片换成全尺寸）。 */
-  const SEEDS = [
-    { url: '/circle/seed-20261229c.json', key: 'seed-20261229c' }
-  ];
+  /* 她 20261230 17:26：安全检查 —— seed JSON 是放在公开仓库/公开站点上的（GitHub Pages 是公开的），
+     里面是聊天记录/付款截图这些私事，任何人知道 URL 就能下。已从仓库和历史里全部清掉，SEEDS 清空，
+     门槛手账的数据以后只在她自己这个浏览器的 IndexedDB 里。 */
+  const SEEDS = [];
   async function applySeed() {
     for (const seed of SEEDS) {
       try {
