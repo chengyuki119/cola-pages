@@ -1275,9 +1275,25 @@ window.ykSession = ykSession;
 window.ykToken = ykToken; // 她 20261117 §十：Foodie 投稿需要登录态提交
 // 登录态取数：有会话用 access token，否则 anon（照片页等登录可见数据用）
 function ykAuthFetch(path) {
+  /* 她 20261230：「留言簿一刷新就看不到」—— 根因：localStorage 里存的 access token 过 1 小时就过期，
+     带旧 Bearer 读库返回 401，被原来那句 `r.ok ? json : []` 吞成空数组 → 留言簿显示「还没人留言」，
+     同一根因连日历「重要日子」、色卡/稿件/OC/BJD 页也会一起空。现在 401/403 先用 refresh token 续一次再重试，
+     还不行就退回 anon key 再读一次（只读得到匿名本来可读的公开内容，权限不变）。 */
+  function anonRead() {
+    return fetch(DB_BASE + path, { headers: DB_HEADERS }).then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; });
+  }
   return ykToken().then(function (at) {
-    var h = at ? { 'apikey': DB_HEADERS.apikey, 'Authorization': 'Bearer ' + at } : DB_HEADERS;
-    return fetch(DB_BASE + path, { headers: h }).then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; });
+    if (!at) return anonRead();
+    var h = { 'apikey': DB_HEADERS.apikey, 'Authorization': 'Bearer ' + at };
+    return fetch(DB_BASE + path, { headers: h }).then(function (r) {
+      if (r.ok) return r.json();
+      if (r.status !== 401 && r.status !== 403) return [];
+      return ykRefreshSession().then(function (s2) {
+        if (!s2 || !s2.a) return anonRead();
+        return fetch(DB_BASE + path, { headers: { 'apikey': DB_HEADERS.apikey, 'Authorization': 'Bearer ' + s2.a } })
+          .then(function (r2) { return r2.ok ? r2.json() : anonRead(); });
+      }).catch(anonRead);
+    }).catch(anonRead);
   });
 }
 window.ykAuthFetch = ykAuthFetch;
