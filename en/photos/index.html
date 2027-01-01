@@ -48,7 +48,7 @@
 <meta name="apple-mobile-web-app-title" content="小柚的小世界">
 <link rel="stylesheet" href="/css/site.css?v=20261226C">
   <link rel="stylesheet" href="/site-menu.css?v=20261226C">
-  <link rel="stylesheet" href="/css/site-side.css?v=20261227G">
+  <link rel="stylesheet" href="/css/site-side.css?v=20261231A">
     <script src="/site-menu.js?v=20261226G" defer></script>
   <script src="/js/site-side.js?v=20261227E" defer></script>
 <script src="/js/page-covers.js?v=20261129A" defer></script>
@@ -214,8 +214,8 @@
 <div class="toast" id="toast"></div>
 <script src="/js/site-common.js?v=20261230A"></script>
 <script>
-  // 照片展示：她 20261108 21:58 任务书——照片墙对未登录访客公开（数据层 photos 表 anon 已可读，此处去掉前端登录墙；bjdselfie 页仍保留登录门禁）
-  window.YK_PHOTOS_GATE = Promise.resolve(true);
+  // 她 20261231 19:39：「照片墙跟日历一样，登入之后才能看」—— 跟 bjdselfie 同一套 ykGatePage('photos')（普通买家+专属都可），匿名时权限提示页接管
+  window.YK_PHOTOS_GATE = ykGatePage('photos');
   window.YK_PHOTOS_GATE.then(function (ok) { if (ok) document.body.classList.add('yk-photos-on'); });
 </script>
 <script>

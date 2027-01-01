@@ -36,7 +36,9 @@ body.has-site-side .shop-header { margin-left: calc(var(--side-shift, 320px) * -
   display: flex; flex-direction: column; gap: clamp(12px, 1.1vw, 22px);
   box-sizing: border-box;
 }
-body.home .site-side { top: var(--side-top, 459px); }   /* 主页没有补头像卡（页面自带那张），目录直接落在它下面那一格 */
+/* 她 20261231 19:39：主页那个目录往上往下滑都不动、锁死在屏幕中间 —— 主页不要这块 fixed 目录，
+   改回内容流里那张 .home-entries（见下面「主页」那条），跟页面一起滚；内页照旧 fixed 挂在左上角。 */
+body.home .site-side { display: none; }
 
 /* 头像卡：跟主页那张同宽同高（内容居中） */
 .site-side .side-avatar {
@@ -68,8 +70,9 @@ body.home .site-side { top: var(--side-top, 459px); }   /* 主页没有补头像
 .site-side .side-dir a:hover { background: #FCECF2; color: #B98598; }
 .site-side .side-dir a.cur { background: #F6C5D7; }
 
-/* 主页：内容流里那张目录卡由上面这块固定目录接替，留成看不见的占位（撑住列宽，日历不下移） */
-body.home .home-entries { visibility: hidden; }
+/* 主页：内容流里那张目录卡就是主页的目录 —— 它跟页面一起滚（她 20261231 19:39：「不管怎么滑它都不动」）；
+   上面那块全站 fixed 目录在主页已经 display:none，这里恢复可见、位置就是 dashboard 栅格的第 1 列。 */
+body.home .home-entries { visibility: visible; }
 
 /* ═══════════ 页头（粉底 + 标题那一块）全站一样大（她 20261226 17:52）═══════════
    原来各页自己写 padding：photos 144 / bjd 171 / faq 186 / color-card 192 / circle 225 /
